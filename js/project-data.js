@@ -9,6 +9,8 @@
 //   "alt"      Description read aloud by screen readers.
 //   "src"      Web copy of the photo, without the size and extension.
 //   "source"   Original photo on disk, relative to the website folder.
+//              The two in "retouched" are copies with the foreground shadow lifted,
+//              made from the originals by 06_Tools/lift-shadows.swift.
 //
 // After changing a "source" or swapping a photo, rebuild the web copies:
 //   swift "06_Tools/build-images.swift"
@@ -40,7 +42,7 @@ window.GGS_PROJECT = {
         {
           "label": "Before",
           "src": "images/orinda-hillside-garden/top-right-before",
-          "source": "03_Site/project 1/1 top right/before.JPG",
+          "source": "03_Site/project 1/retouched/top-right-before.jpg",
           "alt": "Before, from the top right of the yard. Weathered timber steps and a worn wooden handrail lead down a slope of dry grass and weeds."
         },
         {
@@ -64,7 +66,7 @@ window.GGS_PROJECT = {
         {
           "label": "Before",
           "src": "images/orinda-hillside-garden/top-left-before",
-          "source": "03_Site/project 1/2 top left/before.JPG",
+          "source": "03_Site/project 1/retouched/top-left-before.jpg",
           "alt": "Before, from the top left of the yard. A steep slope of dry weeds drops to a wooden fence, with neighboring rooftops and golden hills beyond."
         },
         {
