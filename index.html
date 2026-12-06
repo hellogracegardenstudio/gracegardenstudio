@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grace Garden Studio | Landscape design for East Bay hillsides and backyards</title>
+  <meta name="description" content="Grace Garden Studio is a residential landscape design studio based in Orinda, California. Landscape design for East Bay hillsides and backyards.">
+  <meta name="theme-color" content="#ffffff">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grace Garden Studio">
+  <meta property="og:title" content="Grace Garden Studio">
+  <meta property="og:description" content="Landscape design for East Bay hillsides and backyards. Based in Orinda, California.">
+
+  <!-- The site's one official address, and the picture shown when its link is shared.
+       These three need the full live address; everything else on the page uses relative paths. -->
+  <link rel="canonical" href="https://gracegardenstudio.com/">
+  <meta property="og:url" content="https://gracegardenstudio.com/">
+  <meta property="og:image" content="https://gracegardenstudio.com/images/brand/grace-garden-studio-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The completed hillside garden: timber steps with a handrail and path lights beside a mulched slope planted with ornamental grasses.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" sizes="48x48" href="images/brand/favicon-48.png">
+  <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <script>document.documentElement.className = 'js';</script>
+  <script src="js/project-data.js" defer></script>
+  <script src="js/site.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#home" aria-label="Grace Garden Studio, back to the top">
+        <img src="images/brand/grace-garden-studio-logo-160.jpg" width="160" height="160" alt="Grace Garden Studio logo">
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="nav-toggle-bars" aria-hidden="true"></span>
+        <span class="nav-toggle-label">Menu</span>
+      </button>
+
+      <nav class="site-nav" id="site-nav" aria-label="Sections">
+        <a class="nav-link" href="#home">Home</a>
+        <a class="nav-link" href="#project">Featured Project</a>
+        <a class="nav-link" href="#services">Services</a>
+        <a class="nav-link" href="#about">About</a>
+        <a class="nav-link" href="#contact">Contact</a>
+        <a class="btn btn-primary btn-small" href="mailto:hellogracegardenstudio@gmail.com">Email Lin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HOME -->
+    <section class="hero" id="home" aria-labelledby="home-title">
+      <div class="wrap hero-inner">
+        <h1 class="hero-logo" id="home-title">
+          <img
+            src="images/brand/grace-garden-studio-logo-800.jpg"
+            srcset="images/brand/grace-garden-studio-logo-480.jpg 480w, images/brand/grace-garden-studio-logo-800.jpg 800w"
+            sizes="(min-width: 900px) 400px, 260px"
+            width="800" height="800"
+            alt="Grace Garden Studio">
+        </h1>
+        <div class="hero-copy">
+          <p class="hero-tagline">Landscape design for East Bay hillsides and backyards.</p>
+          <p class="eyebrow hero-place">Based in Orinda, California</p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="#project">View the Garden</a>
+            <a class="btn btn-outline" href="mailto:hellogracegardenstudio@gmail.com">Email Lin</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED PROJECT -->
+    <section class="project" id="project" aria-labelledby="project-title">
+
+      <!-- The completed panorama leads the project. It is filled in from js/project-data.js. -->
+      <figure class="panorama" id="panorama">
+        <div class="panorama-scroll" id="panorama-scroll"></div>
+        <figcaption class="wrap panorama-caption">
+          <span class="eyebrow" id="panorama-label">Completed Panorama</span>
+          <span class="panorama-hint" aria-hidden="true">Swipe to see the whole garden</span>
+        </figcaption>
+      </figure>
+
+      <div class="wrap">
+        <div class="project-intro">
+          <div>
+            <p class="eyebrow">Featured Project</p>
+            <h2 id="project-title">Orinda Hillside Garden</h2>
+          </div>
+          <p class="lede">Our family garden in Orinda began with a steep backyard that was hard to explore. In Phase 1, we built timber steps to make the slope easier to walk. In Phase 2, we extended the steps and planted citrus trees and ornamental grasses along the route. Now we can walk down into the garden and see what’s changing as it grows.</p>
+        </div>
+
+        <!-- Before / Phase 1 / Phase 2 sequences, filled in from js/project-data.js. -->
+        <div class="sequences" id="sequences-main">
+          <noscript><p class="note">The before, Phase 1 and Phase 2 photos need JavaScript to display.</p></noscript>
+        </div>
+
+        <details class="more-views" id="more-views" hidden>
+          <summary>
+            <span class="more-views-icon" aria-hidden="true"></span>
+            <span class="more-views-open" id="more-views-open">More viewpoints</span>
+            <span class="more-views-close">Hide these viewpoints</span>
+          </summary>
+          <div class="sequences" id="sequences-more"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services band" id="services" aria-labelledby="services-title">
+      <div class="wrap">
+        <h2 class="eyebrow" id="services-title">Services</h2>
+        <div class="service-grid">
+          <article class="service">
+            <h3>Hillside Garden Renovation</h3>
+            <p>Concept layouts and planting plans for sloped residential gardens. We explore where paths and steps could go, how they could connect different parts of the garden, and what to plant along the way.</p>
+          </article>
+          <article class="service">
+            <h3>Backyard Design</h3>
+            <p>Concept layouts and planting plans for everyday backyards, with space for outdoor meals, play, relaxing, and growing things.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap about-inner">
+        <div class="about-copy">
+          <h2 class="eyebrow" id="about-title">About</h2>
+          <p class="lede">I named Grace Garden Studio after my daughter, Grace. In our hillside garden in Orinda, we spend time together noticing what’s growing and what’s changed since our last walk down the steps. Those small moments are what I love about a garden and what I think about when I design one.</p>
+          <p>I’m Lin Lin, a landscape designer with more than ten years of experience. I have a bachelor’s degree in art and design and a master’s degree in landscape architecture from the University of Michigan.</p>
+          <p class="signature"><strong>Lin Lin</strong>, Founder &amp; Landscape Designer</p>
+        </div>
+        <figure class="about-photo">
+          <img
+            src="images/brand/about-1122.jpg"
+            srcset="images/brand/about-600.jpg 600w, images/brand/about-1122.jpg 1122w"
+            sizes="(min-width: 900px) 440px, (min-width: 520px) 440px, 92vw"
+            width="1122" height="1402"
+            loading="lazy" decoding="async"
+            alt="Grace stands among potted plants waiting to be planted.">
+        </figure>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact band" id="contact" aria-labelledby="contact-title">
+      <div class="wrap contact-inner">
+        <h2 class="eyebrow" id="contact-title">Contact</h2>
+        <p class="contact-ask">Tell me a little about your yard, where you’re located, and what you’d like to change.</p>
+        <a class="btn btn-primary btn-large" href="mailto:hellogracegardenstudio@gmail.com">Email Lin</a>
+        <p class="contact-address"><a href="mailto:hellogracegardenstudio@gmail.com">hellogracegardenstudio@gmail.com</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <img class="footer-logo" src="images/brand/grace-garden-studio-logo-480.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Grace Garden Studio logo">
+      <p class="footer-line">Grace Garden Studio · Orinda, California</p>
+      <p class="footer-small">© 2026 Grace Garden Studio · <a href="#home">Back to top</a></p>
+    </div>
+  </footer>
+
+  <!-- Large photo viewer, opened by clicking any sequence photo. -->
+  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
+    <div class="viewer-bar">
+      <p class="viewer-title" id="viewer-title"></p>
+      <button class="viewer-close" type="button" id="viewer-close" aria-label="Close photo viewer">
+        <span aria-hidden="true">×</span>
+      </button>
+    </div>
+    <div class="viewer-stage" id="viewer-stage"></div>
+    <div class="viewer-phases" id="viewer-phases" role="group" aria-label="Choose a phase"></div>
+  </dialog>
+</body>
+</html>
