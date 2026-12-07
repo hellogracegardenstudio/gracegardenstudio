@@ -22,6 +22,13 @@
   <meta property="og:image:alt" content="The completed hillside garden: timber steps with a handrail and path lights beside a mulched slope planted with ornamental grasses.">
   <meta name="twitter:card" content="summary_large_image">
 
+  <!-- The same page in each language. Both pages carry this same list. -->
+  <link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/">
+  <link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/">
+  <link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:locale:alternate" content="zh_CN">
+
   <link rel="icon" type="image/png" sizes="48x48" href="images/brand/favicon-48.png">
   <link rel="apple-touch-icon" href="images/brand/apple-touch-icon.png">
 
@@ -43,9 +50,15 @@
         <img src="images/brand/grace-garden-studio-logo-160.jpg" width="160" height="160" alt="Grace Garden Studio logo">
       </a>
 
+      <!-- Language choice. The same two links are repeated in the footer. -->
+      <nav class="lang-switch" aria-label="Language">
+        <a class="lang-link" href="./" lang="en" hreflang="en" aria-current="true"><span class="lang-short" aria-hidden="true">EN</span><span class="lang-full">English</span></a>
+        <a class="lang-link" href="zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+      </nav>
+
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="nav-toggle-bars" aria-hidden="true"></span>
-        <span class="nav-toggle-label">Menu</span>
+        <span class="nav-toggle-label" data-close="Close">Menu</span>
       </button>
 
       <nav class="site-nav" id="site-nav" aria-label="Sections">
@@ -88,7 +101,7 @@
 
       <!-- The completed panorama leads the project. It is filled in from js/project-data.js. -->
       <figure class="panorama" id="panorama">
-        <div class="panorama-scroll" id="panorama-scroll"></div>
+        <div class="panorama-scroll" id="panorama-scroll" data-scroll-label="Completed panorama. Scroll sideways to see all of it."></div>
         <figcaption class="wrap panorama-caption">
           <span class="eyebrow" id="panorama-label">Completed Panorama</span>
           <span class="panorama-hint" aria-hidden="true">Swipe to see the whole garden</span>
@@ -112,7 +125,7 @@
         <details class="more-views" id="more-views" hidden>
           <summary>
             <span class="more-views-icon" aria-hidden="true"></span>
-            <span class="more-views-open" id="more-views-open">More viewpoints</span>
+            <span class="more-views-open" id="more-views-open" data-one="Show 1 more viewpoint" data-many="Show {n} more viewpoints">More viewpoints</span>
             <span class="more-views-close">Hide these viewpoints</span>
           </summary>
           <div class="sequences" id="sequences-more"></div>
@@ -174,6 +187,10 @@
     <div class="wrap footer-inner">
       <img class="footer-logo" src="images/brand/grace-garden-studio-logo-480.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Grace Garden Studio logo">
       <p class="footer-line">Grace Garden Studio · Orinda, California</p>
+      <p class="lang-switch footer-langs">
+        <a class="lang-link" href="./" lang="en" hreflang="en" aria-current="true">English</a>
+        <a class="lang-link" href="zh/" lang="zh-Hans" hreflang="zh-Hans">中文</a>
+      </p>
       <p class="footer-small">© 2026 Grace Garden Studio · <a href="#home">Back to top</a></p>
     </div>
   </footer>

@@ -1,12 +1,21 @@
 /* Grace Garden Studio
    Builds the project gallery from js/project-data.js and runs the small
-   pieces of behaviour: mobile menu, header, and the large photo viewer. */
+   pieces of behaviour: mobile menu, header, and the large photo viewer.
+
+   The same script serves every language. It holds no wording of its own:
+   photo text comes from project-data.js, and the few phrases it fills in
+   (menu button, "show more") are written in each page's HTML. */
 
 (function () {
   'use strict';
 
   var project = window.GGS_PROJECT;
   var header = document.getElementById('site-header');
+
+  // "en" or "zh", from <html lang="...">.
+  var lang = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
+  // "" on the English page, "../" on the Chinese page, which is one folder down (zh/).
+  var root = document.documentElement.getAttribute('data-root') || '';
 
   // ---------- Small helpers ----------
 
@@ -25,12 +34,18 @@
     return node;
   }
 
+  // A piece of text from project-data.js in the page's language:
+  // "label_zh" on the Chinese page, falling back to the English "label".
+  function say(item, key) {
+    return (lang !== 'en' && item[key + '_' + lang]) || item[key];
+  }
+
   function srcset(src, widths) {
-    return widths.map(function (w) { return src + '-' + w + '.jpg ' + w + 'w'; }).join(', ');
+    return widths.map(function (w) { return root + src + '-' + w + '.jpg ' + w + 'w'; }).join(', ');
   }
 
   function largest(src, widths) {
-    return src + '-' + Math.max.apply(null, widths) + '.jpg';
+    return root + src + '-' + Math.max.apply(null, widths) + '.jpg';
   }
 
   function twoDigits(n) {
@@ -51,11 +66,11 @@
       src: largest(pano.src, pano.widths),
       width: pano.width,
       height: pano.height,
-      alt: pano.alt,
+      alt: say(pano, 'alt'),
       fetchpriority: 'high',
       decoding: 'async'
     }));
-    if (label) label.textContent = pano.label;
+    if (label) label.textContent = say(pano, 'label');
 
     // On phones the panorama scrolls sideways; make that reachable by keyboard too.
     function syncScrollable() {
@@ -63,7 +78,7 @@
       if (scrollable) {
         holder.setAttribute('tabindex', '0');
         holder.setAttribute('role', 'group');
-        holder.setAttribute('aria-label', pano.label + '. Scroll sideways to see all of it.');
+        holder.setAttribute('aria-label', holder.getAttribute('data-scroll-label') || say(pano, 'label'));
       } else {
         holder.removeAttribute('tabindex');
         holder.removeAttribute('role');
@@ -80,12 +95,13 @@
 
   function buildCaption(photo) {
     var caption = make('figcaption', { class: 'shot-caption' });
-    var text = photo.caption || photo.label;
-    if (photo.caption && photo.caption.indexOf(photo.label) === 0) {
-      caption.appendChild(make('span', { class: 'shot-label', text: photo.label }));
-      caption.appendChild(make('span', { class: 'shot-note', text: photo.caption.slice(photo.label.length) }));
+    var label = say(photo, 'label');
+    var note = say(photo, 'caption');
+    if (note && note.indexOf(label) === 0) {
+      caption.appendChild(make('span', { class: 'shot-label', text: label }));
+      caption.appendChild(make('span', { class: 'shot-note', text: note.slice(label.length) }));
     } else {
-      caption.appendChild(make('span', { class: 'shot-label', text: text }));
+      caption.appendChild(make('span', { class: 'shot-label', text: note || label }));
     }
     return caption;
   }
@@ -101,7 +117,7 @@
         src: largest(photo.src, widths),
         width: project.photoWidth,
         height: project.photoHeight,
-        alt: photo.alt,
+        alt: say(photo, 'alt'),
         loading: 'lazy',
         decoding: 'async'
       });
@@ -119,7 +135,7 @@
     return make('article', { class: 'sequence' }, [
       make('header', { class: 'sequence-head' }, [
         make('span', { class: 'sequence-num', text: twoDigits(number), 'aria-hidden': 'true' }),
-        make('h3', { text: view.name })
+        make('h3', { text: say(view, 'name') })
       ]),
       row
     ]);
@@ -145,9 +161,8 @@
 
     if (extra > 0 && details) {
       details.hidden = false;
-      if (openLabel) {
-        openLabel.textContent = 'Show ' + extra + ' more viewpoint' + (extra === 1 ? '' : 's');
-      }
+      var phrase = openLabel && openLabel.getAttribute(extra === 1 ? 'data-one' : 'data-many');
+      if (phrase) openLabel.textContent = phrase.replace('{n}', extra);
     }
   }
 
@@ -175,11 +190,11 @@
     viewerImage.setAttribute('sizes', '100vw');
     viewerImage.setAttribute('srcset', srcset(photo.src, project.photoWidths));
     viewerImage.setAttribute('src', largest(photo.src, project.photoWidths));
-    viewerImage.setAttribute('alt', photo.alt);
+    viewerImage.setAttribute('alt', say(photo, 'alt'));
 
     viewerTitle.textContent = '';
-    viewerTitle.appendChild(make('span', { class: 'viewer-view', text: current.view.name }));
-    viewerTitle.appendChild(make('span', { class: 'viewer-caption', text: photo.caption || photo.label }));
+    viewerTitle.appendChild(make('span', { class: 'viewer-view', text: say(current.view, 'name') }));
+    viewerTitle.appendChild(make('span', { class: 'viewer-caption', text: say(photo, 'caption') || say(photo, 'label') }));
 
     Array.prototype.forEach.call(viewerPhases.children, function (button, i) {
       button.setAttribute('aria-pressed', i === current.index ? 'true' : 'false');
@@ -190,7 +205,7 @@
     current.view = view;
     viewerPhases.textContent = '';
     view.photos.forEach(function (photo, i) {
-      var button = make('button', { class: 'viewer-phase', type: 'button', text: photo.label });
+      var button = make('button', { class: 'viewer-phase', type: 'button', text: say(photo, 'label') });
       button.addEventListener('click', function () { showPhoto(i); });
       viewerPhases.appendChild(button);
     });
@@ -219,10 +234,14 @@
     var label = document.querySelector('.nav-toggle-label');
     if (!toggle || !nav || !header) return;
 
+    // The button's two labels are written in the page: its text, and data-close.
+    var menuText = label ? label.textContent : '';
+    var closeText = (label && label.getAttribute('data-close')) || menuText;
+
     function setOpen(open) {
       header.classList.toggle('nav-open', open);
       toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (label) label.textContent = open ? 'Close' : 'Menu';
+      if (label) label.textContent = open ? closeText : menuText;
     }
 
     toggle.addEventListener('click', function () {
@@ -238,7 +257,8 @@
       }
     });
     window.addEventListener('resize', function () {
-      if (window.innerWidth >= 860) setOpen(false);
+      // Once the window is wide enough that the stylesheet hides the Menu button.
+      if (window.getComputedStyle(toggle).display === 'none') setOpen(false);
     });
   }
 
@@ -282,10 +302,25 @@
     });
   }
 
+  // ---------- Language links ----------
+
+  // Switching language keeps the visitor in the section they were reading.
+  function setUpLanguageLinks() {
+    Array.prototype.forEach.call(document.querySelectorAll('.lang-link'), function (link) {
+      var page = link.getAttribute('href').split('#')[0];
+      link.addEventListener('click', function () {
+        var here = document.querySelector('.nav-link[aria-current="true"]');
+        var section = here ? here.getAttribute('href') : '';
+        link.setAttribute('href', page + (section && section !== '#home' ? section : ''));
+      });
+    });
+  }
+
   // ---------- Go ----------
 
   setUpMenu();
   setUpHeader();
+  setUpLanguageLinks();
   setUpViewer();
   if (project) {
     buildPanorama();
