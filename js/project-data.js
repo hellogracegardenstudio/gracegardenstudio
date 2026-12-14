@@ -14,8 +14,9 @@
 //              the Chinese page shows the English instead.
 //   "src"      Web copy of the photo, without the size and extension.
 //   "source"   Original photo on disk, relative to the website folder.
-//              The two in "retouched" are copies with the foreground shadow lifted,
-//              made from the originals by 06_Tools/lift-shadows.swift.
+//              The Before photos of the top right and top left have the foreground
+//              shadow lifted (made by 06_Tools/lift-shadows.swift); the camera
+//              originals are in each folder's "archive".
 //
 // After changing a "source" or swapping a photo, rebuild the web copies:
 //   swift "06_Tools/build-images.swift"
@@ -51,7 +52,7 @@ window.GGS_PROJECT = {
           "label": "Before",
           "label_zh": "改造前",
           "src": "images/orinda-hillside-garden/top-right-before",
-          "source": "03_Site/project 1/retouched/top-right-before.jpg",
+          "source": "03_Site/project 1/1 top right/before.jpg",
           "alt": "Before, from the top right of the yard. Weathered timber steps and a worn wooden handrail lead down a slope of dry grass and weeds.",
           "alt_zh": "改造前，从院子坡顶右侧看。风化的木台阶和磨损的木扶手，沿着长满枯草和杂草的斜坡向下。"
         },
@@ -82,7 +83,7 @@ window.GGS_PROJECT = {
           "label": "Before",
           "label_zh": "改造前",
           "src": "images/orinda-hillside-garden/top-left-before",
-          "source": "03_Site/project 1/retouched/top-left-before.jpg",
+          "source": "03_Site/project 1/2 top left/before.jpg",
           "alt": "Before, from the top left of the yard. A steep slope of dry weeds drops to a wooden fence, with neighboring rooftops and golden hills beyond.",
           "alt_zh": "改造前，从院子坡顶左侧看。长满枯草的陡坡一直向下延伸到木围栏，远处是邻居的屋顶和金黄色的山丘。"
         },
@@ -129,7 +130,7 @@ window.GGS_PROJECT = {
           "label": "Phase 2",
           "label_zh": "第二阶段",
           "src": "images/orinda-hillside-garden/middle-right-phase-2",
-          "source": "03_Site/project 1/3 middle right/pahse 2.png",
+          "source": "03_Site/project 1/3 middle right/phase 2.png",
           "alt": "Phase 2, looking up from the middle of the right-hand steps. Clumps of ornamental grass cover the mulched slope beside the timber steps, with a path light at the edge.",
           "alt_zh": "第二阶段，从右侧台阶中段向上看。一丛丛观赏草铺满木台阶旁的树皮斜坡，台阶边立着一盏步道灯。"
         }
