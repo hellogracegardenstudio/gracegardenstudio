@@ -48,41 +48,30 @@
     </div>
   </header>
   <main id="main">
-    <!-- 01 Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero__intro">
+    <!-- 01 Hero: a silent, looping film behind the headline. Made by 06_Tools/make-hero-loop.swift.
+         The full film with sound is on the Orinda Hillside Garden page. -->
+    <section class="hero" aria-labelledby="hero-title" data-hero>
+      <div class="hero__media">
+        <video class="hero__video" autoplay muted loop playsinline preload="auto" width="1600" height="900"
+          poster="../images/home/homepage-film-poster-1600.jpg" aria-hidden="true" tabindex="-1" data-hero-video>
+          <source src="../video/orinda-homepage-loop-960.mp4" type="video/mp4" media="(max-width: 760px)">
+          <source src="../video/orinda-homepage-loop-1600.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="wrap hero__content">
         <h1 class="hero__title display" id="hero-title">和你一起<wbr>成长的花园</h1>
-        <div class="hero__aside">
-          <p class="hero__lede">专注于东湾山坡与住宅庭院设计。</p>
-          <p class="hero__place">立足奥林达，服务周边社区。</p>
-          <div class="actions">
-            <a class="btn btn--primary" href="../zh/gardens/orinda-hillside-garden/">走进花园</a>
-            <a class="btn btn--ghost" href="../zh/services/">设计咨询</a>
-          </div>
+        <p class="hero__lede">专注于东湾山坡与住宅庭院设计。</p>
+        <p class="hero__place">立足奥林达，服务周边社区。</p>
+        <div class="actions">
+          <a class="btn btn--light" href="../zh/gardens/orinda-hillside-garden/">走进花园</a>
+          <a class="btn btn--ghost-light" href="../zh/services/">设计咨询</a>
         </div>
       </div>
-      
-      <figure class="film" data-film>
-        <div class="film__frame">
-          <video class="film__video" controls playsinline preload="none" width="1280" height="720"
-            poster="../images/orinda-hillside-garden/film-poster-1600.jpg"
-            aria-label="《与奥林达一起生长》，一分钟配乐短片"
-            aria-describedby="film-description" data-film-video>
-            <source src="../video/growing-with-orinda.mp4" type="video/mp4">
-            <p>您的浏览器无法在这里播放影片。
-              <a href="../video/growing-with-orinda.mp4">打开影片（MP4，1 分钟）</a></p>
-          </video>
-          <button class="film__play" type="button" hidden data-film-play>
-            <span class="film__play-icon" aria-hidden="true"></span>
-            <span class="film__play-text">播放影片</span>
-            <span class="film__play-meta">1 分钟 · 有声</span>
-          </button>
-        </div>
-        <figcaption class="wrap film__caption">
-          <span class="film__title">与奥林达一起生长</span>
-          <span id="film-description">从奥林达山间的晨雾，到加州罂粟、山脊小路、我们家的木台阶、还在盆里等待栽种的柑橘，再到今天的山坡。影片最后是一幅花园成熟效果示意图，展现这片山坡将来可能的样子。</span>
-        </figcaption>
-      </figure>
+      <button class="hero__toggle" type="button" aria-pressed="false" hidden data-hero-toggle
+        data-label-pause="暂停背景影片" data-label-play="播放背景影片"
+        data-text-pause="暂停" data-text-play="播放">
+        <span class="hero__toggle-icon" aria-hidden="true"></span><span class="hero__toggle-text">暂停</span>
+      </button>
     </section>
 
     <!-- 02 Design philosophy -->
@@ -106,8 +95,8 @@
     <!-- 03 Featured garden -->
     <section class="section section--flush featured" aria-labelledby="featured-title">
       <figure class="featured__image">
-        <img src="../images/orinda-hillside-garden/garden-today-1536.jpg" srcset="../images/orinda-hillside-garden/garden-today-1024.jpg 1024w, ../images/orinda-hillside-garden/garden-today-1536.jpg 1536w, ../images/orinda-hillside-garden/garden-today-2048.jpg 2048w" sizes="100vw" width="2048" height="682" alt="花园的今天：两道配有扶手和步道灯的木台阶，框出一大片山坡，坡上成行种着澳洲麦冬（Lomandra）和果树苗，后面是高大的常绿树。" loading="lazy" decoding="async">
-        <figcaption class="wrap caption">花园的今天</figcaption>
+        <img src="../images/orinda-hillside-garden/rows-bench-and-steps-1280.jpg" srcset="../images/orinda-hillside-garden/rows-bench-and-steps-800.jpg 800w, ../images/orinda-hillside-garden/rows-bench-and-steps-1280.jpg 1280w, ../images/orinda-hillside-garden/rows-bench-and-steps-1600.jpg 1600w" sizes="100vw" width="1600" height="1200" alt="晨光中，铺着树皮的山坡上一行行澳洲麦冬小苗，坡下是长椅、步道灯和木台阶，后面是高大的常绿树。" loading="lazy" decoding="async">
+        <figcaption class="wrap caption">十一月的奥林达山坡花园</figcaption>
       </figure>
       <div class="wrap featured__grid">
         <div>
@@ -132,30 +121,16 @@
           <p class="eyebrow">设计服务</p>
           <h2 class="display display--m" id="services-overview-title">用心设计，按你的节奏来。</h2>
         </div>
-        <div class="service-mosaic">
-          <a class="service-tile service-tile--feature" href="../zh/services/#hillside">
-            <img class="service-tile__image" src="../images/orinda-hillside-garden/left-staircase-1280.jpg" srcset="../images/orinda-hillside-garden/left-staircase-640.jpg 640w, ../images/orinda-hillside-garden/left-staircase-1280.jpg 1280w" sizes="(min-width: 900px) 58vw, 100vw" width="1280" height="720" alt="带扶手和步道灯的木台阶，沿着新种植的山坡向下延伸。" loading="lazy" decoding="async">
-            <span class="service-tile__body">
-              <span class="service-tile__number">02</span>
-              <span class="service-tile__title">坡地花园设计</span>
-              <span class="service-tile__text">为上坡和下坡花园规划种植、视野、动线和停留的地方。</span>
-            </span>
+        <div class="service-pair">
+          <a class="service-pair__item" href="../zh/services/#consultation">
+            <span class="service-pair__title">花园设计咨询</span>
+            <span class="service-pair__line">一起走走，看看你的花园。</span>
+            <span class="service-pair__more" aria-hidden="true">了解更多</span>
           </a>
-          <a class="service-tile" href="../zh/services/#consultation">
-            <span class="service-tile__number">01</span>
-            <span class="service-tile__title">花园设计咨询</span>
-            <span class="service-tile__text">用 90 分钟一起走遍你的花园，之后附上一份书面报告和清晰的下一步建议。</span>
-            <span class="service-tile__price">$500</span>
-          </a>
-          <a class="service-tile" href="../zh/services/#residential">
-            <span class="service-tile__number">03</span>
-            <span class="service-tile__title">住宅庭院设计</span>
-            <span class="service-tile__text">围绕一家人的生活方式，设计前院与后院。</span>
-          </a>
-          <a class="service-tile" href="../zh/services/#growing-together">
-            <span class="service-tile__number">04</span>
-            <span class="service-tile__title">陪伴花园成长</span>
-            <span class="service-tile__text">在花园慢慢长成的过程中，按季节上门，持续给出建议。</span>
+          <a class="service-pair__item" href="../zh/services/#growing-together">
+            <span class="service-pair__title">陪伴花园成长</span>
+            <span class="service-pair__line">随着花园慢慢变化，按季节回访。</span>
+            <span class="service-pair__more" aria-hidden="true">了解更多</span>
           </a>
         </div>
         <div class="actions"><a class="btn btn--ghost" href="../zh/services/">了解设计服务</a></div>

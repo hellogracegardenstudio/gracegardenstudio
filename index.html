@@ -48,41 +48,30 @@
     </div>
   </header>
   <main id="main">
-    <!-- 01 Hero -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero__intro">
+    <!-- 01 Hero: a silent, looping film behind the headline. Made by 06_Tools/make-hero-loop.swift.
+         The full film with sound is on the Orinda Hillside Garden page. -->
+    <section class="hero" aria-labelledby="hero-title" data-hero>
+      <div class="hero__media">
+        <video class="hero__video" autoplay muted loop playsinline preload="auto" width="1600" height="900"
+          poster="images/home/homepage-film-poster-1600.jpg" aria-hidden="true" tabindex="-1" data-hero-video>
+          <source src="video/orinda-homepage-loop-960.mp4" type="video/mp4" media="(max-width: 760px)">
+          <source src="video/orinda-homepage-loop-1600.mp4" type="video/mp4">
+        </video>
+      </div>
+      <div class="wrap hero__content">
         <h1 class="hero__title display" id="hero-title">A garden that grows with you.</h1>
-        <div class="hero__aside">
-          <p class="hero__lede">Residential garden design for the hillsides and backyards of the East Bay.</p>
-          <p class="hero__place">Based in Orinda, California.</p>
-          <div class="actions">
-            <a class="btn btn--primary" href="gardens/orinda-hillside-garden/">Explore the Garden</a>
-            <a class="btn btn--ghost" href="services/">Work With Me</a>
-          </div>
+        <p class="hero__lede">Residential garden design for the hillsides and backyards of the East Bay.</p>
+        <p class="hero__place">Based in Orinda, California.</p>
+        <div class="actions">
+          <a class="btn btn--light" href="gardens/orinda-hillside-garden/">Explore the Garden</a>
+          <a class="btn btn--ghost-light" href="services/">Work With Me</a>
         </div>
       </div>
-      
-      <figure class="film" data-film>
-        <div class="film__frame">
-          <video class="film__video" controls playsinline preload="none" width="1280" height="720"
-            poster="images/orinda-hillside-garden/film-poster-1600.jpg"
-            aria-label="Growing with Orinda, a one-minute film with music"
-            aria-describedby="film-description" data-film-video>
-            <source src="video/growing-with-orinda.mp4" type="video/mp4">
-            <p>Your browser cannot play the film here.
-              <a href="video/growing-with-orinda.mp4">Open the film (MP4, 1 minute)</a></p>
-          </video>
-          <button class="film__play" type="button" hidden data-film-play>
-            <span class="film__play-icon" aria-hidden="true"></span>
-            <span class="film__play-text">Play the film</span>
-            <span class="film__play-meta">1 min · with sound</span>
-          </button>
-        </div>
-        <figcaption class="wrap film__caption">
-          <span class="film__title">Growing with Orinda</span>
-          <span id="film-description">From fog over the Orinda hills to California poppies, a ridge trail, our timber steps, citrus waiting in pots, and the slope as it is today. It ends with a garden visualization of how the slope could look as it matures.</span>
-        </figcaption>
-      </figure>
+      <button class="hero__toggle" type="button" aria-pressed="false" hidden data-hero-toggle
+        data-label-pause="Pause the background film" data-label-play="Play the background film"
+        data-text-pause="Pause" data-text-play="Play">
+        <span class="hero__toggle-icon" aria-hidden="true"></span><span class="hero__toggle-text">Pause</span>
+      </button>
     </section>
 
     <!-- 02 Design philosophy -->
@@ -106,8 +95,8 @@
     <!-- 03 Featured garden -->
     <section class="section section--flush featured" aria-labelledby="featured-title">
       <figure class="featured__image">
-        <img src="images/orinda-hillside-garden/garden-today-1536.jpg" srcset="images/orinda-hillside-garden/garden-today-1024.jpg 1024w, images/orinda-hillside-garden/garden-today-1536.jpg 1536w, images/orinda-hillside-garden/garden-today-2048.jpg 2048w" sizes="100vw" width="2048" height="682" alt="The Garden Today: two timber staircases with handrails and path lights frame a broad slope planted with rows of Lomandra and young fruit trees, with tall evergreens behind." loading="lazy" decoding="async">
-        <figcaption class="wrap caption">The Garden Today</figcaption>
+        <img src="images/orinda-hillside-garden/rows-bench-and-steps-1280.jpg" srcset="images/orinda-hillside-garden/rows-bench-and-steps-800.jpg 800w, images/orinda-hillside-garden/rows-bench-and-steps-1280.jpg 1280w, images/orinda-hillside-garden/rows-bench-and-steps-1600.jpg 1600w" sizes="100vw" width="1600" height="1200" alt="Rows of young Lomandra on the mulched slope in morning light, with a bench, path lights and timber steps below tall evergreens." loading="lazy" decoding="async">
+        <figcaption class="wrap caption">The Orinda Hillside Garden in November</figcaption>
       </figure>
       <div class="wrap featured__grid">
         <div>
@@ -132,30 +121,16 @@
           <p class="eyebrow">Services</p>
           <h2 class="display display--m" id="services-overview-title">Thoughtful design, at your own pace.</h2>
         </div>
-        <div class="service-mosaic">
-          <a class="service-tile service-tile--feature" href="services/#hillside">
-            <img class="service-tile__image" src="images/orinda-hillside-garden/left-staircase-1280.jpg" srcset="images/orinda-hillside-garden/left-staircase-640.jpg 640w, images/orinda-hillside-garden/left-staircase-1280.jpg 1280w" sizes="(min-width: 900px) 58vw, 100vw" width="1280" height="720" alt="Timber steps with a handrail and path lights lead down a newly planted slope." loading="lazy" decoding="async">
-            <span class="service-tile__body">
-              <span class="service-tile__number">02</span>
-              <span class="service-tile__title">Hillside Garden Design</span>
-              <span class="service-tile__text">Planting, views, paths and places to pause, for uphill and downhill gardens.</span>
-            </span>
+        <div class="service-pair">
+          <a class="service-pair__item" href="services/#consultation">
+            <span class="service-pair__title">Garden Consultation</span>
+            <span class="service-pair__line">A walk through your garden.</span>
+            <span class="service-pair__more" aria-hidden="true">Learn more</span>
           </a>
-          <a class="service-tile" href="services/#consultation">
-            <span class="service-tile__number">01</span>
-            <span class="service-tile__title">Garden Consultation</span>
-            <span class="service-tile__text">A 90-minute walk through your garden, followed by a written report with clear next steps.</span>
-            <span class="service-tile__price">$500</span>
-          </a>
-          <a class="service-tile" href="services/#residential">
-            <span class="service-tile__number">03</span>
-            <span class="service-tile__title">Residential Garden Design</span>
-            <span class="service-tile__text">Front and back gardens designed around the way your family lives.</span>
-          </a>
-          <a class="service-tile" href="services/#growing-together">
-            <span class="service-tile__number">04</span>
-            <span class="service-tile__title">Growing Together</span>
-            <span class="service-tile__text">Seasonal visits and guidance as your garden matures.</span>
+          <a class="service-pair__item" href="services/#growing-together">
+            <span class="service-pair__title">Growing Together</span>
+            <span class="service-pair__line">Seasonal visits as your garden evolves.</span>
+            <span class="service-pair__more" aria-hidden="true">Learn more</span>
           </a>
         </div>
         <div class="actions"><a class="btn btn--ghost" href="services/">Explore Services</a></div>

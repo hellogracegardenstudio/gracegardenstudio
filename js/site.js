@@ -5,7 +5,8 @@
    - Mobile menu and header line
    - Language links keep the visitor's place (#section and ?service=)
    - Old one-page addresses (/#project, /#services, ...) go to the new pages
-   - The film's play button (the film never starts by itself)
+   - The homepage's silent background film and its pause button
+   - The full film's play button (the full film never starts by itself)
    - The Transformation stages (matched photos crossfade in place)
    - The slope over time (today's panorama, then the garden visualization)
    - The photo viewer for the extra viewpoints
@@ -25,7 +26,7 @@
   if (document.body.classList.contains('page-home') && location.hash) {
     var moved = {
       '#project': 'gardens/orinda-hillside-garden/',
-      '#film': 'gardens/orinda-hillside-garden/',
+      '#film': 'gardens/orinda-hillside-garden/#vision',
       '#slope': 'gardens/orinda-hillside-garden/#next',
       '#services': 'services/',
       '#about': 'about/',
@@ -74,7 +75,40 @@
   updateLangLinks();
   window.addEventListener('hashchange', updateLangLinks);
 
-  /* ------------------------------------------------ film */
+  /* ------------------------------------------------ homepage film (silent loop) */
+
+  // Plays by itself, muted, unless the visitor prefers reduced motion. The button pauses
+  // and restarts it; it also pauses while the hero is off screen, to save battery.
+  $$('[data-hero]').forEach(function (hero) {
+    var video = $('[data-hero-video]', hero);
+    var toggle = $('[data-hero-toggle]', hero);
+    if (!video || !toggle) return;
+    if (window.innerWidth <= 760 && video.poster) video.poster = video.poster.replace('-1600.jpg', '-960.jpg');
+    var heldByVisitor = reduceMotion;
+    var sync = function () {
+      var paused = video.paused;
+      if (paused) toggle.setAttribute('data-paused', ''); else toggle.removeAttribute('data-paused');
+      toggle.setAttribute('aria-label', paused ? toggle.getAttribute('data-label-play') : toggle.getAttribute('data-label-pause'));
+      $('.hero__toggle-text', toggle).textContent = paused ? toggle.getAttribute('data-text-play') : toggle.getAttribute('data-text-pause');
+    };
+    var start = function () { var p = video.play(); if (p && p.catch) p.catch(sync); };
+    if (reduceMotion) { video.autoplay = false; video.pause(); }
+    toggle.hidden = false;
+    toggle.addEventListener('click', function () {
+      if (video.paused) { heldByVisitor = false; start(); } else { heldByVisitor = true; video.pause(); }
+    });
+    ['play', 'playing', 'pause'].forEach(function (name) { video.addEventListener(name, sync); });
+    if ('IntersectionObserver' in window) {
+      var heroWatcher = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { if (!heldByVisitor && video.paused) start(); }
+        else if (!video.paused) video.pause();
+      }, { threshold: 0.1 });
+      heroWatcher.observe(hero);
+    }
+    sync();
+  });
+
+  /* ------------------------------------------------ full film */
 
   $$('[data-film]').forEach(function (figure) {
     var video = $('[data-film-video]', figure);
@@ -265,7 +299,7 @@
       $('[data-photos-mail]', form).hidden = false;
     }
 
-    // ?service=hillside etc. from the Services page buttons.
+    // ?service=consultation or ?service=seasonal-visit from the Services page buttons.
     var wanted = new URLSearchParams(location.search).get('service');
     if (wanted) {
       var radio = $('input[name="service"][value="' + wanted.replace(/[^a-z-]/g, '') + '"]', form);
