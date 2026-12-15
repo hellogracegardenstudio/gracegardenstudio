@@ -727,7 +727,7 @@ html[lang="zh-Hans"] .category__title { font-size: 1.45rem; font-weight: 500; li
 .inquiry__mail-photos { margin-top: -10px; }
 .contact__aside { display: grid; gap: 32px; padding-top: 8px; }
 .contact__aside .eyebrow { margin-bottom: 0.5rem; }
-.contact__email { font-family: var(--serif); font-size: 1.35rem; color: var(--forest); word-break: break-word; }
+.contact__email { font-family: var(--serif); font-size: min(1.35rem, 5.4vw); color: var(--forest); }
 
 /* ---------------------------------------------------------------- footer */
 
@@ -738,10 +738,13 @@ html[lang="zh-Hans"] .category__title { font-size: 1.45rem; font-weight: 500; li
 .site-footer__line { font-family: var(--serif); font-style: italic; font-size: 1.35rem; color: var(--forest); margin-top: 18px; }
 html[lang="zh-Hans"] .site-footer__line { font-style: normal; font-size: 1.1rem; }
 .site-footer__cols { display: grid; gap: 32px; }
-@media (min-width: 640px) { .site-footer__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 640px) { .site-footer__cols { grid-template-columns: minmax(0, 1fr) max-content minmax(0, 0.8fr); column-gap: clamp(32px, 5vw, 72px); } }
 .site-footer__cols p + p { margin-top: 10px; }
 .site-footer__cols .eyebrow { margin-bottom: 0.7rem; }
 .site-footer__cols a { word-break: break-word; }
+/* Keep email addresses on one line. */
+a[href^="mailto:"] { white-space: nowrap; word-break: normal; overflow-wrap: normal; }
+.site-footer__cols a[href^="mailto:"] { font-size: min(1em, 4.3vw); }
 .site-footer__nav { list-style: none; display: grid; gap: 4px; }
 .site-footer__nav a { text-decoration: none; }
 .site-footer__nav a:hover { text-decoration: underline; }
