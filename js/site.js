@@ -83,7 +83,7 @@
     var video = $('[data-hero-video]', hero);
     var toggle = $('[data-hero-toggle]', hero);
     if (!video || !toggle) return;
-    if (window.innerWidth <= 760 && video.poster) video.poster = video.poster.replace('-1600.jpg', '-960.jpg');
+    if (window.innerWidth <= 760 && window.innerHeight > window.innerWidth && video.poster) video.poster = video.poster.replace('-1920.jpg', '-portrait.jpg');
     var heldByVisitor = reduceMotion;
     var sync = function () {
       var paused = video.paused;

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Services | Garden Consultation and Growing Together | Grace Garden Studio</title>
-  <meta name="description" content="Garden Consultation: a 90-minute walk through your garden with a written report. Growing Together: seasonal follow-up visits for existing clients. From a landscape designer in Orinda serving the East Bay.">
+  <title>Garden Design Services | Garden Consultation and Seasonal Garden Visits | Grace Garden Studio</title>
+  <meta name="description" content="Garden Consultation: a 90-minute walk through your garden with a written report. Seasonal Garden Visits: ongoing visits for existing clients as the garden grows. From a landscape designer in Orinda serving the East Bay.">
   <meta name="theme-color" content="#f6f2ea">
   <link rel="canonical" href="https://gracegardenstudio.com/services/">
   <link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/services/">
@@ -12,8 +12,8 @@
   <link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/services/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Grace Garden Studio">
-  <meta property="og:title" content="Services | Garden Consultation and Growing Together | Grace Garden Studio">
-  <meta property="og:description" content="Garden Consultation: a 90-minute walk through your garden with a written report. Growing Together: seasonal follow-up visits for existing clients. From a landscape designer in Orinda serving the East Bay.">
+  <meta property="og:title" content="Garden Design Services | Garden Consultation and Seasonal Garden Visits | Grace Garden Studio">
+  <meta property="og:description" content="Garden Consultation: a 90-minute walk through your garden with a written report. Seasonal Garden Visits: ongoing visits for existing clients as the garden grows. From a landscape designer in Orinda serving the East Bay.">
   <meta property="og:url" content="https://gracegardenstudio.com/services/">
   <meta property="og:image" content="https://gracegardenstudio.com/images/brand/grace-garden-studio-share.jpg">
   <meta property="og:image:alt" content="The Garden Today: two timber staircases with handrails on either side of a slope planted with grasses and young fruit trees.">
@@ -48,33 +48,55 @@
     </div>
   </header>
   <main id="main">
-    <section class="page-intro page-intro--services">
+    <section class="page-intro page-intro--services" aria-labelledby="services-title">
       <div class="wrap">
-        <p class="eyebrow">Services</p>
-        <h1 class="display display--l">It starts with a walk.</h1>
-        <p class="page-intro__lede">Every garden has its own story. Wherever you are in the process, we can begin by exploring your garden together.</p>
-        <nav class="service-index" aria-label="Services on this page">
-          <a href="#consultation">Garden Consultation</a>
-          <a href="#growing-together">Growing Together</a>
-        </nav>
+        <div class="services-head">
+          <h1 class="services-head__title" id="services-title">Garden Design Services</h1>
+          <p class="services-head__tagline">It starts with a walk.</p>
+          <p class="services-head__lede">I visit your garden, walk it with you, and give you clear, practical recommendations, whether you are planning a whole hillside or improving one corner at a time.</p>
+        </div>
+
+        <!-- The two services, side by side on wide screens. Garden Consultation is the way in for new clients. -->
+        <div class="offers">
+          <article class="offer offer--primary" aria-labelledby="offer-consultation">
+            <figure class="offer__figure">
+              <img src="../images/services/garden-path-in-afternoon-light-1280.jpg" srcset="../images/services/garden-path-in-afternoon-light-800.jpg 800w, ../images/services/garden-path-in-afternoon-light-1280.jpg 1280w, ../images/services/garden-path-in-afternoon-light-1600.jpg 1600w" sizes="(min-width: 900px) 46vw, 100vw" width="1600" height="1200" alt="Afternoon light falls across a gravel path beside a newly planted bank with a young citrus tree and tall evergreens beyond." fetchpriority="high" decoding="async">
+            </figure>
+            <p class="offer__number">Service 01</p>
+            <h2 class="offer__name" id="offer-consultation">Garden Consultation</h2>
+            <p class="offer__text">A 90-minute on-site consultation with personalized recommendations and a written garden report with annotated photographs.</p>
+            <p class="offer__note">The place to start for new clients.</p>
+            <a class="btn btn--primary offer__cta" href="#consultation">Explore Consultation <span aria-hidden="true">&rarr;</span></a>
+          </article>
+          <article class="offer" aria-labelledby="offer-seasonal">
+            <figure class="offer__figure">
+              <img src="../images/services/seasonal-garden-visits-960.jpg" srcset="../images/services/seasonal-garden-visits-640.jpg 640w, ../images/services/seasonal-garden-visits-960.jpg 960w, ../images/services/seasonal-garden-visits-1440.jpg 1440w" sizes="(min-width: 900px) 46vw, 100vw" width="1440" height="1080" alt="Rows of young grasses filling in on the mulched slope in December, below tall evergreens and an oak." fetchpriority="high" decoding="async">
+            </figure>
+            <p class="offer__number">Service 02</p>
+            <h2 class="offer__name" id="offer-seasonal">Seasonal Garden Visits</h2>
+            <p class="offer__tagline">Growing Together</p>
+            <p class="offer__text">Ongoing seasonal visits to review your garden’s progress, refine planting decisions, and plan future improvements.</p>
+            <p class="offer__note">Available to existing clients.</p>
+            <a class="btn btn--ghost offer__cta" href="#seasonal-visits">Explore Seasonal Visits <span aria-hidden="true">&rarr;</span></a>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- Garden Consultation: the main service. -->
+    <!-- Garden Consultation in detail. -->
     <section class="service service--consultation" id="consultation" aria-labelledby="consultation-title">
-      <div class="wrap service__grid">
-        <figure class="service__figure">
-          <img src="../images/services/garden-path-in-afternoon-light-1280.jpg" srcset="../images/services/garden-path-in-afternoon-light-800.jpg 800w, ../images/services/garden-path-in-afternoon-light-1280.jpg 1280w, ../images/services/garden-path-in-afternoon-light-1600.jpg 1600w" sizes="(min-width: 900px) 50vw, 100vw" width="1600" height="1200" alt="Afternoon light falls across a gravel path beside a newly planted bank with a young citrus tree and tall evergreens beyond." loading="lazy" decoding="async">
-        </figure>
-        <div class="service__main">
-          <p class="eyebrow">Garden Consultation</p>
-          <h2 class="display display--m" id="consultation-title">A walk through your garden.</h2>
+      <div class="wrap service__detail-grid">
+        <div class="service__lead">
+          <p class="eyebrow">Service 01</p>
+          <h2 class="display display--m" id="consultation-title">Garden Consultation</h2>
           <div class="prose">
             <p>Every garden has its own possibilities. Sometimes, all it takes is a fresh perspective.</p>
             <p>During a personal visit, we’ll walk through your garden together, discuss your ideas, and explore practical ways to improve the spaces you live in.</p>
           </div>
+        </div>
+        <div class="service__main">
           <h3 class="eyebrow service__list-title">Your consultation includes</h3>
-          <ul class="ticks"><li>A 90-minute on-site consultation</li><li>Garden layout and opportunities</li><li>Plant selection and placement</li><li>Hillside garden considerations</li><li>Privacy, views and seasonal interest</li><li>Priorities for future improvements</li><li>A written report with annotated photographs</li><li>One follow-up email consultation</li></ul>
+          <ul class="ticks"><li>A 90-minute on-site consultation</li><li>Garden layout and spatial opportunities</li><li>Plant selection and placement</li><li>Hillside garden considerations</li><li>Privacy, views and seasonal interest</li><li>Priorities for future improvements</li><li>A written report with annotated photographs</li><li>One follow-up email consultation</li></ul>
           <div class="actions">
             <a class="btn btn--primary" href="../contact/?service=consultation#inquiry">Request a Consultation</a>
             <a class="btn btn--ghost" href="../files/orinda-garden-consultation-sample.pdf" target="_blank" rel="noopener">View Sample Consultation</a>
@@ -84,22 +106,23 @@
       </div>
     </section>
 
-    <!-- Growing Together: a continuation for existing clients. -->
-    <section class="service service--growing section--linen" id="growing-together" aria-labelledby="growing-title">
+    <!-- Seasonal Garden Visits in detail: a continuation for existing clients. -->
+    <section class="service service--growing section--linen" id="seasonal-visits" aria-labelledby="seasonal-title">
+      <span id="growing-together" aria-hidden="true"></span>
       <div class="wrap service__grid service__grid--reverse">
         <figure class="service__figure service__figure--portrait">
           <img src="../images/services/nursery-visit-1280.jpg" srcset="../images/services/nursery-visit-640.jpg 640w, ../images/services/nursery-visit-1280.jpg 1280w" sizes="(min-width: 900px) 34vw, 100vw" width="1280" height="1707" alt="Young shrubs and fruit trees in nursery pots on a garden centre bench, waiting to be chosen." loading="lazy" decoding="async">
         </figure>
         <div class="service__main">
-          <p class="eyebrow">Growing Together</p>
-          <h2 class="display display--m" id="growing-title">Seasonal garden visits.</h2>
+          <p class="eyebrow">Service 02 · Growing Together</p>
+          <h2 class="display display--m" id="seasonal-title">Seasonal Garden Visits</h2>
           <div class="prose">
             <p>A garden continues to evolve long after planting.</p>
-            <p>I offer follow-up visits to help you observe how your garden is growing, make thoughtful adjustments, and plan for what comes next.</p>
-            <p class="muted">This service is available to existing clients.</p>
+            <p>I return through the seasons to see how your garden is growing, make thoughtful adjustments, and plan what comes next.</p>
+            <p class="muted">Available to existing clients.</p>
           </div>
-          <ul class="ticks"><li>Seasonal garden reviews</li><li>Planting adjustments</li><li>Plant selection and nursery visits together</li><li>Garden maintenance guidance</li><li>Long-term garden planning</li></ul>
-          <div class="actions"><a class="btn btn--ghost" href="../contact/?service=seasonal-visit#inquiry">Arrange a Follow-up Visit</a></div>
+          <ul class="ticks"><li>Seasonal reviews and planting adjustments</li><li>Nursery visits and plant selection</li><li>Garden care guidance</li><li>Long-term garden planning</li></ul>
+          <div class="actions"><a class="btn btn--ghost" href="../contact/?service=seasonal-visit#inquiry">Arrange a Seasonal Visit</a></div>
         </div>
       </div>
     </section>
