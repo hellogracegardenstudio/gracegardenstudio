@@ -1,9 +1,87 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://gracegardenstudio.com/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/"/>
   </url>
   <url>
     <loc>https://gracegardenstudio.com/zh/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/"/>
+  </url>
+  <url>
+    <loc>https://gracegardenstudio.com/gardens/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/gardens/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/gardens/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/gardens/"/>
+  </url>
+  <url>
+    <loc>https://gracegardenstudio.com/zh/gardens/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/gardens/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/gardens/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/gardens/"/>
+  </url>
+  <url>
+    <loc>https://gracegardenstudio.com/gardens/orinda-hillside-garden/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/gardens/orinda-hillside-garden/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/gardens/orinda-hillside-garden/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/gardens/orinda-hillside-garden/"/>
+  </url>
+  <url>
+    <loc>https://gracegardenstudio.com/zh/gardens/orinda-hillside-garden/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/gardens/orinda-hillside-garden/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/gardens/orinda-hillside-garden/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/gardens/orinda-hillside-garden/"/>
+  </url>
+  <url>
+    <loc>https://gracegardenstudio.com/services/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/services/"/>
+  </url>
+  <url>
+    <loc>https://gracegardenstudio.com/zh/services/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/services/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/services/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/services/"/>
+  </url>
+  <url>
+    <loc>https://gracegardenstudio.com/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/about/"/>
+  </url>
+  <url>
+    <loc>https://gracegardenstudio.com/zh/about/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/about/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/about/"/>
+  </url>
+  <url>
+    <loc>https://gracegardenstudio.com/journal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/journal/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/journal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/journal/"/>
+  </url>
+  <url>
+    <loc>https://gracegardenstudio.com/zh/journal/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/journal/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/journal/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/journal/"/>
+  </url>
+  <url>
+    <loc>https://gracegardenstudio.com/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/contact/"/>
+  </url>
+  <url>
+    <loc>https://gracegardenstudio.com/zh/contact/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/contact/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/contact/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/contact/"/>
   </url>
 </urlset>

@@ -1,365 +1,361 @@
 /* Grace Garden Studio
-   Builds the project photos from js/project-data.js and runs the small
-   pieces of behaviour: mobile menu, header, film button, the slope panorama
-   switch, and the large photo viewer.
+   Small pieces of behaviour shared by every page. All wording is written in the
+   pages themselves (06_Tools/pages/), never here, so both languages stay complete.
 
-   The same script serves every language. It holds no wording of its own:
-   photo text comes from project-data.js, and the few phrases it fills in
-   (menu button, panorama buttons) are written in each page's HTML. */
-
+   - Mobile menu and header line
+   - Language links keep the visitor's place (#section and ?service=)
+   - Old one-page addresses (/#project, /#services, ...) go to the new pages
+   - The film's play button (the film never starts by itself)
+   - The Transformation stages (matched photos crossfade in place)
+   - The slope over time (today's panorama, then the garden visualization)
+   - The photo viewer for the extra viewpoints
+   - The inquiry form
+*/
 (function () {
   'use strict';
 
-  var project = window.GGS_PROJECT;
-  var header = document.getElementById('site-header');
+  var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // "en" or "zh", from <html lang="...">.
-  var lang = (document.documentElement.lang || 'en').toLowerCase().split('-')[0];
-  // "" on the English page, "../" on the Chinese page, which is one folder down (zh/).
-  var root = document.documentElement.getAttribute('data-root') || '';
+  function $(selector, root) { return (root || document).querySelector(selector); }
+  function $$(selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); }
 
-  // ---------- Small helpers ----------
+  /* ------------------------------------------------ old addresses */
 
-  function make(tag, attrs, children) {
-    var node = document.createElement(tag);
-    Object.keys(attrs || {}).forEach(function (key) {
-      var value = attrs[key];
-      if (value === null || value === undefined || value === false) return;
-      if (key === 'text') node.textContent = value;
-      else if (key === 'class') node.className = value;
-      else node.setAttribute(key, value);
+  // The previous site was one page with sections. Send old links to the new pages.
+  if (document.body.classList.contains('page-home') && location.hash) {
+    var moved = {
+      '#project': 'gardens/orinda-hillside-garden/',
+      '#film': 'gardens/orinda-hillside-garden/',
+      '#slope': 'gardens/orinda-hillside-garden/#next',
+      '#services': 'services/',
+      '#about': 'about/',
+      '#contact': 'contact/'
+    };
+    if (moved[location.hash]) {
+      location.replace(new URL(moved[location.hash], location.href.split('#')[0]).href);
+      return;
+    }
+  }
+
+  /* ------------------------------------------------ header and menu */
+
+  var header = $('[data-header]');
+  if (header) {
+    var onScroll = function () { header.classList.toggle('is-scrolled', window.scrollY > 8); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  var toggle = $('[data-nav-toggle]');
+  var nav = $('[data-nav]');
+  if (toggle && nav) {
+    var label = $('.nav-toggle__label', toggle);
+    var setMenu = function (open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.classList.toggle('is-open', open);
+      document.documentElement.classList.toggle('no-scroll', open);
+      label.textContent = open ? label.dataset.close : label.dataset.open;
+    };
+    toggle.addEventListener('click', function () { setMenu(toggle.getAttribute('aria-expanded') !== 'true'); });
+    nav.addEventListener('click', function (e) { if (e.target.closest('a')) setMenu(false); });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') { setMenu(false); toggle.focus(); }
     });
-    (children || []).forEach(function (child) {
-      if (child) node.appendChild(child);
-    });
-    return node;
+    window.addEventListener('resize', function () { if (window.innerWidth > 1000) setMenu(false); });
   }
 
-  // A piece of text from project-data.js in the page's language:
-  // "label_zh" on the Chinese page, falling back to the English "label".
-  function say(item, key) {
-    return (lang !== 'en' && item[key + '_' + lang]) || item[key];
+  /* ------------------------------------------------ language links keep the place */
+
+  var langLinks = $$('[data-lang-switch]');
+  langLinks.forEach(function (a) { a.dataset.base = a.getAttribute('href'); });
+  function updateLangLinks() {
+    langLinks.forEach(function (a) { a.setAttribute('href', a.dataset.base + location.search + location.hash); });
   }
+  updateLangLinks();
+  window.addEventListener('hashchange', updateLangLinks);
 
-  function srcset(src, widths) {
-    return widths.map(function (w) { return root + src + '-' + w + '.jpg ' + w + 'w'; }).join(', ');
-  }
+  /* ------------------------------------------------ film */
 
-  function largest(src, widths) {
-    return root + src + '-' + Math.max.apply(null, widths) + '.jpg';
-  }
-
-  // ---------- Before / Timber steps / New planting ----------
-
-  var PHOTO_SIZES = '(min-width: 1200px) 370px, (min-width: 700px) 31vw, 92vw';
-
-  // The three photos open together in the large viewer, as one set.
-  var viewSet = null;
-
-  function buildViews() {
-    var list = document.getElementById('project-views');
-    if (!list || !project.views) return;
-    var widths = project.photoWidths;
-    viewSet = { name: say(project, 'title'), photos: project.views };
-
-    project.views.forEach(function (photo, index) {
-      var image = make('img', {
-        sizes: PHOTO_SIZES,
-        srcset: srcset(photo.src, widths),
-        src: largest(photo.src, widths),
-        width: project.photoWidth,
-        height: project.photoHeight,
-        alt: say(photo, 'alt'),
-        loading: 'lazy',
-        decoding: 'async'
-      });
-      var link = make('a', { class: 'shot', href: largest(photo.src, widths) }, [image]);
-      link.addEventListener('click', function (event) {
-        if (!viewerReady) return; // falls back to opening the large photo itself
-        event.preventDefault();
-        openViewer(viewSet, index);
-      });
-      list.appendChild(make('li', { class: 'sequence-step' }, [
-        make('figure', { class: 'shot-figure' }, [
-          link,
-          make('figcaption', { class: 'shot-caption' }, [
-            make('span', { class: 'shot-label', text: say(photo, 'label') })
-          ])
-        ])
-      ]));
-    });
-  }
-
-  // ---------- The slope over time ----------
-  // The current panorama is shown first. "View mature garden" fades the garden
-  // visualization in over it, in place, and it stays until the visitor goes back.
-  // On phones the whole panorama fits the width; "View larger" makes it taller
-  // and scrollable sideways. It is never cropped or stretched.
-
-  function buildSlope() {
-    var slope = project.slope;
-    var figure = document.getElementById('slope-figure');
-    var stack = document.getElementById('slope-stack');
-    var scroller = document.getElementById('slope-scroll');
-    var actions = document.getElementById('slope-actions');
-    var toggle = document.getElementById('slope-toggle');
-    var zoom = document.getElementById('slope-zoom');
-    var label = document.getElementById('slope-label');
-    if (!slope || !figure || !stack || !scroller) return;
-
-    var sizes = '(min-width: 760px) min(100vw, 1920px), clamp(660px, 186vw, 1020px)';
-    function panorama(item, extraClass) {
-      return make('img', {
-        class: 'slope-image ' + extraClass,
-        sizes: sizes,
-        srcset: srcset(item.src, slope.widths),
-        src: largest(item.src, slope.widths),
-        width: item.width,
-        height: item.height,
-        alt: say(item, 'alt'),
-        loading: 'lazy',
-        decoding: 'async'
-      });
-    }
-    var current = panorama(slope.current, 'slope-current');
-    var mature = panorama(slope.mature, 'slope-mature');
-    mature.setAttribute('aria-hidden', 'true');
-    stack.appendChild(current);
-    stack.appendChild(mature);
-
-    function showMature(on) {
-      figure.classList.toggle('is-mature', on);
-      if (on) {
-        current.setAttribute('aria-hidden', 'true');
-        mature.removeAttribute('aria-hidden');
-      } else {
-        mature.setAttribute('aria-hidden', 'true');
-        current.removeAttribute('aria-hidden');
-      }
-      if (label) label.hidden = !on;
-    }
-
-    // Sideways scrolling is reachable by keyboard whenever there is something to scroll.
-    function syncScrollable() {
-      var scrollable = scroller.scrollWidth > scroller.clientWidth + 1;
-      if (scrollable) {
-        scroller.setAttribute('tabindex', '0');
-        scroller.setAttribute('role', 'group');
-        scroller.setAttribute('aria-label', scroller.getAttribute('data-scroll-label') || '');
-      } else {
-        scroller.removeAttribute('tabindex');
-        scroller.removeAttribute('role');
-        scroller.removeAttribute('aria-label');
-      }
-    }
-
-    function enlarge(on) {
-      figure.classList.toggle('is-enlarged', on);
-      if (zoom) zoom.setAttribute('aria-expanded', on ? 'true' : 'false');
-      if (!on) scroller.scrollLeft = 0;
-      syncScrollable();
-    }
-
-    if (toggle) {
-      toggle.addEventListener('click', function () {
-        showMature(!figure.classList.contains('is-mature'));
-      });
-    }
-    if (zoom) {
-      zoom.setAttribute('aria-expanded', 'false');
-      zoom.addEventListener('click', function () {
-        enlarge(!figure.classList.contains('is-enlarged'));
-      });
-    }
-    if (actions) actions.hidden = false;
-    syncScrollable();
-    window.addEventListener('resize', syncScrollable);
-  }
-
-  // ---------- Film ----------
-  // A visible "Play film" button over the poster. The browser's own controls do
-  // the rest. Nothing plays by itself, and the film does not loop.
-
-  function setUpFilm() {
-    var video = document.getElementById('film-video');
-    var button = document.getElementById('film-play');
-    if (!video || !button || typeof video.play !== 'function') return;
-
-    function sync() {
-      button.hidden = !(video.paused && (video.ended || video.currentTime === 0));
-    }
+  $$('[data-film]').forEach(function (figure) {
+    var video = $('[data-film-video]', figure);
+    var button = $('[data-film-play]', figure);
+    if (!video || !button) return;
+    if (window.innerWidth < 700 && video.poster) video.poster = video.poster.replace('-1600.jpg', '-960.jpg');
+    var sync = function () { button.hidden = !(video.paused && (video.ended || video.currentTime === 0)); };
     button.addEventListener('click', function () {
       if (video.ended) video.currentTime = 0;
-      var started = video.play();
+      var playing = video.play();
+      if (playing && playing.catch) playing.catch(function () { sync(); });
       button.hidden = true;
       video.focus();
-      if (started && typeof started.catch === 'function') started.catch(sync);
     });
-    ['play', 'playing', 'pause', 'ended', 'seeked'].forEach(function (name) {
-      video.addEventListener(name, sync);
-    });
+    ['play', 'playing', 'pause', 'ended', 'seeked'].forEach(function (name) { video.addEventListener(name, sync); });
     sync();
-  }
+  });
 
-  // ---------- Large photo viewer ----------
+  /* ------------------------------------------------ transformation stages */
 
-  var viewer = document.getElementById('viewer');
-  var viewerStage = document.getElementById('viewer-stage');
-  var viewerImage = null; // created the first time a photo is opened
-  var viewerTitle = document.getElementById('viewer-title');
-  var viewerPhases = document.getElementById('viewer-phases');
-  var viewerClose = document.getElementById('viewer-close');
-  var viewerReady = !!(viewer && viewerStage && typeof viewer.showModal === 'function');
-  var current = { view: null, index: 0 };
-
-  function showPhoto(index) {
-    var photos = current.view.photos;
-    var count = photos.length;
-    current.index = ((index % count) + count) % count;
-    var photo = photos[current.index];
-
-    if (!viewerImage) {
-      viewerImage = make('img', { alt: '' });
-      viewerStage.appendChild(viewerImage);
-    }
-    viewerImage.setAttribute('sizes', '100vw');
-    viewerImage.setAttribute('srcset', srcset(photo.src, project.photoWidths));
-    viewerImage.setAttribute('src', largest(photo.src, project.photoWidths));
-    viewerImage.setAttribute('alt', say(photo, 'alt'));
-
-    viewerTitle.textContent = '';
-    viewerTitle.appendChild(make('span', { class: 'viewer-view', text: say(current.view, 'name') }));
-    viewerTitle.appendChild(make('span', { class: 'viewer-caption', text: say(photo, 'caption') || say(photo, 'label') }));
-
-    Array.prototype.forEach.call(viewerPhases.children, function (button, i) {
-      button.setAttribute('aria-pressed', i === current.index ? 'true' : 'false');
-    });
-  }
-
-  function openViewer(view, index) {
-    current.view = view;
-    viewerPhases.textContent = '';
-    view.photos.forEach(function (photo, i) {
-      var button = make('button', { class: 'viewer-phase', type: 'button', text: say(photo, 'label') });
-      button.addEventListener('click', function () { showPhoto(i); });
-      viewerPhases.appendChild(button);
-    });
-    showPhoto(index);
-    document.documentElement.classList.add('viewer-open');
-    viewer.showModal();
-  }
-
-  function setUpViewer() {
-    if (!viewerReady) return;
-    viewerClose.addEventListener('click', function () { viewer.close(); });
-    viewer.addEventListener('close', function () {
-      document.documentElement.classList.remove('viewer-open');
-    });
-    viewer.addEventListener('keydown', function (event) {
-      if (event.key === 'ArrowRight') { showPhoto(current.index + 1); event.preventDefault(); }
-      if (event.key === 'ArrowLeft') { showPhoto(current.index - 1); event.preventDefault(); }
-    });
-  }
-
-  // ---------- Mobile menu ----------
-
-  function setUpMenu() {
-    var toggle = document.querySelector('.nav-toggle');
-    var nav = document.getElementById('site-nav');
-    var label = document.querySelector('.nav-toggle-label');
-    if (!toggle || !nav || !header) return;
-
-    // The button's two labels are written in the page: its text, and data-close.
-    var menuText = label ? label.textContent : '';
-    var closeText = (label && label.getAttribute('data-close')) || menuText;
-
-    function setOpen(open) {
-      header.classList.toggle('nav-open', open);
-      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-      if (label) label.textContent = open ? closeText : menuText;
-    }
-
-    toggle.addEventListener('click', function () {
-      setOpen(!header.classList.contains('nav-open'));
-    });
-    nav.addEventListener('click', function (event) {
-      if (event.target.closest('a')) setOpen(false);
-    });
-    document.addEventListener('keydown', function (event) {
-      if (event.key === 'Escape' && header.classList.contains('nav-open')) {
-        setOpen(false);
-        toggle.focus();
-      }
-    });
-    window.addEventListener('resize', function () {
-      // Once the window is wide enough that the stylesheet hides the Menu button.
-      if (window.getComputedStyle(toggle).display === 'none') setOpen(false);
-    });
-  }
-
-  // ---------- Header: small logo, divider line, current section ----------
-
-  function setUpHeader() {
-    if (!header) return;
-
-    var heroLogo = document.querySelector('.hero-logo');
-    if (heroLogo && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (entries) {
-        header.classList.toggle('show-brand', !entries[0].isIntersecting);
-      }, { rootMargin: '-64px 0px 0px 0px' }).observe(heroLogo);
-    } else {
-      header.classList.add('show-brand');
-    }
-
-    function onScroll() {
-      header.classList.toggle('is-scrolled', window.scrollY > 4);
-    }
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-
-    if (!('IntersectionObserver' in window)) return;
-    var links = {};
-    Array.prototype.forEach.call(document.querySelectorAll('.nav-link'), function (link) {
-      links[link.getAttribute('href').slice(1)] = link;
-    });
-    var spy = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        Object.keys(links).forEach(function (id) {
-          if (id === entry.target.id) links[id].setAttribute('aria-current', 'true');
-          else links[id].removeAttribute('aria-current');
+  $$('[data-stage]').forEach(function (stage) {
+    var images = $$('.stage__img', stage);
+    var notes = $$('.stage__note', stage);
+    var buttons = $$('[data-stage-go]', stage);
+    var current = 0;
+    var go = function (index) {
+      current = (index + images.length) % images.length;
+      [images, notes].forEach(function (list) {
+        list.forEach(function (el, i) {
+          el.classList.toggle('is-active', i === current);
+          if (i === current) el.removeAttribute('aria-hidden'); else el.setAttribute('aria-hidden', 'true');
         });
       });
-    }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(links).forEach(function (id) {
-      var section = document.getElementById(id);
-      if (section) spy.observe(section);
+      buttons.forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === current)); });
+    };
+    // Load the other stages early so the crossfade never waits for a photo.
+    images.forEach(function (img) { img.loading = 'eager'; });
+    buttons.forEach(function (b) { b.addEventListener('click', function () { go(Number(b.dataset.stageGo)); }); });
+    var prev = $('[data-stage-prev]', stage);
+    var next = $('[data-stage-next]', stage);
+    if (prev) prev.addEventListener('click', function () { go(current - 1); });
+    if (next) next.addEventListener('click', function () { go(current + 1); });
+  });
+
+  /* ------------------------------------------------ the slope over time */
+
+  $$('[data-pano]').forEach(function (pano) {
+    var track = $('[data-pano-track]', pano);
+    var frame = $('[data-pano-frame]', pano);
+    var scroller = $('[data-pano-scroll]', pano);
+    var label = $('[data-pano-label]', pano);
+    var status = $('[data-pano-status]', pano);
+    var controls = $('[data-pano-controls]', pano);
+    var future = $('.pano__img--future', pano);
+    var showButtons = $$('[data-pano-show]', pano);
+    var playButton = $('[data-pano-play]', pano);
+    var zoomButton = $('[data-pano-zoom]', pano);
+    var todayText = showButtons[0].textContent;
+    var zoom = 2.4;                   // how far in the reveal starts
+    var animation = null;
+    var timer = null;
+    var watcher = null;
+    // Once the visitor chooses a view or enlarges it, the sequence never starts by itself.
+    var takeControl = function () { if (watcher) { watcher.disconnect(); watcher = null; } };
+
+    controls.hidden = false;
+    if (reduceMotion || !track.animate) playButton.hidden = true;
+
+    var stop = function () {
+      if (animation) { animation.cancel(); animation = null; }
+      clearTimeout(timer);
+      track.style.transform = '';
+    };
+    var show = function (isFuture) {
+      pano.classList.toggle('is-future', isFuture);
+      label.hidden = !isFuture;
+      if (isFuture) future.removeAttribute('aria-hidden'); else future.setAttribute('aria-hidden', 'true');
+      status.textContent = isFuture ? label.textContent : todayText;
+      showButtons.forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.panoShow === 'future') === isFuture)); });
+    };
+    // 1 begin at the left staircase, 2 reveal left to right with a slow start,
+    // 3 settle on the whole panorama with both stairs, 4 fade to the visualization, 5 hold.
+    var play = function () {
+      if (pano.classList.contains('is-enlarged')) enlarge(false);
+      stop();
+      show(false);
+      var end = (1 - 1 / zoom) * 100;
+      animation = track.animate([
+        { transform: 'scale(' + zoom + ') translateX(0%)', offset: 0 },
+        { transform: 'scale(' + zoom + ') translateX(0%)', offset: 0.1, easing: 'cubic-bezier(0.6, 0, 0.3, 1)' },
+        { transform: 'scale(' + zoom + ') translateX(-' + end + '%)', offset: 0.64, easing: 'cubic-bezier(0.45, 0, 0.25, 1)' },
+        { transform: 'scale(1) translateX(0%)', offset: 1 }
+      ], { duration: 13000, fill: 'forwards' });
+      animation.onfinish = function () {
+        animation = null;
+        track.style.transform = '';
+        timer = setTimeout(function () { show(true); }, 1500);
+      };
+    };
+
+    showButtons.forEach(function (b) {
+      b.addEventListener('click', function () { takeControl(); stop(); show(b.dataset.panoShow === 'future'); });
     });
-  }
+    playButton.addEventListener('click', function () { takeControl(); play(); });
 
-  // ---------- Language links ----------
+    var enlarge = function (on) {
+      stop();
+      pano.classList.toggle('is-enlarged', on);
+      zoomButton.setAttribute('aria-expanded', String(on));
+      zoomButton.textContent = on ? zoomButton.dataset.labelOut : zoomButton.dataset.labelIn;
+      scroller.scrollLeft = 0;
+      if (on) {
+        scroller.setAttribute('tabindex', '0');
+        scroller.setAttribute('role', 'group');
+        scroller.setAttribute('aria-label', scroller.dataset.scrollLabel);
+      } else {
+        ['tabindex', 'role', 'aria-label'].forEach(function (a) { scroller.removeAttribute(a); });
+      }
+    };
+    zoomButton.addEventListener('click', function () { takeControl(); enlarge(!pano.classList.contains('is-enlarged')); });
 
-  // Switching language keeps the visitor in the section they were reading.
-  function setUpLanguageLinks() {
-    Array.prototype.forEach.call(document.querySelectorAll('.lang-link'), function (link) {
-      var page = link.getAttribute('href').split('#')[0];
-      link.addEventListener('click', function () {
-        var here = document.querySelector('.nav-link[aria-current="true"]');
-        var section = here ? here.getAttribute('href') : '';
-        link.setAttribute('href', page + (section && section !== '#home' ? section : ''));
+    // Play once, when the panorama is well in view. With reduced motion the
+    // whole of today's garden is shown and the visitor switches views.
+    if (!reduceMotion && track.animate && 'IntersectionObserver' in window) {
+      track.style.transform = 'scale(' + zoom + ')';
+      watcher = new IntersectionObserver(function (entries) {
+        if (entries[0].isIntersecting) { takeControl(); play(); }
+      }, { threshold: 0.65 });
+      watcher.observe(frame);
+    }
+  });
+
+  /* ------------------------------------------------ photo viewer */
+
+  var dialog = $('[data-viewer-dialog]');
+  if (dialog && dialog.showModal) {
+    var viewImg = $('[data-viewer-img]', dialog);
+    var viewText = $('[data-viewer-text]', dialog);
+    var group = [];
+    var index = 0;
+    var opener = null;
+    var showPhoto = function (i) {
+      index = (i + group.length) % group.length;
+      var link = group[index];
+      viewImg.src = link.getAttribute('href');
+      viewImg.alt = $('img', link).alt;
+      viewText.textContent = link.dataset.viewerCaption;
+    };
+    $$('[data-viewer]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        opener = link;
+        group = $$('[data-viewer-group="' + link.dataset.viewerGroup + '"]');
+        showPhoto(group.indexOf(link));
+        dialog.showModal();
       });
     });
+    $('[data-viewer-close]', dialog).addEventListener('click', function () { dialog.close(); });
+    $('[data-viewer-prev]', dialog).addEventListener('click', function () { showPhoto(index - 1); });
+    $('[data-viewer-next]', dialog).addEventListener('click', function () { showPhoto(index + 1); });
+    dialog.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') showPhoto(index - 1);
+      if (e.key === 'ArrowRight') showPhoto(index + 1);
+    });
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener('close', function () { if (opener) opener.focus(); });
   }
 
-  // ---------- Go ----------
+  /* ------------------------------------------------ inquiry form */
 
-  setUpMenu();
-  setUpHeader();
-  setUpLanguageLinks();
-  setUpViewer();
-  setUpFilm();
-  if (project) {
-    buildViews();
-    buildSlope();
+  var form = $('[data-inquiry]');
+  if (form) {
+    var d = form.dataset;
+    var endpoint = (d.endpoint || '').trim();
+    var statusBox = $('[data-inquiry-status]', form);
+    var submit = $('[data-inquiry-submit]', form);
+    var photosField = $('[data-photos]', form);
+    var photosInput = $('#f-photos', form);
+    var maxFiles = 5;
+    var maxBytes = 10 * 1024 * 1024;
+    var allowed = /\.(jpe?g|png|heic|heif|webp)$/i;
+
+    // Without a form service the message goes through the visitor's email app,
+    // where photos are attached; the upload field is not shown.
+    if (!endpoint) {
+      photosField.hidden = true;
+      photosInput.disabled = true;
+      $('[data-photos-mail]', form).hidden = false;
+    }
+
+    // ?service=hillside etc. from the Services page buttons.
+    var wanted = new URLSearchParams(location.search).get('service');
+    if (wanted) {
+      var radio = $('input[name="service"][value="' + wanted.replace(/[^a-z-]/g, '') + '"]', form);
+      if (radio) radio.checked = true;
+    }
+
+    var setStatus = function (text, isError) {
+      statusBox.textContent = text;
+      statusBox.hidden = !text;
+      statusBox.classList.toggle('is-error', !!isError);
+    };
+    var setError = function (id, text) {
+      var box = $('#' + id + '-error', form);
+      var control = id === 'f-service' ? $('#f-service', form) : $('#' + id, form);
+      box.textContent = text || '';
+      box.hidden = !text;
+      if (id !== 'f-service') {
+        if (text) {
+          control.setAttribute('aria-invalid', 'true');
+          control.setAttribute('aria-errormessage', id + '-error');
+        } else {
+          control.removeAttribute('aria-invalid');
+          control.removeAttribute('aria-errormessage');
+        }
+      }
+      return !text;
+    };
+    var value = function (name) { var el = form.elements[name]; return el ? String(el.value || '').trim() : ''; };
+
+    var validate = function () {
+      var firstBad = null;
+      var check = function (id, ok, message) {
+        setError(id, ok ? '' : message);
+        if (!ok && !firstBad) firstBad = id === 'f-service' ? $('input[name="service"]', form) : $('#' + id, form);
+      };
+      check('f-name', value('name') !== '', d.msgRequired);
+      var email = value('email');
+      check('f-email', email !== '' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email), email ? d.msgEmail : d.msgRequired);
+      check('f-city', value('city') !== '', d.msgRequired);
+      check('f-service', !!$('input[name="service"]:checked', form), d.msgService);
+      check('f-message', value('message') !== '', d.msgRequired);
+      if (endpoint && photosInput.files) {
+        var files = Array.prototype.slice.call(photosInput.files);
+        var photoProblem = '';
+        if (files.length > maxFiles) photoProblem = d.msgFilesCount;
+        else if (files.some(function (f) { return !allowed.test(f.name); })) photoProblem = d.msgFilesType;
+        else if (files.some(function (f) { return f.size > maxBytes; })) photoProblem = d.msgFilesSize;
+        check('f-photos', !photoProblem, photoProblem);
+      }
+      if (firstBad) {
+        setStatus(d.msgSummary, true);
+        firstBad.focus();
+        return false;
+      }
+      setStatus('');
+      return true;
+    };
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      if (!validate()) return;
+      if (value('website')) return;   // filled in by spam robots only
+
+      var chosen = $('input[name="service"]:checked', form);
+      if (!endpoint) {
+        var lines = [
+          d.labelName + ': ' + value('name'),
+          d.labelEmail + ': ' + value('email'),
+          d.labelCity + ': ' + value('city'),
+          d.labelService + ' ' + chosen.dataset.label
+        ];
+        if (value('heard')) lines.push(d.labelHeard + ' ' + value('heard'));
+        lines.push('', d.labelMessage, value('message'));
+        var subject = d.msgSubject + ' ' + value('name');
+        location.href = 'mailto:' + d.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
+        setStatus(d.msgMailOpened, false);
+        statusBox.focus();
+        return;
+      }
+
+      setStatus(d.msgSending, false);
+      submit.disabled = true;
+      fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          form.reset();
+          setStatus(d.msgSuccess, false);
+        })
+        .catch(function () { setStatus(d.msgFailure, true); })
+        .then(function () { submit.disabled = false; statusBox.focus(); });
+    });
   }
 })();

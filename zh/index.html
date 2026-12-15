@@ -1,242 +1,237 @@
 <!doctype html>
-<!-- Chinese (Simplified) version of ../index.html: the same page with the text translated.
-     This file sits one folder down, so its paths to images, CSS and scripts start with "../".
-     Photo labels and descriptions come from ../js/project-data.js (the "..._zh" lines). -->
-<html lang="zh-Hans" data-root="../">
+<html lang="zh-Hans">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Grace Garden Studio | 东湾山坡与后院景观设计</title>
-  <meta name="description" content="Grace Garden Studio 是一家位于加州奥林达（Orinda）的住宅景观设计工作室，为东湾的山坡和后院做景观设计。">
-  <meta name="theme-color" content="#ffffff">
-
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Grace Garden Studio">
-  <meta property="og:title" content="Grace Garden Studio">
-  <meta property="og:description" content="东湾山坡与后院景观设计。工作室位于加州奥林达（Orinda）。">
-
-  <!-- This page's official address, and the picture shown when its link is shared. -->
+  <title>Grace Garden Studio | 奥林达与东湾住宅花园设计</title>
+  <meta name="description" content="Grace Garden Studio 是位于加州奥林达的独立住宅花园设计工作室，为东湾地区提供坡地花园、种植设计与家庭花园设计，可用中英文沟通。">
+  <meta name="theme-color" content="#f6f2ea">
   <link rel="canonical" href="https://gracegardenstudio.com/zh/">
-  <meta property="og:url" content="https://gracegardenstudio.com/zh/">
-  <meta property="og:image" content="https://gracegardenstudio.com/images/brand/grace-garden-studio-share.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="完工后的山坡花园：带扶手和步道灯的木台阶，旁边是铺了树皮、种着观赏草的斜坡。">
-  <meta name="twitter:card" content="summary_large_image">
-
-  <!-- The same page in each language. Both pages carry this same list. -->
   <link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/">
   <link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/">
   <link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Grace Garden Studio">
+  <meta property="og:title" content="Grace Garden Studio | 奥林达与东湾住宅花园设计">
+  <meta property="og:description" content="Grace Garden Studio 是位于加州奥林达的独立住宅花园设计工作室，为东湾地区提供坡地花园、种植设计与家庭花园设计，可用中英文沟通。">
+  <meta property="og:url" content="https://gracegardenstudio.com/zh/">
+  <meta property="og:image" content="https://gracegardenstudio.com/images/brand/grace-garden-studio-share.jpg">
+  <meta property="og:image:alt" content="花园的今天：两道带扶手的木台阶分列坡地两侧，坡上种着观赏草和果树苗。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:locale:alternate" content="en_US">
-
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" type="image/png" sizes="48x48" href="../images/brand/favicon-48.png">
   <link rel="apple-touch-icon" href="../images/brand/apple-touch-icon.png">
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300..600;1,9..40,400&family=Noto+Serif+SC:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="../css/styles.css">
-
-  <script>document.documentElement.className = 'js';</script>
-  <script src="../js/project-data.js" defer></script>
+  <script>document.documentElement.classList.add('js');</script>
   <script src="../js/site.js" defer></script>
 </head>
-<body>
+<body class="page-home">
   <a class="skip-link" href="#main">跳到正文</a>
-
-  <header class="site-header" id="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="#home" aria-label="Grace Garden Studio，回到页面顶部">
-        <img src="../images/brand/grace-garden-studio-logo-160.jpg" width="160" height="160" alt="Grace Garden Studio 标志">
+  <header class="site-header" data-header>
+    <div class="site-header__inner">
+      <a class="brand" href="../zh/">
+        <img class="brand__mark" src="../images/brand/grace-garden-studio-logo-160.jpg" width="160" height="160" alt="">
+        <span class="brand__name">Grace Garden Studio</span>
       </a>
-
-      <!-- Language choice. The same two links are repeated in the footer. -->
-      <nav class="lang-switch" aria-label="语言">
-        <a class="lang-link" href="../" lang="en" hreflang="en"><span class="lang-short" aria-hidden="true">EN</span><span class="lang-full">English</span></a>
-        <a class="lang-link" href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">中文</a>
-      </nav>
-
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
-        <span class="nav-toggle-bars" aria-hidden="true"></span>
-        <span class="nav-toggle-label" data-close="关闭">菜单</span>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-nav-toggle>
+        <span class="nav-toggle__bars" aria-hidden="true"></span>
+        <span class="nav-toggle__label" data-open="菜单" data-close="关闭">菜单</span>
       </button>
-
-      <nav class="site-nav" id="site-nav" aria-label="页面导航">
-        <a class="nav-link" href="#home">首页</a>
-        <a class="nav-link" href="#project">精选项目</a>
-        <a class="nav-link" href="#services">服务</a>
-        <a class="nav-link" href="#about">关于</a>
-        <a class="nav-link" href="#contact">联系</a>
-        <a class="btn btn-primary btn-small" href="mailto:hellogracegardenstudio@gmail.com">给林琳发邮件</a>
+      <nav class="nav" id="site-nav" aria-label="主菜单" data-nav>
+        <a class="nav__link" href="../zh/" aria-current="page">首页</a><a class="nav__link" href="../zh/gardens/">花园作品</a><a class="nav__link" href="../zh/services/">设计服务</a><a class="nav__link" href="../zh/about/">关于我</a><a class="nav__link" href="../zh/journal/">花园随笔</a><a class="nav__link" href="../zh/contact/">联系我</a>
+        <a class="nav__lang" href="../" lang="en" hreflang="en" aria-label="Read this page in English" data-lang-switch>English</a>
       </nav>
     </div>
   </header>
-
   <main id="main">
+    <!-- 01 Hero -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__intro">
+        <h1 class="hero__title display" id="hero-title">和你一起<wbr>成长的花园</h1>
+        <div class="hero__aside">
+          <p class="hero__lede">专注于东湾山坡与住宅庭院设计。</p>
+          <p class="hero__place">立足奥林达，服务周边社区。</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="../zh/gardens/orinda-hillside-garden/">走进花园</a>
+            <a class="btn btn--ghost" href="../zh/services/">设计咨询</a>
+          </div>
+        </div>
+      </div>
+      
+      <figure class="film" data-film>
+        <div class="film__frame">
+          <video class="film__video" controls playsinline preload="none" width="1280" height="720"
+            poster="../images/orinda-hillside-garden/film-poster-1600.jpg"
+            aria-label="《与奥林达一起生长》，一分钟配乐短片"
+            aria-describedby="film-description" data-film-video>
+            <source src="../video/growing-with-orinda.mp4" type="video/mp4">
+            <p>您的浏览器无法在这里播放影片。
+              <a href="../video/growing-with-orinda.mp4">打开影片（MP4，1 分钟）</a></p>
+          </video>
+          <button class="film__play" type="button" hidden data-film-play>
+            <span class="film__play-icon" aria-hidden="true"></span>
+            <span class="film__play-text">播放影片</span>
+            <span class="film__play-meta">1 分钟 · 有声</span>
+          </button>
+        </div>
+        <figcaption class="wrap film__caption">
+          <span class="film__title">与奥林达一起生长</span>
+          <span id="film-description">从奥林达山间的晨雾，到加州罂粟、山脊小路、我们家的木台阶、还在盆里等待栽种的柑橘，再到今天的山坡。影片最后是一幅花园成熟效果示意图，展现这片山坡将来可能的样子。</span>
+        </figcaption>
+      </figure>
+    </section>
 
-    <!-- HOME -->
-    <section class="hero" id="home" aria-labelledby="home-title">
-      <div class="wrap hero-inner">
-        <h1 class="hero-logo" id="home-title">
-          <img
-            src="../images/brand/grace-garden-studio-logo-800.jpg"
-            srcset="../images/brand/grace-garden-studio-logo-480.jpg 480w, ../images/brand/grace-garden-studio-logo-800.jpg 800w"
-            sizes="(min-width: 900px) 400px, 260px"
-            width="800" height="800"
-            alt="Grace Garden Studio">
-        </h1>
-        <div class="hero-copy">
-          <!-- <wbr> marks where a heading may wrap, so a line never ends in the middle of a word. -->
-          <p class="hero-tagline">东湾山坡与后院<wbr>景观设计</p>
-          <p class="eyebrow hero-place">位于加州奥林达（Orinda）</p>
-          <div class="button-row">
-            <a class="btn btn-primary" href="#project">看看这座花园</a>
-            <a class="btn btn-outline" href="mailto:hellogracegardenstudio@gmail.com">给林琳发邮件</a>
+    <!-- 02 Design philosophy -->
+    <section class="section philosophy" aria-labelledby="philosophy-title">
+      <div class="wrap philosophy__grid">
+        <figure class="philosophy__image">
+          <img src="../images/orinda-hillside-garden/citrus-leaves-1280.jpg" srcset="../images/orinda-hillside-garden/citrus-leaves-640.jpg 640w, ../images/orinda-hillside-garden/citrus-leaves-1280.jpg 1280w" sizes="(min-width: 900px) 46vw, 100vw" width="1280" height="720" alt="逆光下新长出的柑橘嫩叶。" loading="lazy" decoding="async">
+        </figure>
+        <div class="philosophy__text">
+          <h2 class="display display--m" id="philosophy-title">花园，需要时间。</h2>
+          <div class="prose">
+            <p>一座花园，从来没有真正完工的那一天。</p>
+            <p>它随着四季更替，随着植物生长，也随着一家人的生活而变化。</p>
+            <p>我喜欢从已有的环境出发，珍惜一棵老树，保留一片树荫，寻找那些尚未被发现的可能。通过一点一点的改变，让花园逐渐成为生活的一部分。</p>
+            <p class="philosophy__close">有时候，一切只需要从一起在院子里走走开始。</p>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FEATURED PROJECT: Growing with Orinda.
-         The film is written here; the photos, their labels and descriptions come from js/project-data.js. -->
-    <section class="project" id="project" aria-labelledby="project-title">
+    <!-- 03 Featured garden -->
+    <section class="section section--flush featured" aria-labelledby="featured-title">
+      <figure class="featured__image">
+        <img src="../images/orinda-hillside-garden/garden-today-1536.jpg" srcset="../images/orinda-hillside-garden/garden-today-1024.jpg 1024w, ../images/orinda-hillside-garden/garden-today-1536.jpg 1536w, ../images/orinda-hillside-garden/garden-today-2048.jpg 2048w" sizes="100vw" width="2048" height="682" alt="花园的今天：两道配有扶手和步道灯的木台阶，框出一大片山坡，坡上成行种着澳洲麦冬（Lomandra）和果树苗，后面是高大的常绿树。" loading="lazy" decoding="async">
+        <figcaption class="wrap caption">花园的今天</figcaption>
+      </figure>
+      <div class="wrap featured__grid">
+        <div>
+          <p class="eyebrow">花园作品</p>
+          <h2 class="display display--m" id="featured-title">奥林达<wbr>山坡花园</h2>
+          <p class="subtitle">我们家的花园，一个仍在继续的故事。</p>
+        </div>
+        <div class="prose">
+          <p>我们的花园，始于一片陡峭的山坡、一段饱经风雨的木台阶，和一片我们早已爱上的山景。</p>
+          <p>慢慢地，我们开始想象，这片山坡怎样才能成为日常生活的一部分。</p>
+          <p class="featured__list">一条可以走下去的小路，一处可以停下来的地方，一些可以采摘的果实，一片可以看着四季变换的风景。</p>
+          <p>Grace Garden Studio 的设计理念，正是从这里扎根。</p>
+          <div class="actions"><a class="btn btn--primary" href="../zh/gardens/orinda-hillside-garden/">走进花园</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 Services overview -->
+    <section class="section section--linen services-overview" aria-labelledby="services-overview-title">
       <div class="wrap">
-        <div class="project-intro">
-          <div>
-            <p class="eyebrow">精选项目</p>
-            <h2 id="project-title">与奥林达<wbr>一起生长</h2>
-            <p class="project-place">加州奥林达（Orinda）</p>
-          </div>
-          <p class="lede">山脊上的小径蜿蜒而去，消失在视线之外。家里，两道木台阶顺着山坡而下。我们在两道台阶之间种下柑橘和成片的澳洲麦冬（Lomandra），也为远处的山丘留出了视野。</p>
+        <div class="section-head">
+          <p class="eyebrow">设计服务</p>
+          <h2 class="display display--m" id="services-overview-title">用心设计，按你的节奏来。</h2>
         </div>
+        <div class="service-mosaic">
+          <a class="service-tile service-tile--feature" href="../zh/services/#hillside">
+            <img class="service-tile__image" src="../images/orinda-hillside-garden/left-staircase-1280.jpg" srcset="../images/orinda-hillside-garden/left-staircase-640.jpg 640w, ../images/orinda-hillside-garden/left-staircase-1280.jpg 1280w" sizes="(min-width: 900px) 58vw, 100vw" width="1280" height="720" alt="带扶手和步道灯的木台阶，沿着新种植的山坡向下延伸。" loading="lazy" decoding="async">
+            <span class="service-tile__body">
+              <span class="service-tile__number">02</span>
+              <span class="service-tile__title">坡地花园设计</span>
+              <span class="service-tile__text">为上坡和下坡花园规划种植、视野、动线和停留的地方。</span>
+            </span>
+          </a>
+          <a class="service-tile" href="../zh/services/#consultation">
+            <span class="service-tile__number">01</span>
+            <span class="service-tile__title">花园设计咨询</span>
+            <span class="service-tile__text">用 90 分钟一起走遍你的花园，之后附上一份书面报告和清晰的下一步建议。</span>
+            <span class="service-tile__price">$500</span>
+          </a>
+          <a class="service-tile" href="../zh/services/#residential">
+            <span class="service-tile__number">03</span>
+            <span class="service-tile__title">住宅庭院设计</span>
+            <span class="service-tile__text">围绕一家人的生活方式，设计前院与后院。</span>
+          </a>
+          <a class="service-tile" href="../zh/services/#growing-together">
+            <span class="service-tile__number">04</span>
+            <span class="service-tile__title">陪伴花园成长</span>
+            <span class="service-tile__text">在花园慢慢长成的过程中，按季节上门，持续给出建议。</span>
+          </a>
+        </div>
+        <div class="actions"><a class="btn btn--ghost" href="../zh/services/">了解设计服务</a></div>
+      </div>
+    </section>
 
-        <!-- The film leads the project. It never starts by itself and never loops. -->
-        <figure class="film" id="film">
-          <div class="film-frame">
-            <video id="film-video" controls playsinline preload="none" width="1280" height="720"
-              poster="../images/growing-with-orinda/film-poster.jpg"
-              aria-label="《与奥林达一起生长》，一分钟影片" aria-describedby="film-description">
-              <source src="../video/growing-with-orinda.mp4" type="video/mp4">
-              <p>您的浏览器无法在这里播放这部影片。 <a href="../video/growing-with-orinda.mp4">打开影片（MP4，1 分钟）</a></p>
-            </video>
-            <button class="film-play" id="film-play" type="button" hidden>
-              <span class="film-play-icon" aria-hidden="true"></span>
-              <span>播放影片 · 1 分钟</span>
-            </button>
-          </div>
-          <figcaption class="visually-hidden" id="film-description">一部一分钟、有声音的影片。雾气从山间散开，小径沿着山脊弯过，加州罂粟花静静开放。镜头穿过街区，来到木台阶前，看到在露台上等待栽种的苗木，和阳光下的柑橘叶。最后，花园现在的全景从左向右缓缓展开，花园渐渐长满。</figcaption>
+    <!-- 05 Meet Lin. Text only until a portrait of Lin in the garden is supplied. -->
+    <section class="section meet" aria-labelledby="meet-title">
+      <div class="wrap wrap--narrow meet__inner">
+        <p class="eyebrow">认识林琳</p>
+        <h2 class="display display--m" id="meet-title">亲力亲为的<wbr>花园设计。</h2>
+        <div class="prose prose--large">
+          <p>我是林琳（Lin），一名住在加州奥林达的景观设计师。</p>
+          <p>在景观设计行业工作十多年之后，我创立了 Grace Garden Studio，希望能更直接地与屋主合作，设计出与居住者一起成长、一起变化的花园。</p>
+        </div>
+        <a class="link-arrow" href="../zh/about/">关于林琳</a>
+      </div>
+    </section>
+
+    <!-- 06 Journal preview. No articles are published yet, so this is an introduction only. -->
+    <section class="section section--linen journal-preview" aria-labelledby="journal-preview-title">
+      <div class="wrap journal-preview__grid">
+        <figure class="journal-preview__image">
+          <img src="../images/orinda-hillside-garden/lomandra-1280.jpg" srcset="../images/orinda-hillside-garden/lomandra-640.jpg 640w, ../images/orinda-hillside-garden/lomandra-1280.jpg 1280w" sizes="(min-width: 900px) 40vw, 100vw" width="1280" height="720" alt="柔和光线下，澳洲麦冬（Lomandra）细长的浅绿色叶片。" loading="lazy" decoding="async">
         </figure>
-
-        <!-- Before / Timber steps / New planting, filled in from js/project-data.js. -->
-        <ol class="sequence-row project-views" id="project-views"></ol>
-        <noscript><p class="note">需要启用 JavaScript 才能显示项目照片。</p></noscript>
-      </div>
-
-      <!-- The slope over time: the current panorama, and the garden visualization
-           that fades in over it only when the visitor asks. Filled in from js/project-data.js. -->
-      <div class="slope" id="slope" aria-labelledby="slope-title">
-        <div class="wrap">
-          <h3 class="slope-title" id="slope-title">时间里的山坡</h3>
-        </div>
-        <figure class="slope-figure" id="slope-figure">
-          <div class="slope-scroll" id="slope-scroll" data-scroll-label="放大的山坡全景。左右滚动可查看全部。">
-            <div class="slope-stack" id="slope-stack"></div>
+        <div>
+          <p class="eyebrow">花园随笔</p>
+          <h2 class="display display--m" id="journal-preview-title">花园随笔</h2>
+          <div class="prose">
+            <p>来自奥林达一座花园的观察、设计想法和小故事：关于植物，关于坡地生活，也关于户外的日常。</p>
+            <p class="muted">第一批随笔正在写作中。</p>
           </div>
-          <figcaption class="wrap slope-caption">
-            <p class="slope-status" aria-live="polite"><span class="eyebrow slope-label" id="slope-label" hidden>花园效果示意</span></p>
-            <div class="slope-actions" id="slope-actions" hidden>
-              <button class="btn btn-outline btn-small slope-zoom" id="slope-zoom" type="button" aria-controls="slope-scroll">
-                <span class="slope-zoom-in">放大查看</span>
-                <span class="slope-zoom-out">缩回全宽</span>
-              </button>
-              <button class="btn btn-outline btn-small slope-toggle" id="slope-toggle" type="button" aria-controls="slope-stack">
-                <span class="slope-to-mature">看看成熟后的花园</span>
-                <span class="slope-to-current">回到现在的花园</span>
-              </button>
-            </div>
-          </figcaption>
-        </figure>
-      </div>
-
-      <div class="wrap project-cta">
-        <a class="btn btn-primary" href="mailto:hellogracegardenstudio@gmail.com">给林琳发邮件</a>
-      </div>
-    </section>
-
-    <!-- SERVICES -->
-    <section class="services band" id="services" aria-labelledby="services-title">
-      <div class="wrap">
-        <h2 class="eyebrow" id="services-title">服务</h2>
-        <div class="service-grid">
-          <article class="service">
-            <h3>山坡花园改造</h3>
-            <p>为住宅坡地花园提供概念布局和种植方案。我们会探讨小路和台阶可以设在哪里，怎样把花园的各个部分连接起来，以及沿途种些什么。</p>
-          </article>
-          <article class="service">
-            <h3>后院设计</h3>
-            <p>为日常生活的后院提供概念布局和种植方案，留出户外用餐、玩耍、放松和种植的空间。</p>
-          </article>
+          <a class="link-arrow" href="../zh/journal/">阅读花园随笔</a>
         </div>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="about" id="about" aria-labelledby="about-title">
-      <div class="wrap about-inner">
-        <div class="about-copy">
-          <h2 class="eyebrow" id="about-title">关于</h2>
-          <p class="lede">Grace Garden Studio 这个名字，来自我的女儿 Grace。在奥林达的山坡花园里，我们常常一起留意哪些植物正在生长，自上次走下台阶以来又有了哪些变化。这些小小的时刻，正是我喜爱花园的地方，也是我做设计时心里想着的事。</p>
-          <p>我是林琳，一名有十多年经验的景观设计师。我拥有艺术与设计学士学位，以及密歇根大学景观建筑学硕士学位。</p>
-          <p class="signature"><strong>林琳</strong>，创始人、景观设计师</p>
-        </div>
-        <figure class="about-photo">
-          <img
-            src="../images/brand/about-1122.jpg"
-            srcset="../images/brand/about-600.jpg 600w, ../images/brand/about-1122.jpg 1122w"
-            sizes="(min-width: 900px) 440px, (min-width: 520px) 440px, 92vw"
-            width="1122" height="1402"
-            loading="lazy" decoding="async"
-            alt="Grace 站在一盆盆等待栽种的植物中间。">
-        </figure>
+    <!-- 07 Closing invitation -->
+    <section class="invitation" aria-labelledby="invitation-title">
+      <figure class="invitation__image">
+        <img src="../images/orinda-hillside-garden/ridge-trail-1280.jpg" srcset="../images/orinda-hillside-garden/ridge-trail-640.jpg 640w, ../images/orinda-hillside-garden/ridge-trail-1280.jpg 1280w" sizes="100vw" width="1280" height="720" alt="奥林达山间，一条土路越过长满夏季干草和橡树的山脊。" loading="lazy" decoding="async">
+      </figure>
+      <div class="wrap invitation__text">
+        <h2 class="display display--l" id="invitation-title">有时候，<wbr>一切从一起走走开始。</h2>
+        <p class="invitation__lede">一起看看，你的花园可以变成什么样子。</p>
+        <a class="btn btn--light" href="../zh/contact/">开始聊聊</a>
       </div>
     </section>
-
-    <!-- CONTACT -->
-    <section class="contact band" id="contact" aria-labelledby="contact-title">
-      <div class="wrap contact-inner">
-        <h2 class="eyebrow" id="contact-title">联系</h2>
-        <p class="contact-ask">和我聊聊您的院子、<wbr>所在的位置，<wbr>以及您想改变的地方。</p>
-        <a class="btn btn-primary btn-large" href="mailto:hellogracegardenstudio@gmail.com">给林琳发邮件</a>
-        <p class="contact-address"><a href="mailto:hellogracegardenstudio@gmail.com">hellogracegardenstudio@gmail.com</a></p>
-      </div>
-    </section>
-
   </main>
-
   <footer class="site-footer">
-    <div class="wrap footer-inner">
-      <img class="footer-logo" src="../images/brand/grace-garden-studio-logo-480.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Grace Garden Studio 标志">
-      <p class="footer-line">Grace Garden Studio · 加州奥林达</p>
-      <p class="lang-switch footer-langs">
-        <a class="lang-link" href="../" lang="en" hreflang="en">English</a>
-        <a class="lang-link" href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="true">中文</a>
-      </p>
-      <p class="footer-small">© 2026 Grace Garden Studio · <a href="#home">回到顶部</a></p>
+    <div class="wrap site-footer__inner">
+      <div class="site-footer__brand">
+        <img class="site-footer__logo" src="../images/brand/grace-garden-studio-logo-480.jpg" width="480" height="480" loading="lazy" decoding="async" alt="Grace Garden Studio">
+        <p class="site-footer__line">用心设计，从容营造。</p>
+      </div>
+      <div class="site-footer__cols">
+        <div>
+          <p class="eyebrow">工作室</p>
+          <p>Grace Garden Studio<br>加州奥林达<br>服务东湾地区</p>
+          <p>提供中英文咨询</p>
+        </div>
+        <div>
+          <p class="eyebrow">联系方式</p>
+          <p><a href="mailto:hellogracegardenstudio@gmail.com">hellogracegardenstudio@gmail.com</a></p>
+          <p><a class="link-arrow" href="../zh/contact/">开始聊聊</a></p>
+        </div>
+        <nav aria-label="页脚菜单">
+          <p class="eyebrow">页面</p>
+          <ul class="site-footer__nav"><li><a href="../zh/">首页</a></li><li><a href="../zh/gardens/">花园作品</a></li><li><a href="../zh/services/">设计服务</a></li><li><a href="../zh/about/">关于我</a></li><li><a href="../zh/journal/">花园随笔</a></li><li><a href="../zh/contact/">联系我</a></li></ul>
+        </nav>
+      </div>
+    </div>
+    <div class="wrap site-footer__base">
+      <p>© 2026 Grace Garden Studio</p>
+      <p><a href="../" lang="en" hreflang="en" data-lang-switch>English</a></p>
     </div>
   </footer>
-
-  <!-- Large photo viewer, opened by clicking any of the project photos. -->
-  <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
-    <div class="viewer-bar">
-      <p class="viewer-title" id="viewer-title"></p>
-      <button class="viewer-close" type="button" id="viewer-close" aria-label="关闭照片查看器">
-        <span aria-hidden="true">×</span>
-      </button>
-    </div>
-    <div class="viewer-stage" id="viewer-stage"></div>
-    <div class="viewer-phases" id="viewer-phases" role="group" aria-label="选择阶段"></div>
-  </dialog>
 </body>
 </html>
