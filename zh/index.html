@@ -99,40 +99,69 @@
       </div>
     </section>
 
-    <!-- FEATURED PROJECT -->
+    <!-- FEATURED PROJECT: Growing with Orinda.
+         The film is written here; the photos, their labels and descriptions come from js/project-data.js. -->
     <section class="project" id="project" aria-labelledby="project-title">
-
-      <!-- The completed panorama leads the project. It is filled in from js/project-data.js. -->
-      <figure class="panorama" id="panorama">
-        <div class="panorama-scroll" id="panorama-scroll" data-scroll-label="完工全景。左右滚动可查看全部。"></div>
-        <figcaption class="wrap panorama-caption">
-          <span class="eyebrow" id="panorama-label">完工全景</span>
-          <span class="panorama-hint" aria-hidden="true">左右滑动，看完整的花园</span>
-        </figcaption>
-      </figure>
-
       <div class="wrap">
         <div class="project-intro">
           <div>
             <p class="eyebrow">精选项目</p>
-            <h2 id="project-title">奥林达<wbr>山坡花园</h2>
+            <h2 id="project-title">与奥林达<wbr>一起生长</h2>
+            <p class="project-place">加州奥林达（Orinda）</p>
           </div>
-          <p class="lede">我们家在奥林达的花园，最初是一片陡峭、难以走进去的后院。第一阶段，我们修建了木台阶，让斜坡更好走。第二阶段，我们延长了台阶，并沿路种下柑橘树和观赏草。现在，我们可以一路走进花园，看它在生长中发生的变化。</p>
+          <p class="lede">山脊上的小径蜿蜒而去，消失在视线之外。家里，两道木台阶顺着山坡而下。我们在两道台阶之间种下柑橘和成片的澳洲麦冬（Lomandra），也为远处的山丘留出了视野。</p>
         </div>
 
-        <!-- Before / Phase 1 / Phase 2 sequences, filled in from js/project-data.js. -->
-        <div class="sequences" id="sequences-main">
-          <noscript><p class="note">需要启用 JavaScript 才能显示改造前、第一阶段和第二阶段的照片。</p></noscript>
-        </div>
+        <!-- The film leads the project. It never starts by itself and never loops. -->
+        <figure class="film" id="film">
+          <div class="film-frame">
+            <video id="film-video" controls playsinline preload="none" width="1280" height="720"
+              poster="../images/growing-with-orinda/film-poster.jpg"
+              aria-label="《与奥林达一起生长》，一分钟影片" aria-describedby="film-description">
+              <source src="../video/growing-with-orinda.mp4" type="video/mp4">
+              <p>您的浏览器无法在这里播放这部影片。 <a href="../video/growing-with-orinda.mp4">打开影片（MP4，1 分钟）</a></p>
+            </video>
+            <button class="film-play" id="film-play" type="button" hidden>
+              <span class="film-play-icon" aria-hidden="true"></span>
+              <span>播放影片 · 1 分钟</span>
+            </button>
+          </div>
+          <figcaption class="visually-hidden" id="film-description">一部一分钟、有声音的影片。雾气从山间散开，小径沿着山脊弯过，加州罂粟花静静开放。镜头穿过街区，来到木台阶前，看到在露台上等待栽种的苗木，和阳光下的柑橘叶。最后，花园现在的全景从左向右缓缓展开，花园渐渐长满。</figcaption>
+        </figure>
 
-        <details class="more-views" id="more-views" hidden>
-          <summary>
-            <span class="more-views-icon" aria-hidden="true"></span>
-            <span class="more-views-open" id="more-views-open" data-one="再看 1 个视角" data-many="再看 {n} 个视角">更多视角</span>
-            <span class="more-views-close">收起这些视角</span>
-          </summary>
-          <div class="sequences" id="sequences-more"></div>
-        </details>
+        <!-- Before / Timber steps / New planting, filled in from js/project-data.js. -->
+        <ol class="sequence-row project-views" id="project-views"></ol>
+        <noscript><p class="note">需要启用 JavaScript 才能显示项目照片。</p></noscript>
+      </div>
+
+      <!-- The slope over time: the current panorama, and the garden visualization
+           that fades in over it only when the visitor asks. Filled in from js/project-data.js. -->
+      <div class="slope" id="slope" aria-labelledby="slope-title">
+        <div class="wrap">
+          <h3 class="slope-title" id="slope-title">时间里的山坡</h3>
+        </div>
+        <figure class="slope-figure" id="slope-figure">
+          <div class="slope-scroll" id="slope-scroll" data-scroll-label="放大的山坡全景。左右滚动可查看全部。">
+            <div class="slope-stack" id="slope-stack"></div>
+          </div>
+          <figcaption class="wrap slope-caption">
+            <p class="slope-status" aria-live="polite"><span class="eyebrow slope-label" id="slope-label" hidden>花园效果示意</span></p>
+            <div class="slope-actions" id="slope-actions" hidden>
+              <button class="btn btn-outline btn-small slope-zoom" id="slope-zoom" type="button" aria-controls="slope-scroll">
+                <span class="slope-zoom-in">放大查看</span>
+                <span class="slope-zoom-out">缩回全宽</span>
+              </button>
+              <button class="btn btn-outline btn-small slope-toggle" id="slope-toggle" type="button" aria-controls="slope-stack">
+                <span class="slope-to-mature">看看成熟后的花园</span>
+                <span class="slope-to-current">回到现在的花园</span>
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap project-cta">
+        <a class="btn btn-primary" href="mailto:hellogracegardenstudio@gmail.com">给林琳发邮件</a>
       </div>
     </section>
 
@@ -198,7 +227,7 @@
     </div>
   </footer>
 
-  <!-- Large photo viewer, opened by clicking any sequence photo. -->
+  <!-- Large photo viewer, opened by clicking any of the project photos. -->
   <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
     <div class="viewer-bar">
       <p class="viewer-title" id="viewer-title"></p>

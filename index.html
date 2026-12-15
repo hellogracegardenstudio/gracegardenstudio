@@ -96,40 +96,69 @@
       </div>
     </section>
 
-    <!-- FEATURED PROJECT -->
+    <!-- FEATURED PROJECT: Growing with Orinda.
+         The film is written here; the photos, their labels and descriptions come from js/project-data.js. -->
     <section class="project" id="project" aria-labelledby="project-title">
-
-      <!-- The completed panorama leads the project. It is filled in from js/project-data.js. -->
-      <figure class="panorama" id="panorama">
-        <div class="panorama-scroll" id="panorama-scroll" data-scroll-label="Completed panorama. Scroll sideways to see all of it."></div>
-        <figcaption class="wrap panorama-caption">
-          <span class="eyebrow" id="panorama-label">Completed Panorama</span>
-          <span class="panorama-hint" aria-hidden="true">Swipe to see the whole garden</span>
-        </figcaption>
-      </figure>
-
       <div class="wrap">
         <div class="project-intro">
           <div>
             <p class="eyebrow">Featured Project</p>
-            <h2 id="project-title">Orinda Hillside Garden</h2>
+            <h2 id="project-title">Growing with Orinda</h2>
+            <p class="project-place">Orinda, California</p>
           </div>
-          <p class="lede">Our family garden in Orinda began with a steep backyard that was hard to explore. In Phase 1, we built timber steps to make the slope easier to walk. In Phase 2, we extended the steps and planted citrus trees and ornamental grasses along the route. Now we can walk down into the garden and see what’s changing as it grows.</p>
+          <p class="lede">The trail along the ridge curves out of sight. At home, a pair of timber stairways follows the slope. Between them, we planted citrus and drifts of Lomandra, leaving room for the hills to stay in view.</p>
         </div>
 
-        <!-- Before / Phase 1 / Phase 2 sequences, filled in from js/project-data.js. -->
-        <div class="sequences" id="sequences-main">
-          <noscript><p class="note">The before, Phase 1 and Phase 2 photos need JavaScript to display.</p></noscript>
-        </div>
+        <!-- The film leads the project. It never starts by itself and never loops. -->
+        <figure class="film" id="film">
+          <div class="film-frame">
+            <video id="film-video" controls playsinline preload="none" width="1280" height="720"
+              poster="images/growing-with-orinda/film-poster.jpg"
+              aria-label="Growing with Orinda, a one-minute film" aria-describedby="film-description">
+              <source src="video/growing-with-orinda.mp4" type="video/mp4">
+              <p>Your browser cannot play this film here. <a href="video/growing-with-orinda.mp4">Open the film (MP4, 1 min)</a></p>
+            </video>
+            <button class="film-play" id="film-play" type="button" hidden>
+              <span class="film-play-icon" aria-hidden="true"></span>
+              <span>Play film · 1 min</span>
+            </button>
+          </div>
+          <figcaption class="visually-hidden" id="film-description">A one-minute film with sound. Fog lifts over the hills, a trail curves along the ridge, and California poppies open. The camera moves through the neighborhood to the timber steps, nursery plants waiting on the deck, and sunlit citrus leaves. It ends as the current panorama of the garden moves from left to right and the garden fills in.</figcaption>
+        </figure>
 
-        <details class="more-views" id="more-views" hidden>
-          <summary>
-            <span class="more-views-icon" aria-hidden="true"></span>
-            <span class="more-views-open" id="more-views-open" data-one="Show 1 more viewpoint" data-many="Show {n} more viewpoints">More viewpoints</span>
-            <span class="more-views-close">Hide these viewpoints</span>
-          </summary>
-          <div class="sequences" id="sequences-more"></div>
-        </details>
+        <!-- Before / Timber steps / New planting, filled in from js/project-data.js. -->
+        <ol class="sequence-row project-views" id="project-views"></ol>
+        <noscript><p class="note">The project photos need JavaScript to display.</p></noscript>
+      </div>
+
+      <!-- The slope over time: the current panorama, and the garden visualization
+           that fades in over it only when the visitor asks. Filled in from js/project-data.js. -->
+      <div class="slope" id="slope" aria-labelledby="slope-title">
+        <div class="wrap">
+          <h3 class="slope-title" id="slope-title">The slope over time</h3>
+        </div>
+        <figure class="slope-figure" id="slope-figure">
+          <div class="slope-scroll" id="slope-scroll" data-scroll-label="The slope, enlarged. Scroll sideways to see all of it.">
+            <div class="slope-stack" id="slope-stack"></div>
+          </div>
+          <figcaption class="wrap slope-caption">
+            <p class="slope-status" aria-live="polite"><span class="eyebrow slope-label" id="slope-label" hidden>Garden visualization</span></p>
+            <div class="slope-actions" id="slope-actions" hidden>
+              <button class="btn btn-outline btn-small slope-zoom" id="slope-zoom" type="button" aria-controls="slope-scroll">
+                <span class="slope-zoom-in">View larger</span>
+                <span class="slope-zoom-out">Fit to screen</span>
+              </button>
+              <button class="btn btn-outline btn-small slope-toggle" id="slope-toggle" type="button" aria-controls="slope-stack">
+                <span class="slope-to-mature">View mature garden</span>
+                <span class="slope-to-current">Back to current garden</span>
+              </button>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="wrap project-cta">
+        <a class="btn btn-primary" href="mailto:hellogracegardenstudio@gmail.com">Email Lin</a>
       </div>
     </section>
 
@@ -195,7 +224,7 @@
     </div>
   </footer>
 
-  <!-- Large photo viewer, opened by clicking any sequence photo. -->
+  <!-- Large photo viewer, opened by clicking any of the project photos. -->
   <dialog class="viewer" id="viewer" aria-labelledby="viewer-title">
     <div class="viewer-bar">
       <p class="viewer-title" id="viewer-title"></p>

@@ -1,10 +1,11 @@
 /* Grace Garden Studio
-   Builds the project gallery from js/project-data.js and runs the small
-   pieces of behaviour: mobile menu, header, and the large photo viewer.
+   Builds the project photos from js/project-data.js and runs the small
+   pieces of behaviour: mobile menu, header, film button, the slope panorama
+   switch, and the large photo viewer.
 
    The same script serves every language. It holds no wording of its own:
    photo text comes from project-data.js, and the few phrases it fills in
-   (menu button, "show more") are written in each page's HTML. */
+   (menu button, panorama buttons) are written in each page's HTML. */
 
 (function () {
   'use strict';
@@ -48,69 +49,20 @@
     return root + src + '-' + Math.max.apply(null, widths) + '.jpg';
   }
 
-  function twoDigits(n) {
-    return n < 10 ? '0' + n : String(n);
-  }
-
-  // ---------- Completed panorama ----------
-
-  function buildPanorama() {
-    var holder = document.getElementById('panorama-scroll');
-    var label = document.getElementById('panorama-label');
-    var pano = project.panorama;
-    if (!holder || !pano) return;
-
-    holder.appendChild(make('img', {
-      sizes: '(min-width: 760px) min(100vw, 1920px), clamp(660px, 186vw, 1020px)',
-      srcset: srcset(pano.src, pano.widths),
-      src: largest(pano.src, pano.widths),
-      width: pano.width,
-      height: pano.height,
-      alt: say(pano, 'alt'),
-      fetchpriority: 'high',
-      decoding: 'async'
-    }));
-    if (label) label.textContent = say(pano, 'label');
-
-    // On phones the panorama scrolls sideways; make that reachable by keyboard too.
-    function syncScrollable() {
-      var scrollable = holder.scrollWidth > holder.clientWidth + 1;
-      if (scrollable) {
-        holder.setAttribute('tabindex', '0');
-        holder.setAttribute('role', 'group');
-        holder.setAttribute('aria-label', holder.getAttribute('data-scroll-label') || say(pano, 'label'));
-      } else {
-        holder.removeAttribute('tabindex');
-        holder.removeAttribute('role');
-        holder.removeAttribute('aria-label');
-      }
-    }
-    syncScrollable();
-    window.addEventListener('resize', syncScrollable);
-  }
-
-  // ---------- Before / Phase 1 / Phase 2 sequences ----------
+  // ---------- Before / Timber steps / New planting ----------
 
   var PHOTO_SIZES = '(min-width: 1200px) 370px, (min-width: 700px) 31vw, 92vw';
 
-  function buildCaption(photo) {
-    var caption = make('figcaption', { class: 'shot-caption' });
-    var label = say(photo, 'label');
-    var note = say(photo, 'caption');
-    if (note && note.indexOf(label) === 0) {
-      caption.appendChild(make('span', { class: 'shot-label', text: label }));
-      caption.appendChild(make('span', { class: 'shot-note', text: note.slice(label.length) }));
-    } else {
-      caption.appendChild(make('span', { class: 'shot-label', text: note || label }));
-    }
-    return caption;
-  }
+  // The three photos open together in the large viewer, as one set.
+  var viewSet = null;
 
-  function buildSequence(view, number) {
+  function buildViews() {
+    var list = document.getElementById('project-views');
+    if (!list || !project.views) return;
     var widths = project.photoWidths;
-    var row = make('ol', { class: 'sequence-row' });
+    viewSet = { name: say(project, 'title'), photos: project.views };
 
-    view.photos.forEach(function (photo, index) {
+    project.views.forEach(function (photo, index) {
       var image = make('img', {
         sizes: PHOTO_SIZES,
         srcset: srcset(photo.src, widths),
@@ -125,45 +77,128 @@
       link.addEventListener('click', function (event) {
         if (!viewerReady) return; // falls back to opening the large photo itself
         event.preventDefault();
-        openViewer(view, index);
+        openViewer(viewSet, index);
       });
-      row.appendChild(make('li', { class: 'sequence-step' }, [
-        make('figure', { class: 'shot-figure' }, [link, buildCaption(photo)])
+      list.appendChild(make('li', { class: 'sequence-step' }, [
+        make('figure', { class: 'shot-figure' }, [
+          link,
+          make('figcaption', { class: 'shot-caption' }, [
+            make('span', { class: 'shot-label', text: say(photo, 'label') })
+          ])
+        ])
       ]));
     });
-
-    return make('article', { class: 'sequence' }, [
-      make('header', { class: 'sequence-head' }, [
-        make('span', { class: 'sequence-num', text: twoDigits(number), 'aria-hidden': 'true' }),
-        make('h3', { text: say(view, 'name') })
-      ]),
-      row
-    ]);
   }
 
-  function buildSequences() {
-    var main = document.getElementById('sequences-main');
-    var more = document.getElementById('sequences-more');
-    var details = document.getElementById('more-views');
-    var openLabel = document.getElementById('more-views-open');
-    if (!main || !more) return;
+  // ---------- The slope over time ----------
+  // The current panorama is shown first. "View mature garden" fades the garden
+  // visualization in over it, in place, and it stays until the visitor goes back.
+  // On phones the whole panorama fits the width; "View larger" makes it taller
+  // and scrollable sideways. It is never cropped or stretched.
 
-    var extra = 0;
-    project.viewpoints.forEach(function (view, index) {
-      var sequence = buildSequence(view, index + 1);
-      if (view.show === 'more') {
-        more.appendChild(sequence);
-        extra += 1;
-      } else {
-        main.appendChild(sequence);
-      }
-    });
+  function buildSlope() {
+    var slope = project.slope;
+    var figure = document.getElementById('slope-figure');
+    var stack = document.getElementById('slope-stack');
+    var scroller = document.getElementById('slope-scroll');
+    var actions = document.getElementById('slope-actions');
+    var toggle = document.getElementById('slope-toggle');
+    var zoom = document.getElementById('slope-zoom');
+    var label = document.getElementById('slope-label');
+    if (!slope || !figure || !stack || !scroller) return;
 
-    if (extra > 0 && details) {
-      details.hidden = false;
-      var phrase = openLabel && openLabel.getAttribute(extra === 1 ? 'data-one' : 'data-many');
-      if (phrase) openLabel.textContent = phrase.replace('{n}', extra);
+    var sizes = '(min-width: 760px) min(100vw, 1920px), clamp(660px, 186vw, 1020px)';
+    function panorama(item, extraClass) {
+      return make('img', {
+        class: 'slope-image ' + extraClass,
+        sizes: sizes,
+        srcset: srcset(item.src, slope.widths),
+        src: largest(item.src, slope.widths),
+        width: item.width,
+        height: item.height,
+        alt: say(item, 'alt'),
+        loading: 'lazy',
+        decoding: 'async'
+      });
     }
+    var current = panorama(slope.current, 'slope-current');
+    var mature = panorama(slope.mature, 'slope-mature');
+    mature.setAttribute('aria-hidden', 'true');
+    stack.appendChild(current);
+    stack.appendChild(mature);
+
+    function showMature(on) {
+      figure.classList.toggle('is-mature', on);
+      if (on) {
+        current.setAttribute('aria-hidden', 'true');
+        mature.removeAttribute('aria-hidden');
+      } else {
+        mature.setAttribute('aria-hidden', 'true');
+        current.removeAttribute('aria-hidden');
+      }
+      if (label) label.hidden = !on;
+    }
+
+    // Sideways scrolling is reachable by keyboard whenever there is something to scroll.
+    function syncScrollable() {
+      var scrollable = scroller.scrollWidth > scroller.clientWidth + 1;
+      if (scrollable) {
+        scroller.setAttribute('tabindex', '0');
+        scroller.setAttribute('role', 'group');
+        scroller.setAttribute('aria-label', scroller.getAttribute('data-scroll-label') || '');
+      } else {
+        scroller.removeAttribute('tabindex');
+        scroller.removeAttribute('role');
+        scroller.removeAttribute('aria-label');
+      }
+    }
+
+    function enlarge(on) {
+      figure.classList.toggle('is-enlarged', on);
+      if (zoom) zoom.setAttribute('aria-expanded', on ? 'true' : 'false');
+      if (!on) scroller.scrollLeft = 0;
+      syncScrollable();
+    }
+
+    if (toggle) {
+      toggle.addEventListener('click', function () {
+        showMature(!figure.classList.contains('is-mature'));
+      });
+    }
+    if (zoom) {
+      zoom.setAttribute('aria-expanded', 'false');
+      zoom.addEventListener('click', function () {
+        enlarge(!figure.classList.contains('is-enlarged'));
+      });
+    }
+    if (actions) actions.hidden = false;
+    syncScrollable();
+    window.addEventListener('resize', syncScrollable);
+  }
+
+  // ---------- Film ----------
+  // A visible "Play film" button over the poster. The browser's own controls do
+  // the rest. Nothing plays by itself, and the film does not loop.
+
+  function setUpFilm() {
+    var video = document.getElementById('film-video');
+    var button = document.getElementById('film-play');
+    if (!video || !button || typeof video.play !== 'function') return;
+
+    function sync() {
+      button.hidden = !(video.paused && (video.ended || video.currentTime === 0));
+    }
+    button.addEventListener('click', function () {
+      if (video.ended) video.currentTime = 0;
+      var started = video.play();
+      button.hidden = true;
+      video.focus();
+      if (started && typeof started.catch === 'function') started.catch(sync);
+    });
+    ['play', 'playing', 'pause', 'ended', 'seeked'].forEach(function (name) {
+      video.addEventListener(name, sync);
+    });
+    sync();
   }
 
   // ---------- Large photo viewer ----------
@@ -322,8 +357,9 @@
   setUpHeader();
   setUpLanguageLinks();
   setUpViewer();
+  setUpFilm();
   if (project) {
-    buildPanorama();
-    buildSequences();
+    buildViews();
+    buildSlope();
   }
 })();
