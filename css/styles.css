@@ -321,6 +321,22 @@ html[lang="zh-Hans"] .film__title { font-style: normal; font-size: 1rem; }
 
 /* ---------------------------------------------------------------- home: philosophy */
 
+/* Home: the story, from the hills to your backyard */
+.story__intro { display: grid; gap: 28px; align-items: end; }
+@media (min-width: 900px) { .story__intro { grid-template-columns: 5fr 6fr; gap: clamp(48px, 7vw, 112px); } }
+.story__ideas { list-style: none; display: grid; gap: 0; margin-top: clamp(48px, 7vw, 88px); }
+.story__ideas li { padding: 28px 0; border-top: 1px solid var(--line); }
+.story__idea-title { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 2.2vw, 1.9rem); line-height: 1.15; color: var(--forest); margin-bottom: 0.7rem; }
+html[lang="zh-Hans"] .story__idea-title { font-size: clamp(1.25rem, 1.8vw, 1.5rem); font-weight: 500; line-height: 1.4; }
+.story__ideas p { max-width: 26rem; color: var(--charcoal); }
+@media (min-width: 760px) { .story__ideas { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(28px, 4vw, 64px); } }
+.story__change { display: grid; gap: 28px; margin-top: clamp(48px, 7vw, 88px); }
+.story__change img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.story__change .caption { padding-inline: 0; }
+@media (min-width: 760px) { .story__change { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); } }
+.story__note { font-family: var(--serif); font-style: italic; font-size: clamp(1.25rem, 1.8vw, 1.5rem); line-height: 1.45; color: var(--forest); max-width: 40rem; margin-top: clamp(28px, 4vw, 44px); }
+html[lang="zh-Hans"] .story__note { font-style: normal; font-size: 1.15rem; line-height: 1.9; }
+
 .philosophy__grid { display: grid; gap: 40px; align-items: center; }
 @media (min-width: 900px) { .philosophy__grid { grid-template-columns: 6fr 5fr; gap: clamp(48px, 7vw, 112px); } }
 .philosophy__image img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: 62% 50%; }
