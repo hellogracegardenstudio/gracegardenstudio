@@ -260,8 +260,8 @@ html[lang="zh-Hans"] .page-intro__lede { font-size: clamp(1.1rem, 1.5vw, 1.3rem)
 .hero__video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%; display: block; }
 /* A soft shade only where the words sit, so the landscape stays bright. */
 .hero__media::after { content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(22, 27, 19, 0.62) 0%, rgba(22, 27, 19, 0.28) 38%, rgba(22, 27, 19, 0) 62%),
-              linear-gradient(to right, rgba(22, 27, 19, 0.25) 0%, rgba(22, 27, 19, 0) 55%); }
+  background: linear-gradient(to top, rgba(26, 23, 20, 0.62) 0%, rgba(26, 23, 20, 0.28) 38%, rgba(26, 23, 20, 0) 62%),
+              linear-gradient(to right, rgba(26, 23, 20, 0.25) 0%, rgba(26, 23, 20, 0) 55%); }
 .hero__content { padding-block: clamp(120px, 18vh, 200px) clamp(44px, 7vh, 88px); }
 .hero__title { font-size: clamp(3rem, 7.4vw, 6.6rem); line-height: 0.95; color: var(--ivory); max-width: 11ch; text-shadow: 0 1px 24px rgba(0, 0, 0, 0.18); }
 html[lang="zh-Hans"] .hero__title { font-size: clamp(2.5rem, 5.6vw, 4.8rem); line-height: 1.2; max-width: 9em; }
