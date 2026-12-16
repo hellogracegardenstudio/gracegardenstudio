@@ -763,3 +763,9 @@ a[href^="mailto:"] { white-space: nowrap; word-break: normal; overflow-wrap: nor
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Hide iPhone's own "autoplay blocked" play button on the background film: it cannot be
+   tapped under the hero text. The film starts on the first tap instead (see site.js). */
+.hero__video::-webkit-media-controls,
+.hero__video::-webkit-media-controls-start-playback-button,
+.hero__video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0; }
