@@ -673,7 +673,7 @@ html[lang="zh-Hans"] .about-hero__line { font-style: normal; }
 
 .journal-intro__grid { display: grid; gap: 40px; align-items: center; }
 @media (min-width: 900px) { .journal-intro__grid { grid-template-columns: 6fr 5fr; gap: clamp(48px, 8vw, 128px); } }
-.journal-intro__image img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 80% 50%; }
+.journal-intro__image img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; object-position: 66% 50%; }
 .journal-waiting { margin-top: 1.6rem; color: var(--muted); max-width: 32rem; }
 .categories { display: grid; gap: 0; padding-bottom: var(--section); }
 @media (min-width: 900px) { .categories { grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: clamp(32px, 4vw, 64px); } }
