@@ -82,10 +82,11 @@
   $$('[data-hero]').forEach(function (hero) {
     var video = $('[data-hero-video]', hero);
     var toggle = $('[data-hero-toggle]', hero);
-    if (!video || !toggle) return;
+    if (!video) return;
     if (window.innerWidth <= 760 && window.innerHeight > window.innerWidth && video.poster) video.poster = video.poster.replace('-1920.jpg', '-portrait.jpg');
     var heldByVisitor = reduceMotion;
     var sync = function () {
+      if (!toggle) return;
       var paused = video.paused;
       if (paused) toggle.setAttribute('data-paused', ''); else toggle.removeAttribute('data-paused');
       toggle.setAttribute('aria-label', paused ? toggle.getAttribute('data-label-play') : toggle.getAttribute('data-label-pause'));
@@ -107,8 +108,8 @@
     };
     var start = function () { var p = video.play(); if (p && p.catch) p.catch(function () { sync(); armFirstGesture(); }); };
     if (reduceMotion) { video.autoplay = false; video.pause(); }
-    toggle.hidden = false;
-    toggle.addEventListener('click', function () {
+    if (toggle) toggle.hidden = false;
+    if (toggle) toggle.addEventListener('click', function () {
       if (video.paused) { heldByVisitor = false; start(); } else { heldByVisitor = true; video.pause(); }
     });
     ['play', 'playing', 'pause'].forEach(function (name) { video.addEventListener(name, sync); });
