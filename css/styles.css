@@ -769,3 +769,31 @@ a[href^="mailto:"] { white-space: nowrap; word-break: normal; overflow-wrap: nor
 .hero__video::-webkit-media-controls,
 .hero__video::-webkit-media-controls-start-playback-button,
 .hero__video::-webkit-media-controls-overlay-play-button { display: none !important; -webkit-appearance: none; opacity: 0; }
+
+/* Home: a walk through the garden */
+.page-home .hero { min-height: min(84svh, 910px); }
+.page-home .hero__title { max-width: 14ch; }
+.page-home .grow-link { color: var(--ivory); padding-block: .4rem; }
+.grow-garden, .grow-visit { padding-block: clamp(56px,7vw,105px); }
+.grow-garden { scroll-margin-top: var(--header-h); }
+.grow-comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.7vw, 28px); margin-top: clamp(24px, 3vw, 40px); }
+.grow-comparison img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+.grow-comparison figcaption { margin-top: .7rem; text-align: center; }
+.grow-garden .display { margin-top: .7rem; }
+.grow-story { max-width: 62ch; margin: clamp(20px, 2.3vw, 34px) auto 0; text-wrap: balance; }
+html[lang="zh-Hans"] .grow-story { max-width: 31em; }
+.grow-story .link-arrow { margin-top: 1.2rem; }
+.grow-visit .display { margin: .8rem 0 1.4rem; }
+.grow-visit p + p { margin-top: 1rem; }
+@media (max-width:700px) {
+  .grow-comparison { grid-template-columns: repeat(2, minmax(0,1fr)); row-gap: 20px; }
+  .grow-comparison figure:last-child { grid-column: 1 / -1; }
+  .grow-comparison figure:last-child img { aspect-ratio: 16/9; object-position: center 64%; }
+  .grow-comparison figcaption { font-size: .72rem; letter-spacing: .08em; }
+}
+.grow-visit { background: var(--paper); scroll-margin-top: var(--header-h); }
+.grow-visit p { max-width: 56ch; margin-inline: auto; text-wrap: pretty; }
+.grow-visit .link-arrow { margin-top: 1.2rem; font-size: .91rem; }
+@media (max-width:540px) {
+  .grow-visit p:not(.eyebrow) { text-align: left; }
+}
