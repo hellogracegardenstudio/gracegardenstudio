@@ -190,7 +190,7 @@
     var takeControl = function () { if (watcher) { watcher.disconnect(); watcher = null; } };
 
     controls.hidden = false;
-    if (reduceMotion || !track.animate) playButton.hidden = true;
+    if (playButton && (reduceMotion || !track.animate)) playButton.hidden = true;
 
     var stop = function () {
       if (animation) { animation.cancel(); animation = null; }
@@ -227,7 +227,7 @@
     showButtons.forEach(function (b) {
       b.addEventListener('click', function () { takeControl(); stop(); show(b.dataset.panoShow === 'future'); });
     });
-    playButton.addEventListener('click', function () { takeControl(); play(); });
+    if (playButton) playButton.addEventListener('click', function () { takeControl(); play(); });
 
     var enlarge = function (on) {
       stop();
@@ -245,15 +245,7 @@
     };
     zoomButton.addEventListener('click', function () { takeControl(); enlarge(!pano.classList.contains('is-enlarged')); });
 
-    // Play once, when the panorama is well in view. With reduced motion the
-    // whole of today's garden is shown and the visitor switches views.
-    if (!reduceMotion && track.animate && 'IntersectionObserver' in window) {
-      track.style.transform = 'scale(' + zoom + ')';
-      watcher = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { takeControl(); play(); }
-      }, { threshold: 0.65 });
-      watcher.observe(frame);
-    }
+    // The whole of today's garden is shown, still; the visitor switches views with the buttons.
   });
 
   /* ------------------------------------------------ photo viewer */
