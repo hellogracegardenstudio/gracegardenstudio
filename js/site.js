@@ -91,7 +91,21 @@
       toggle.setAttribute('aria-label', paused ? toggle.getAttribute('data-label-play') : toggle.getAttribute('data-label-pause'));
       $('.hero__toggle-text', toggle).textContent = paused ? toggle.getAttribute('data-text-play') : toggle.getAttribute('data-text-pause');
     };
-    var start = function () { var p = video.play(); if (p && p.catch) p.catch(sync); };
+    // If the phone refuses to autoplay (iPhone Low Power Mode, Android Data Saver),
+    // start the film on the visitor's first touch, click or key press anywhere on the page.
+    var gestures = ['touchend', 'pointerup', 'click', 'keydown'];
+    var armed = false;
+    var onGesture = function () {
+      gestures.forEach(function (name) { document.removeEventListener(name, onGesture, true); });
+      armed = false;
+      if (!heldByVisitor && video.paused) start();
+    };
+    var armFirstGesture = function () {
+      if (armed || reduceMotion || heldByVisitor) return;
+      armed = true;
+      gestures.forEach(function (name) { document.addEventListener(name, onGesture, { capture: true, passive: true }); });
+    };
+    var start = function () { var p = video.play(); if (p && p.catch) p.catch(function () { sync(); armFirstGesture(); }); };
     if (reduceMotion) { video.autoplay = false; video.pause(); }
     toggle.hidden = false;
     toggle.addEventListener('click', function () {
