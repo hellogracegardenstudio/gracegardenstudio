@@ -84,13 +84,13 @@
     var toggle = $('[data-hero-toggle]', hero);
     if (!video) return;
     if (window.innerWidth <= 760 && window.innerHeight > window.innerWidth && video.poster) video.poster = video.poster.replace('-1920.jpg', '-portrait.jpg');
-    // Match the top-aligned children shot during its two dissolves in homepage-20s.json.
-    function alignGardenSteps() {
+    // The MP4 handles the fades. Change only the shade behind the headline.
+    function shadeSteps() {
       var t = video.currentTime;
-      video.classList.toggle('hero__video--steps', t >= 8.3 && t < 12.3);
+      video.classList.toggle('hero__video--steps', t >= 8.8 && t < 12.8);
     }
-    video.addEventListener('timeupdate', alignGardenSteps);
-    video.addEventListener('seeked', alignGardenSteps);
+    video.addEventListener('timeupdate', shadeSteps);
+    video.addEventListener('seeked', shadeSteps);
     var heldByVisitor = reduceMotion;
     var sync = function () {
       if (!toggle) return;
