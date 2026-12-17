@@ -97,23 +97,20 @@
         
       <figure class="film" data-film>
         <div class="film__frame">
-          <video class="film__video" controls playsinline preload="none" width="1920" height="1080"
-            poster="../../images/orinda-hillside-garden/film-poster-1600.jpg"
-            aria-label="Growing with Orinda, a film of 1 minute with music"
-            aria-describedby="film-description" data-film-video>
-            <source src="../../video/growing-with-orinda-1920.mp4" type="video/mp4">
-            <p>Your browser cannot play the film here.
-              <a href="../../video/growing-with-orinda-1920.mp4">Open the film (MP4, 1 min 24 s)</a></p>
+          <video class="film__video" controls muted playsinline preload="metadata" width="1920" height="1080"
+            poster="../../images/orinda-hillside-garden/orinda-opening.jpg" aria-label="Growing with Orinda" data-film-video>
+            <source src="../../video/growing-with-orinda-silent.mp4" type="video/mp4">
           </video>
-          <button class="film__play" type="button" hidden data-film-play>
-            <span class="film__play-icon" aria-hidden="true"></span>
-            <span class="film__play-text">Play the film</span>
-            <span class="film__play-meta">1:00 · with sound</span>
-          </button>
+          <div class="film__words" aria-hidden="true"><span data-at="0">Our garden began with a path to school.</span><span data-at="7">We chose Lomandra for the slope.</span><span data-at="11">The citrus trees were still in pots.</span><span data-at="15">Each flag marked a place to plant.</span><span data-at="19">We rebuilt the steps along the old path.</span><span data-at="23">A little room for each clump to grow.</span><span data-at="27">Now the steps lead down to a bench.</span><span data-at="32">Sunlight catches the citrus leaves.</span><span data-at="36">On the way home, we climb back up.</span><span data-at="41">Across the valley, our garden looks so small.</span><span data-at="45">One backyard among the hills of Orinda.</span><span data-at="49">I wanted to bring a little of these hills home.</span><span data-at="54">A garden that grows with you.</span></div>
         </div>
         <figcaption class="wrap film__caption">
           <span class="film__title">Growing with Orinda</span>
-          <span id="film-description">From the slope as it was, to plants from the nursery and citrus waiting in pots, the planting marked out and the new timber steps set in, and the garden taking root. Then the view pulls back: from our steps to our house seen across the valley, out to the green hills and the misty Orinda hills, ending with the ideas behind the garden.</span>
+          <div class="film__tools" hidden>
+            <button type="button" data-pause="Pause" data-play="Play" data-replay="Replay">Play</button>
+            <input type="range" min="0" max="60" value="0" step="0.1" aria-label="Film position">
+            <span class="film__time">0:00 / 1:00</span>
+          </div>
+          <span class="visually-hidden">Our garden began with a path to school. We chose Lomandra for the slope. The citrus trees were still in pots. Each flag marked a place to plant. We rebuilt the steps along the old path. A little room for each clump to grow. Now the steps lead down to a bench. Sunlight catches the citrus leaves. On the way home, we climb back up. Across the valley, our garden looks so small. One backyard among the hills of Orinda. I wanted to bring a little of these hills home. A garden that grows with you.</span>
         </figcaption>
       </figure>
         <div class="wrap chapter__grid chapter__grid--text">

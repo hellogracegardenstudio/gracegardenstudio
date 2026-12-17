@@ -6,7 +6,7 @@
    - Language links keep the visitor's place (#section and ?service=)
    - Old one-page addresses (/#project, /#services, ...) go to the new pages
    - The homepage's silent background film and its pause button
-   - The full film's play button (the full film never starts by itself)
+   - Silent case film and timed captions
    - The Transformation stages (matched photos crossfade in place)
    - The slope over time (today's panorama, then the garden visualization)
    - The photo viewer for the extra viewpoints
@@ -84,6 +84,13 @@
     var toggle = $('[data-hero-toggle]', hero);
     if (!video) return;
     if (window.innerWidth <= 760 && window.innerHeight > window.innerWidth && video.poster) video.poster = video.poster.replace('-1920.jpg', '-portrait.jpg');
+    // Match the top-aligned children shot during its two dissolves in homepage-20s.json.
+    function alignGardenSteps() {
+      var t = video.currentTime;
+      video.classList.toggle('hero__video--steps', t >= 8.3 && t < 12.3);
+    }
+    video.addEventListener('timeupdate', alignGardenSteps);
+    video.addEventListener('seeked', alignGardenSteps);
     var heldByVisitor = reduceMotion;
     var sync = function () {
       if (!toggle) return;
@@ -126,19 +133,47 @@
   /* ------------------------------------------------ full film */
 
   $$('[data-film]').forEach(function (figure) {
-    var video = $('[data-film-video]', figure);
-    var button = $('[data-film-play]', figure);
-    if (!video || !button) return;
-    if (window.innerWidth < 700 && video.poster) video.poster = video.poster.replace('-1600.jpg', '-960.jpg');
-    var sync = function () { button.hidden = !(video.paused && (video.ended || video.currentTime === 0)); };
-    button.addEventListener('click', function () {
-      if (video.ended) video.currentTime = 0;
-      var playing = video.play();
-      if (playing && playing.catch) playing.catch(function () { sync(); });
-      button.hidden = true;
-      video.focus();
-    });
-    ['play', 'playing', 'pause', 'ended', 'seeked'].forEach(function (name) { video.addEventListener(name, sync); });
+    var v = $('video', figure), tools = $('.film__tools', figure);
+    var btn = $('button', tools), range = $('input', tools), clock = $('.film__time', tools);
+    var cues = $$('[data-at]', figure);
+    var held = reduceMotion, visible = false;
+    v.controls = false;
+    v.muted = true;
+    tools.hidden = false;
+    function sync() {
+      var t = v.currentTime;
+      var i = cues.length - 1;
+      while (i > 0 && t < Number(cues[i].dataset.at)) i--;
+      cues.forEach(function (cue, j) { cue.classList.toggle('shown', i === j); });
+      btn.textContent = v.ended ? btn.dataset.replay : v.paused ? btn.dataset.play : btn.dataset.pause;
+      range.value = t;
+      clock.textContent = Math.floor(t / 60) + ':' + String(Math.floor(t % 60)).padStart(2, '0') + ' / 1:00';
+      range.setAttribute('aria-valuetext', clock.textContent);
+    }
+    function play() {
+      var request = v.play();
+      if (request) request.catch(sync);
+    }
+    function toggle() {
+      held = !v.paused;
+      if (held) v.pause();
+      else { if (v.ended) v.currentTime = 0; play(); }
+    }
+    btn.addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
+    range.addEventListener('input', function () { v.currentTime = Number(range.value); sync(); });
+    ['play', 'pause', 'ended', 'seeked', 'timeupdate'].forEach(function (e) { v.addEventListener(e, sync); });
+    function update() {
+      if (!visible || document.hidden) v.pause();
+      else if (!held && !v.ended && v.paused) play();
+    }
+    document.addEventListener('visibilitychange', update);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        visible = entries[0].intersectionRatio >= 0.35;
+        update();
+      }, {threshold: [0, 0.35]}).observe(v);
+    }
     sync();
   });
 

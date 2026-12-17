@@ -97,23 +97,20 @@
         
       <figure class="film" data-film>
         <div class="film__frame">
-          <video class="film__video" controls playsinline preload="none" width="1920" height="1080"
-            poster="../../../images/orinda-hillside-garden/film-poster-1600.jpg"
-            aria-label="《与奥林达一起生长》，1 分钟配乐短片"
-            aria-describedby="film-description" data-film-video>
-            <source src="../../../video/growing-with-orinda-1920.mp4" type="video/mp4">
-            <p>您的浏览器无法在这里播放影片。
-              <a href="../../../video/growing-with-orinda-1920.mp4">打开影片（MP4，1 分 24 秒）</a></p>
+          <video class="film__video" controls muted playsinline preload="metadata" width="1920" height="1080"
+            poster="../../../images/orinda-hillside-garden/orinda-opening.jpg" aria-label="与奥林达一起生长" data-film-video>
+            <source src="../../../video/growing-with-orinda-silent.mp4" type="video/mp4">
           </video>
-          <button class="film__play" type="button" hidden data-film-play>
-            <span class="film__play-icon" aria-hidden="true"></span>
-            <span class="film__play-text">播放影片</span>
-            <span class="film__play-meta">1:00 · 有声</span>
-          </button>
+          <div class="film__words" aria-hidden="true"><span data-at="0">我家的花园，从一条上学的路开始。</span><span data-at="7">我们为山坡挑了澳洲麦冬。</span><span data-at="11">那时，柑橘树还在盆里。</span><span data-at="15">每一面小旗，都留给一株植物。</span><span data-at="19">沿着旧路，我们重新铺好台阶。</span><span data-at="23">给每丛草，留一点长大的空间。</span><span data-at="27">顺着台阶走下去，尽头是一张长椅。</span><span data-at="32">阳光穿过柑橘的叶片。</span><span data-at="36">回家的时候，我们沿着台阶走上坡。</span><span data-at="41">隔着山谷看，我们的花园好小。</span><span data-at="45">它是奥林达群山间的一座小院。</span><span data-at="49">我想把这片山的一点点，带回家。</span><span data-at="54">和你一起成长的花园。</span></div>
         </div>
         <figcaption class="wrap film__caption">
           <span class="film__title">与奥林达一起生长</span>
-          <span id="film-description">从山坡原来的样子，到苗圃里的植物和还在盆里等待栽种的柑橘，再到标出种植位置、铺设新的木台阶，以及花园慢慢扎根。随后镜头逐渐拉远：从我们的台阶，到隔着山谷望见的家，再到青翠的山丘和云雾中的奥林达群山，最后是这座花园背后的设计理念。</span>
+          <div class="film__tools" hidden>
+            <button type="button" data-pause="暂停" data-play="播放" data-replay="重播">播放</button>
+            <input type="range" min="0" max="60" value="0" step="0.1" aria-label="影片进度">
+            <span class="film__time">0:00 / 1:00</span>
+          </div>
+          <span class="visually-hidden">我家的花园，从一条上学的路开始。 我们为山坡挑了澳洲麦冬。 那时，柑橘树还在盆里。 每一面小旗，都留给一株植物。 沿着旧路，我们重新铺好台阶。 给每丛草，留一点长大的空间。 顺着台阶走下去，尽头是一张长椅。 阳光穿过柑橘的叶片。 回家的时候，我们沿着台阶走上坡。 隔着山谷看，我们的花园好小。 它是奥林达群山间的一座小院。 我想把这片山的一点点，带回家。 和你一起成长的花园。</span>
         </figcaption>
       </figure>
         <div class="wrap chapter__grid chapter__grid--text">
