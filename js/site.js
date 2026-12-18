@@ -518,19 +518,16 @@
     var allowed = /\.(jpe?g|png|heic|heif|webp)$/i;
 
     var local = endpoint === '/api/inquiry' && location.hostname === '127.0.0.1';
-    submit.disabled = false;
-    photosField.hidden = !endpoint;
-    photosInput.disabled = !endpoint;
+    var relay = endpoint === 'https://formsubmit.co/ajax/' + d.email;
+    var relayNote = $('[data-relay-note]', form);
+    if (relayNote) relayNote.hidden = !relay;
+    submit.disabled = !endpoint;
+    photosField.hidden = photosInput.disabled = !endpoint || relay || local;
     if (local) {
       var note = $('[data-local-note]', form);
       note.textContent = d.msgPreview;
       note.hidden = false;
     }
-    if (!endpoint) {
-      submit.textContent = d.msgMailButton;
-      $('[data-photos-mail]', form).hidden = false;
-    }
-
     // ?service=consultation or ?service=seasonal-visit from the Services page buttons.
     var wanted = new URLSearchParams(location.search).get('service');
     if (wanted) {
@@ -597,36 +594,32 @@
       if (value('website')) return;   // filled in by spam robots only
 
       var chosen = $('input[name="service"]:checked', form);
-      if (!endpoint) {
-        var lines = [
-          d.labelName + ': ' + value('name'),
-          d.labelEmail + ': ' + value('email'),
-          d.labelCity + ': ' + value('city'),
-          d.labelService + ' ' + chosen.dataset.label
-        ];
-        if (value('heard')) lines.push(d.labelHeard + ' ' + value('heard'));
-        lines.push('', d.labelMessage, value('message'));
-        var subject = d.msgSubject + ' ' + value('name');
-        location.href = 'mailto:' + d.email + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-        setStatus(d.msgMailOpened, false);
-        statusBox.focus();
-        return;
-      }
-
       setStatus(d.msgSending, false);
       submit.disabled = true;
       var request = new AbortController();
-      var timeout = setTimeout(function () { request.abort(); }, 45000);
+      var timeout = setTimeout(function () { request.abort(); }, 75000);
       var data = new FormData(form);
       data.set('language', document.documentElement.lang);
-      fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' },
+      var headers = { Accept: 'application/json' };
+      if (relay) {
+        headers['Content-Type'] = 'application/json';
+        data = JSON.stringify({
+          name: value('name'), email: value('email'), city: value('city'),
+          service: chosen.dataset.label, message: value('message'), heard: value('heard'),
+          language: document.documentElement.lang, _honey: value('website'),
+          _subject: 'Grace Garden Studio | Garden inquiry', _template: 'table'
+        });
+      }
+      fetch(endpoint, { method: 'POST', body: data, headers: headers,
         signal: request.signal, redirect: 'error', credentials: 'omit' })
         .then(function (response) {
           if (!response.ok) throw new Error('HTTP ' + response.status);
           return response.json();
         })
         .then(function (result) {
-          if (result.ok !== true || !!result.preview !== local) throw new Error('No receipt');
+          var accepted = relay ? (result.success === true || result.success === 'true') :
+            result.ok === true && !!result.preview === local;
+          if (!accepted) throw new Error('No receipt');
           count('receipt');
           form.reset();
           if (wanted && radio) radio.checked = true;

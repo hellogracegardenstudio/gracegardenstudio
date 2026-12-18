@@ -58,8 +58,8 @@
 
     <section class="section section--tight contact">
       <div class="wrap contact__grid">
-        <form class="inquiry" id="inquiry" action="mailto:hellogracegardenstudio@gmail.com" method="post" enctype="text/plain" novalidate
-          data-inquiry data-endpoint="" data-email="hellogracegardenstudio@gmail.com" data-msg-required="请填写这一项。" data-msg-email="请填写有效的邮箱地址，例如 name@example.com。" data-msg-service="请选择一项。" data-msg-summary="请检查标出的项目。" data-msg-files-count="最多可以选择 5 张照片。" data-msg-files-size="每张照片需小于 10 MB。" data-msg-files-type="照片需为 JPEG、PNG、HEIC 或 WebP 格式。" data-msg-preview="本机预览 · 留言和照片只保存在这台 Mac 上，不会发出邮件。" data-msg-preview-ok="已在这台 Mac 上保存测试邮件，未对外发送。" data-msg-preview-error="本机未能保存测试邮件，填写的内容还在，请重试。" data-msg-mail-button="打开邮件应用继续发送" data-msg-total="照片总大小需小于 15 MB。" data-msg-sending="正在发送……" data-msg-success="谢谢！你的留言已经发送，我会通过邮件回复你。" data-msg-failure="抱歉，留言没有发送成功。请再试一次，或直接发邮件到 hellogracegardenstudio@gmail.com。" data-msg-mail-opened="你的邮件应用应该已经打开，并填好了留言内容。需要在邮件应用里按下“发送”才会寄出。如果没有打开，请直接写信到 hellogracegardenstudio@gmail.com。" data-msg-subject="花园咨询：" data-label-name="姓名" data-label-email="邮箱" data-label-city="所在城市" data-label-service="你希望得到哪方面的帮助？" data-label-message="说说你的花园。" data-label-heard="你是怎么知道我的？">
+        <form class="inquiry" id="inquiry" method="post" enctype="multipart/form-data" novalidate
+          data-inquiry data-endpoint="https://formsubmit.co/ajax/hellogracegardenstudio@gmail.com" data-email="hellogracegardenstudio@gmail.com" data-msg-required="请填写这一项。" data-msg-email="请填写有效的邮箱地址，例如 name@example.com。" data-msg-service="请选择一项。" data-msg-summary="请检查标出的项目。" data-msg-files-count="最多可以选择 5 张照片。" data-msg-files-size="每张照片需小于 10 MB。" data-msg-files-type="照片需为 JPEG、PNG、HEIC 或 WebP 格式。" data-msg-preview="本机预览 · 留言和照片只保存在这台 Mac 上，不会发出邮件。" data-msg-preview-ok="已在这台 Mac 上保存测试邮件，未对外发送。" data-msg-preview-error="本机未能保存测试邮件，填写的内容还在，请重试。" data-msg-total="照片总大小需小于 15 MB。" data-msg-sending="正在发送……" data-msg-success="谢谢！你的留言已经发送，我会通过邮件回复你。" data-msg-failure="抱歉，留言没有发送成功。请再试一次，或直接发邮件到 hellogracegardenstudio@gmail.com。" data-label-name="姓名" data-label-email="邮箱" data-label-city="所在城市" data-label-service="你希望得到哪方面的帮助？" data-label-message="说说你的花园。" data-label-heard="你是怎么知道我的？">
           <p class="field__hint" data-local-note hidden></p>
 
           <div class="field">
@@ -106,7 +106,6 @@
             <input id="f-photos" name="photos" type="file" multiple accept="image/jpeg,image/png,image/heic,image/heif,image/webp" aria-describedby="f-photos-hint">
             <p class="field__error" id="f-photos-error" hidden></p>
           </div>
-          <p class="field__hint inquiry__mail-photos" data-photos-mail hidden>照片：按下面的按钮后，你的邮件应用会打开并填好留言，发送前可以在那里附上几张照片。</p>
 
           <div class="field">
             <label for="f-heard">你是怎么知道我的？ <span class="optional">(选填)</span></label>
@@ -119,6 +118,7 @@
           </div>
 
           <p class="inquiry__status" role="status" aria-live="polite" tabindex="-1" data-inquiry-status hidden></p>
+          <p class="field__hint" data-relay-note hidden>FormSubmit 会将资料转发至工作室，并保存提交记录 30 天。照片可以稍后通过邮件补充。</p>
           <button class="btn btn--primary" type="submit" data-inquiry-submit disabled>提交咨询</button>
           <noscript><p>请直接发邮件至 <a href="mailto:hellogracegardenstudio@gmail.com">hellogracegardenstudio@gmail.com</a></p></noscript>
         </form>
