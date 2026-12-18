@@ -774,6 +774,19 @@ a[href^="mailto:"] { white-space: nowrap; word-break: normal; overflow-wrap: nor
   .page-home .hero__media::before { background: radial-gradient(ellipse 100% 40% at 30% 85%, rgba(18,22,12,.6), transparent); }
 }
 .page-home .hero__title { max-width: 14ch; }
+/* Keep the uphill shot clear of the stair light and runners. */
+@media (min-width: 761px) {
+  .page-home .hero--uphill .hero__content { max-width: none; padding-left: 62%; padding-right: 2%; }
+  html[lang="en"] .page-home .hero--uphill .hero__title { font-size: min(5.25vw, 6.6rem); }
+  html[lang="zh-Hans"] .page-home .hero--uphill .hero__title { font-size: min(4vw, 4.8rem); }
+  .page-home .hero--uphill .hero__media::after { background: radial-gradient(ellipse 55% 60% at 75% 87%, #10180bd1, transparent); }
+}
+@media (max-width: 760px) {
+  .page-home .hero--uphill .hero__content { padding-bottom: 24px; }
+  .page-home .hero--uphill .hero__title { font-size: min(8.6vw, 4.5svh); max-width: 14ch; }
+  html[lang="zh-Hans"] .page-home .hero--uphill .hero__title { font-size: 8.6vw; max-width: 5.5em; }
+  .page-home .hero--uphill .hero__media::after { background: linear-gradient(transparent 53%, #121c0de0); }
+}
 .page-home .grow-link { color: var(--ivory); padding-block: .4rem; }
 .grow-garden, .grow-visit { padding-block: clamp(56px,7vw,105px); }
 .grow-garden { scroll-margin-top: var(--header-h); }

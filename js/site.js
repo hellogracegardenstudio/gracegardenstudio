@@ -84,9 +84,10 @@
     var toggle = $('[data-hero-toggle]', hero);
     if (!video) return;
     var heroVisible = true;
-    // The MP4 handles the fades. Change only the shade behind the headline.
+    // The MP4 handles the fades. Keep the headline clear of the children in each shot.
     function shadeSteps() {
       var t = video.currentTime;
+      hero.classList.toggle('hero--uphill', t >= 16.4 && t < 19.9);
       video.classList.toggle('hero__video--steps', t >= 8.8 && t < 12.8);
     }
     video.addEventListener('timeupdate', shadeSteps);
