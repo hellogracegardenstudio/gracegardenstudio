@@ -182,13 +182,18 @@
         visitLink.style.visibility = alpha === '0' ? 'hidden' : '';
       }
     }
-    function shadeSteps() { paintStory(video.currentTime); }
+    var pendingScene = null;
+    function shadeSteps() {
+      if (video.seeking) return;
+      pendingScene = null;
+      paintStory(video.currentTime);
+    }
     ['seeked', 'loadedmetadata', 'pause', 'playing'].forEach(function (event) {
       video.addEventListener(event, shadeSteps);
     });
     if (video.requestVideoFrameCallback) {
       function onFrame(now, frame) {
-        paintStory(frame.mediaTime);
+        if (!video.seeking) paintStory(frame.mediaTime);
         video.requestVideoFrameCallback(onFrame);
       }
       video.requestVideoFrameCallback(onFrame);
@@ -258,6 +263,44 @@
       updateFilm();
     }
     if (toggle) toggle.hidden = false;
+    var controls = $('.story-controls', hero);
+    if (controls && cues.length) {
+      controls.hidden = false;
+      function stepScene(direction) {
+        heldByVisitor = true;
+        video.pause();
+        var i = ((pendingScene === null ? currentLine : pendingScene) + direction + cues.length) % cues.length;
+        // Land on a fully visible caption and hold until the visitor presses play.
+        var target = cues[i] + halfFade + 0.04;
+        pendingScene = i;
+        video.currentTime = target;
+        // Update captions when the requested frame has decoded.
+        $('[data-scene-status]', controls).textContent = lines[i].textContent;
+        sync();
+      }
+      $$('[data-step]', controls).forEach(function (button) {
+        button.addEventListener('click', function () { stepScene(Number(button.dataset.step)); });
+      });
+      controls.addEventListener('keydown', function (e) {
+        if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          stepScene(e.key === 'ArrowLeft' ? -1 : 1);
+        }
+      });
+      var touch;
+      hero.addEventListener('touchstart', function (e) {
+        touch = e.touches.length === 1 && !e.target.closest('button,a') ? e.touches[0] : null;
+      }, {passive:true});
+      hero.addEventListener('touchcancel', function () { touch = null; });
+      hero.addEventListener('touchend', function (e) {
+        if (!touch) return;
+        var dx = e.changedTouches[0].clientX - touch.clientX;
+        var dy = e.changedTouches[0].clientY - touch.clientY;
+        touch = null;
+        if (Math.abs(dx) >= 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) stepScene(dx < 0 ? 1 : -1);
+      }, {passive:true});
+    }
     if (toggle) toggle.addEventListener('click', function () {
       if (video.paused) { heldByVisitor = false; start(); } else { heldByVisitor = true; video.pause(); }
     });

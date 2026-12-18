@@ -48,13 +48,13 @@
     </div>
   </header>
   <main id="main">
-    <!-- Synchronized to films/homepage-story-62s.json -->
+    <!-- Synchronized to films/homepage-story-62s-original.json -->
     <section class="hero" aria-labelledby="hero-title" data-hero data-loop-dissolve="2.7" data-dissolve="1.4">
       <div class="hero__media">
         <video class="hero__video" autoplay muted loop playsinline preload="auto" width="1920" height="1080"
           poster="../images/home/story-green-1920.jpg" aria-hidden="true" tabindex="-1" data-hero-video>
-          <source src="../video/homepage-film-story-62s-portrait-900.mp4" type="video/mp4" media="(max-width: 760px) and (orientation: portrait)">
-          <source src="../video/homepage-film-story-62s-1920.mp4" type="video/mp4">
+          <source src="../video/homepage-film-story-62s-original-portrait-900.mp4" type="video/mp4" media="(max-width: 760px) and (orientation: portrait)">
+          <source src="../video/homepage-film-story-62s-original-1920.mp4" type="video/mp4">
         </video>
       </div>
       <div class="wrap hero__content">
@@ -63,7 +63,12 @@
         <p class="visually-hidden">一到春天，漫山的草自在地长。 到了秋天，山坡一片金黄。 我家的后坡，也任它长。 草越长越高，快把台阶都遮住了。 我们先沿着旧路，修好了台阶。 我种下了会随风轻摆的草。 在坡底，放了一张长椅。 我以为，我们会一起坐在那儿。 孩子们却把山坡变成了赛道。 孩子们在长大，花园也陪着他们长。 你的花园，会长成什么样？</p>
         <div class="actions"><a class="link-arrow grow-link" href="#garden-visit" data-closing-link="聊聊你的花园">东湾花园设计咨询</a></div>
       </div>
-      <button type="button" class="hero__toggle" data-hero-toggle hidden aria-label="暂停短片" data-label-play="播放短片" data-label-pause="暂停短片" data-text-play="播放" data-text-pause="暂停"><span class="hero__toggle-icon" aria-hidden="true"></span><span class="hero__toggle-text visually-hidden">暂停</span></button>
+      <div class="story-controls" role="group" aria-label="花园故事" hidden>
+        <button type="button" data-step="-1" aria-label="上一幕">‹</button>
+        <button type="button" class="hero__toggle" data-hero-toggle hidden aria-label="暂停短片" data-label-play="播放短片" data-label-pause="暂停短片" data-text-play="播放" data-text-pause="暂停"><span class="hero__toggle-icon" aria-hidden="true"></span><span class="hero__toggle-text visually-hidden">暂停</span></button>
+        <button type="button" data-step="1" aria-label="下一幕">›</button>
+        <span class="visually-hidden" role="status" data-scene-status></span>
+      </div>
     </section>
 
     <section id="family-garden" class="wrap grow-garden" aria-labelledby="orinda-title">
@@ -73,12 +78,16 @@
       </header>
       <div class="grow-comparison">
         <figure>
-          <img src="../images/orinda-hillside-garden/before-960.jpg" srcset="../images/orinda-hillside-garden/before-640.jpg 640w, ../images/orinda-hillside-garden/before-960.jpg 960w, ../images/orinda-hillside-garden/before-1440.jpg 1440w" sizes="(max-width: 600px) 94vw, (min-width: 1400px) 610px, 46vw" width="1440" height="1080" alt="坡上的旧木台阶被枯草遮住。" loading="lazy" decoding="async">
+          <img src="../images/orinda-hillside-garden/before-960.jpg" srcset="../images/orinda-hillside-garden/before-640.jpg 640w, ../images/orinda-hillside-garden/before-960.jpg 960w, ../images/orinda-hillside-garden/before-1440.jpg 1440w" sizes="(min-width: 1400px) 400px, 31vw" width="1440" height="1080" alt="坡上的旧木台阶被枯草遮住。" loading="lazy" decoding="async">
           <figcaption class="eyebrow">改造前</figcaption>
         </figure>
         <figure>
-          <img src="../images/orinda-hillside-garden/phase-2-960.jpg" srcset="../images/orinda-hillside-garden/phase-2-640.jpg 640w, ../images/orinda-hillside-garden/phase-2-960.jpg 960w, ../images/orinda-hillside-garden/phase-2-1440.jpg 1440w" sizes="(max-width: 600px) 94vw, (min-width: 1400px) 610px, 46vw" width="1440" height="1080" alt="修好的木台阶穿过一丛丛绿叶，沿着步道灯通向坡底的长椅。" loading="lazy" decoding="async">
-          <figcaption class="eyebrow">现在</figcaption>
+          <img src="../images/orinda-hillside-garden/phase-1-960.jpg" srcset="../images/orinda-hillside-garden/phase-1-640.jpg 640w, ../images/orinda-hillside-garden/phase-1-960.jpg 960w, ../images/orinda-hillside-garden/phase-1-1440.jpg 1440w" sizes="(min-width: 1400px) 400px, 31vw" width="1440" height="1080" alt="坡面清理后，修好的木台阶和扶手一路通向长椅。" loading="lazy" decoding="async">
+          <figcaption class="eyebrow">第一期<span> · 修台阶</span></figcaption>
+        </figure>
+        <figure>
+          <img src="../images/orinda-hillside-garden/phase-2-960.jpg" srcset="../images/orinda-hillside-garden/phase-2-640.jpg 640w, ../images/orinda-hillside-garden/phase-2-960.jpg 960w, ../images/orinda-hillside-garden/phase-2-1440.jpg 1440w" sizes="(min-width: 1400px) 400px, 31vw" width="1440" height="1080" alt="修好的木台阶穿过一丛丛绿叶，沿着步道灯通向坡底的长椅。" loading="lazy" decoding="async">
+          <figcaption class="eyebrow">第二期<span> · 种植</span></figcaption>
         </figure>
       </div>
       <div class="grow-story center">

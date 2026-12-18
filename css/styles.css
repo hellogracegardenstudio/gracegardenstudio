@@ -770,7 +770,7 @@ a[href^="mailto:"] { white-space: nowrap; word-break: normal; overflow-wrap: nor
 .page-home .grow-link { color: var(--ivory); padding-block: .4rem; }
 .grow-garden, .grow-visit { padding-block: clamp(56px,7vw,105px); }
 .grow-garden { scroll-margin-top: var(--header-h); }
-.grow-comparison { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(10px, 1.7vw, 28px); margin-top: clamp(24px, 3vw, 40px); }
+.grow-comparison { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.7vw, 28px); margin-top: clamp(24px, 3vw, 40px); }
 .grow-comparison img { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
 .grow-comparison figcaption { margin-top: .7rem; text-align: center; }
 .grow-garden .display { margin-top: .7rem; }
@@ -794,6 +794,7 @@ html[lang="zh-Hans"] .grow-story { max-width: 36em; }
   .grow-story { text-align: left; text-wrap: pretty; }
   .grow-paths { flex-direction: column; align-items: flex-start; }
   .grow-paths .link-arrow { padding-block: .5rem; }
+  .grow-comparison figcaption span { display:none; }
   .grow-comparison { gap: clamp(5px, 1.6vw, 10px); }
   .grow-comparison figcaption { font-size: .72rem; letter-spacing: .08em; margin-top: .55rem; }
 }
@@ -859,8 +860,7 @@ html[lang="zh-Hans"] .visit-decisions dt { font-size:1.26rem; line-height:1.5; }
 .article-list__title, .journal-feature__title { text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em; }
 .article-list a, .journal-feature, .chapter .link-arrow, .grow-paths a { min-height:44px; touch-action:manipulation; }
 @media (max-width:600px) {
-  .grow-comparison { grid-template-columns:1fr; gap:16px; }
-  .grow-comparison img { aspect-ratio: 3/2; }
+
 }
 
 /* The story lines share a baseline so the consultation link stays still. */
@@ -877,3 +877,20 @@ html[lang="zh-Hans"] .hero-story {font-size:clamp(2rem,4vw,4rem); line-height:1.
   .page-home .hero__content {padding-bottom:76px}
   .page-home .hero .actions {margin-top:1.15rem}
 }
+
+.story-controls:not([hidden]) {
+  position:absolute; right:clamp(16px,3vw,40px); bottom:clamp(16px,3vh,32px);
+  display:flex; align-items:center; border-radius:30px;
+  background:rgba(22,27,19,.42); border:1px solid rgba(246,242,234,.5);
+  backdrop-filter:blur(4px); -webkit-backdrop-filter:blur(4px);
+}
+.page-home .story-controls button {
+  position:static; display:inline-flex; justify-content:center; align-items:center;
+  color:var(--ivory); background:transparent; border:0; border-radius:50%;
+  width:44px; height:44px; padding:0; font:26px/1 Arial,sans-serif; cursor:pointer;
+  backdrop-filter:none; -webkit-backdrop-filter:none;
+}
+.page-home .story-controls button:hover {background:rgba(0,0,0,.24)}
+.story-controls button:focus-visible {outline:2px solid var(--ivory); outline-offset:-3px}
+.page-home [data-hero] {touch-action:pan-y pinch-zoom}
+@media(max-width:760px) {.page-home .story-controls {bottom:14px}}

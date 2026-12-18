@@ -48,13 +48,13 @@
     </div>
   </header>
   <main id="main">
-    <!-- Synchronized to films/homepage-story-62s.json -->
+    <!-- Synchronized to films/homepage-story-62s-original.json -->
     <section class="hero" aria-labelledby="hero-title" data-hero data-loop-dissolve="2.7" data-dissolve="1.4">
       <div class="hero__media">
         <video class="hero__video" autoplay muted loop playsinline preload="auto" width="1920" height="1080"
           poster="images/home/story-green-1920.jpg" aria-hidden="true" tabindex="-1" data-hero-video>
-          <source src="video/homepage-film-story-62s-portrait-900.mp4" type="video/mp4" media="(max-width: 760px) and (orientation: portrait)">
-          <source src="video/homepage-film-story-62s-1920.mp4" type="video/mp4">
+          <source src="video/homepage-film-story-62s-original-portrait-900.mp4" type="video/mp4" media="(max-width: 760px) and (orientation: portrait)">
+          <source src="video/homepage-film-story-62s-original-1920.mp4" type="video/mp4">
         </video>
       </div>
       <div class="wrap hero__content">
@@ -63,7 +63,12 @@
         <p class="visually-hidden">In spring, the hills grow wild and green. By fall, the hills turn gold. We let our hillside grow wild, too. Soon we could barely see the steps. We started by rebuilding the steps. I planted grasses that catch the breeze. At the bottom, we put a bench. I thought we’d sit there together. The children had a race in mind. As they grow, our garden grows with them. What could your garden grow into?</p>
         <div class="actions"><a class="link-arrow grow-link" href="#garden-visit" data-closing-link="Start a conversation">Garden consultations in the East Bay</a></div>
       </div>
-      <button type="button" class="hero__toggle" data-hero-toggle hidden aria-label="Pause film" data-label-play="Play film" data-label-pause="Pause film" data-text-play="Play" data-text-pause="Pause"><span class="hero__toggle-icon" aria-hidden="true"></span><span class="hero__toggle-text visually-hidden">Pause</span></button>
+      <div class="story-controls" role="group" aria-label="Garden story" hidden>
+        <button type="button" data-step="-1" aria-label="Previous scene">‹</button>
+        <button type="button" class="hero__toggle" data-hero-toggle hidden aria-label="Pause film" data-label-play="Play film" data-label-pause="Pause film" data-text-play="Play" data-text-pause="Pause"><span class="hero__toggle-icon" aria-hidden="true"></span><span class="hero__toggle-text visually-hidden">Pause</span></button>
+        <button type="button" data-step="1" aria-label="Next scene">›</button>
+        <span class="visually-hidden" role="status" data-scene-status></span>
+      </div>
     </section>
 
     <section id="family-garden" class="wrap grow-garden" aria-labelledby="orinda-title">
@@ -73,12 +78,16 @@
       </header>
       <div class="grow-comparison">
         <figure>
-          <img src="images/orinda-hillside-garden/before-960.jpg" srcset="images/orinda-hillside-garden/before-640.jpg 640w, images/orinda-hillside-garden/before-960.jpg 960w, images/orinda-hillside-garden/before-1440.jpg 1440w" sizes="(max-width: 600px) 94vw, (min-width: 1400px) 610px, 46vw" width="1440" height="1080" alt="Old timber steps disappearing into dry grass on our hillside." loading="lazy" decoding="async">
+          <img src="images/orinda-hillside-garden/before-960.jpg" srcset="images/orinda-hillside-garden/before-640.jpg 640w, images/orinda-hillside-garden/before-960.jpg 960w, images/orinda-hillside-garden/before-1440.jpg 1440w" sizes="(min-width: 1400px) 400px, 31vw" width="1440" height="1080" alt="Old timber steps disappearing into dry grass on our hillside." loading="lazy" decoding="async">
           <figcaption class="eyebrow">Before</figcaption>
         </figure>
         <figure>
-          <img src="images/orinda-hillside-garden/phase-2-960.jpg" srcset="images/orinda-hillside-garden/phase-2-640.jpg 640w, images/orinda-hillside-garden/phase-2-960.jpg 960w, images/orinda-hillside-garden/phase-2-1440.jpg 1440w" sizes="(max-width: 600px) 94vw, (min-width: 1400px) 610px, 46vw" width="1440" height="1080" alt="Rebuilt steps curve past young plants and path lights towards a bench." loading="lazy" decoding="async">
-          <figcaption class="eyebrow">Today</figcaption>
+          <img src="images/orinda-hillside-garden/phase-1-960.jpg" srcset="images/orinda-hillside-garden/phase-1-640.jpg 640w, images/orinda-hillside-garden/phase-1-960.jpg 960w, images/orinda-hillside-garden/phase-1-1440.jpg 1440w" sizes="(min-width: 1400px) 400px, 31vw" width="1440" height="1080" alt="Rebuilt timber steps and a handrail lead down the cleared slope to a bench." loading="lazy" decoding="async">
+          <figcaption class="eyebrow">Phase 1<span> · Steps</span></figcaption>
+        </figure>
+        <figure>
+          <img src="images/orinda-hillside-garden/phase-2-960.jpg" srcset="images/orinda-hillside-garden/phase-2-640.jpg 640w, images/orinda-hillside-garden/phase-2-960.jpg 960w, images/orinda-hillside-garden/phase-2-1440.jpg 1440w" sizes="(min-width: 1400px) 400px, 31vw" width="1440" height="1080" alt="Rebuilt steps curve past young plants and path lights towards a bench." loading="lazy" decoding="async">
+          <figcaption class="eyebrow">Phase 2<span> · Planting</span></figcaption>
         </figure>
       </div>
       <div class="grow-story center">
