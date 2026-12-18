@@ -48,62 +48,64 @@
     </div>
   </header>
   <main id="main">
-    <!-- 01 Hero: a silent, looping film behind the headline. Made by 06_Tools/make-film.swift from 06_Tools/films/homepage.json.
-         The full film with sound is on the Orinda Hillside Garden page. -->
-    <section class="hero" aria-labelledby="hero-title" data-hero>
+    <!-- Synchronized to films/homepage-story-62s.json -->
+    <section class="hero" aria-labelledby="hero-title" data-hero data-loop-dissolve="2.7" data-dissolve="1.4">
       <div class="hero__media">
         <video class="hero__video" autoplay muted loop playsinline preload="auto" width="1920" height="1080"
-          poster="../images/home/homepage-film-poster-1920.jpg" aria-hidden="true" tabindex="-1" data-hero-video>
-          <source src="../video/homepage-film-24s-portrait-900.mp4" type="video/mp4" media="(max-width: 760px) and (orientation: portrait)">
-          <source src="../video/homepage-film-24s-1920.mp4" type="video/mp4">
+          poster="../images/home/story-green-1920.jpg" aria-hidden="true" tabindex="-1" data-hero-video>
+          <source src="../video/homepage-film-story-62s-portrait-900.mp4" type="video/mp4" media="(max-width: 760px) and (orientation: portrait)">
+          <source src="../video/homepage-film-story-62s-1920.mp4" type="video/mp4">
         </video>
       </div>
       <div class="wrap hero__content">
-        <h1 class="hero__title display" id="hero-title">和你一起<wbr>成长的花园</h1>
-        <div class="actions"><a class="link-arrow grow-link" href="#garden-visit">东湾花园设计咨询</a></div>
+        <h1 class="visually-hidden" id="hero-title">和你一起成长的花园</h1>
+        <div class="hero-story display" aria-hidden="true"><span class="story-line is-current" data-story-at="0.00">和你一起成长的花园</span><span class="story-line" data-story-at="4.00">一到春天，漫山的草自在地长。</span><span class="story-line" data-story-at="8.30">到了秋天，山坡一片金黄。</span><span class="story-line" data-story-at="13.30">我家的后坡，也任它长。</span><span class="story-line" data-story-at="18.30">草越长越高，快把台阶都遮住了。</span><span class="story-line" data-story-at="23.30">我们先沿着旧路，修好了台阶。</span><span class="story-line" data-story-at="28.30">我种下了会随风轻摆的草。</span><span class="story-line" data-story-at="33.30">在坡底，放了一张长椅。</span><span class="story-line" data-story-at="38.30">我以为，我们会一起坐在那儿。</span><span class="story-line" data-story-at="43.30">孩子们却把山坡变成了赛道。</span><span class="story-line" data-story-at="48.30">孩子们在长大，花园也陪着他们长。</span><span class="story-line" data-story-at="54.30">你的花园，会长成什么样？</span></div>
+        <p class="visually-hidden">一到春天，漫山的草自在地长。 到了秋天，山坡一片金黄。 我家的后坡，也任它长。 草越长越高，快把台阶都遮住了。 我们先沿着旧路，修好了台阶。 我种下了会随风轻摆的草。 在坡底，放了一张长椅。 我以为，我们会一起坐在那儿。 孩子们却把山坡变成了赛道。 孩子们在长大，花园也陪着他们长。 你的花园，会长成什么样？</p>
+        <div class="actions"><a class="link-arrow grow-link" href="#garden-visit" data-closing-link="聊聊你的花园">东湾花园设计咨询</a></div>
       </div>
+      <button type="button" class="hero__toggle" data-hero-toggle hidden aria-label="暂停短片" data-label-play="播放短片" data-label-pause="暂停短片" data-text-play="播放" data-text-pause="暂停"><span class="hero__toggle-icon" aria-hidden="true"></span><span class="hero__toggle-text visually-hidden">暂停</span></button>
     </section>
 
     <section id="family-garden" class="wrap grow-garden" aria-labelledby="orinda-title">
       <header class="center">
         <p class="eyebrow">我们家的花园 · 奥林达</p>
-        <h2 class="display display--m" id="orinda-title">让生活多一点空间。</h2>
+        <h2 class="display display--m" id="orinda-title">回到家，也想去花园里走走。</h2>
       </header>
       <div class="grow-comparison">
         <figure>
-          <img src="../images/orinda-hillside-garden/before-960.jpg" srcset="../images/orinda-hillside-garden/before-640.jpg 640w, ../images/orinda-hillside-garden/before-960.jpg 960w, ../images/orinda-hillside-garden/before-1440.jpg 1440w" sizes="(min-width: 1400px) 400px, 31vw" width="1440" height="1080" alt="坡上的旧木台阶被枯草遮住。" loading="lazy" decoding="async">
+          <img src="../images/orinda-hillside-garden/before-960.jpg" srcset="../images/orinda-hillside-garden/before-640.jpg 640w, ../images/orinda-hillside-garden/before-960.jpg 960w, ../images/orinda-hillside-garden/before-1440.jpg 1440w" sizes="(max-width: 600px) 94vw, (min-width: 1400px) 610px, 46vw" width="1440" height="1080" alt="坡上的旧木台阶被枯草遮住。" loading="lazy" decoding="async">
           <figcaption class="eyebrow">改造前</figcaption>
         </figure>
         <figure>
-          <img src="../images/orinda-hillside-garden/phase-1-960.jpg" srcset="../images/orinda-hillside-garden/phase-1-640.jpg 640w, ../images/orinda-hillside-garden/phase-1-960.jpg 960w, ../images/orinda-hillside-garden/phase-1-1440.jpg 1440w" sizes="(min-width: 1400px) 400px, 31vw" width="1440" height="1080" alt="坡面清理后，修好的木台阶和扶手一路通向长椅。" loading="lazy" decoding="async">
-          <figcaption class="eyebrow">第一期<span> · 修台阶</span></figcaption>
-        </figure>
-        <figure>
-          <img src="../images/orinda-hillside-garden/phase-2-960.jpg" srcset="../images/orinda-hillside-garden/phase-2-640.jpg 640w, ../images/orinda-hillside-garden/phase-2-960.jpg 960w, ../images/orinda-hillside-garden/phase-2-1440.jpg 1440w" sizes="(min-width: 1400px) 400px, 31vw" width="1440" height="1080" alt="修好的木台阶穿过一丛丛澳洲麦冬，沿着步道灯通向坡底的长椅。" loading="lazy" decoding="async">
-          <figcaption class="eyebrow">第二期<span> · 种植</span></figcaption>
+          <img src="../images/orinda-hillside-garden/phase-2-960.jpg" srcset="../images/orinda-hillside-garden/phase-2-640.jpg 640w, ../images/orinda-hillside-garden/phase-2-960.jpg 960w, ../images/orinda-hillside-garden/phase-2-1440.jpg 1440w" sizes="(max-width: 600px) 94vw, (min-width: 1400px) 610px, 46vw" width="1440" height="1080" alt="修好的木台阶穿过一丛丛绿叶，沿着步道灯通向坡底的长椅。" loading="lazy" decoding="async">
+          <figcaption class="eyebrow">现在</figcaption>
         </figure>
       </div>
       <div class="grow-story center">
-        <p>以前，后院那一整片山坡，我们很少走下去。我们保留了原来的坡度，修好台阶，种上果树。如今，一家人在这里散步，孩子们追着跑，山坡也成了家的延伸。</p>
-        <a class="link-arrow" href="../zh/gardens/orinda-hillside-garden/">看我家山坡花园的改造过程</a>
+        <p>以前，一家人回到家，就很少再出门了。站在露台上，后院的山坡一览无余，可总觉得没什么值得走下去看看的。</p>
+        <p>我们先修好台阶，在坡底放了张长椅，后来又种了果树。如今，孩子们沿着台阶往前跑，我总要停下来看看，哪棵树又冒了新芽。孩子们在长大，花园也在长，一家人走进花园的理由也越来越多。</p>
+        <div class="grow-paths">
+          <a class="link-arrow" href="../zh/gardens/orinda-hillside-garden/">看花园是怎样分期改造的</a>
+          <a class="link-arrow" href="../zh/journal/a-reason-to-walk-down-the-hill/">读花园随笔</a>
+        </div>
       </div>
     </section>
 
-    <section class="grow-visit center" id="garden-visit" aria-labelledby="walk-title">
-      <div class="wrap wrap--narrow">
-        <p class="eyebrow">90 分钟上门咨询</p>
-        <h2 class="display display--m" id="walk-title">你的花园，还有哪些可能？</h2>
-        <p class="visit-scenes">
-          <span>也许你刚刚搬进新家。</span>
-          <span>也许后院那片山坡，已经空置了好几年。</span>
-          <span>也许你只是希望花园更漂亮、更好用，又不想大动干戈。</span>
-        </p>
-        <p>让我们一起走走，看看哪些值得保留，从哪里开始，钱花在哪里最有价值。</p>
-        <p class="visit-close">一次咨询，找到方向。</p>
-        <div class="actions actions--center">
-          <a class="btn btn--primary" href="../zh/contact/?service=consultation#inquiry">约我去看看花园</a>
+    <section class="grow-visit" id="garden-visit" aria-labelledby="walk-title">
+      <div class="wrap visit-layout">
+        <div class="visit-copy">
+          <p class="eyebrow">东湾 · 90 分钟上门咨询</p>
+          <h2 class="display display--m" id="walk-title">动手改造之前，先来花园走走</h2>
+          <p>也许你刚搬进新家，不知道该从哪里开始。也许你已经拿到了庭院改造的报价，想知道哪些钱值得花。</p>
+          <p>也许你只是想多一点在花园里坐坐的时间，少一点打理它的忙碌。</p>
+          <p>我会陪你在院子里走一圈，一起看哪些值得留下，哪里先动手，哪些可以慢慢来。</p>
+          <p class="visit-followup">上门后，你会收到一份带照片标注的书面报告，还可以通过邮件再咨询一次。可用普通话或英语交流。</p>
+          <div class="actions">
+            <a class="btn btn--primary" href="../zh/contact/?service=consultation#inquiry">预约上门咨询</a>
+          </div>
+          <a class="link-arrow" href="../zh/services/#sample-report">先看一页咨询报告</a>
         </div>
-        <a class="link-arrow" href="../files/orinda-garden-consultation-sample.pdf" target="_blank" rel="noopener">看看英文报告示例（PDF）</a>
+        <img src="../images/services/sunlit-new-growth-960.jpg" srcset="../images/services/sunlit-new-growth-640.jpg 640w, ../images/services/sunlit-new-growth-960.jpg 960w, ../images/services/sunlit-new-growth-1280.jpg 1280w" sizes="(max-width: 859px) 100vw, (min-width: 1400px) 510px, 40vw" width="1280" height="1600" alt="奥林达花园里，阳光照在新叶上。" loading="lazy" decoding="async">
       </div>
     </section>
   </main>

@@ -20,6 +20,61 @@
   function $(selector, root) { return (root || document).querySelector(selector); }
   function $$(selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); }
 
+  // Only fixed categories leave the browser. Never send full URLs or form values.
+  var preview = location.origin === 'http://127.0.0.1:4281';
+  var live = /^https:\/\/(www\.)?gracegardenstudio\.com$/.test(location.origin);
+  var script = document.currentScript;
+  var allowed = navigator.doNotTrack !== '1' && !navigator.globalPrivacyControl;
+  var counter = allowed && (preview ? '/api/count' : live && script && script.dataset.countUrl);
+  var pageType = document.body.className.split(' ')[0].replace('page-', '');
+  function count(event) {
+    if (!counter || !window.fetch) return;
+    var device = matchMedia('(max-width: 760px)').matches ? 'mobile' : 'desktop';
+    var lang = document.documentElement.lang.startsWith('zh') ? 'zh' : 'en';
+    fetch(counter, { method: 'POST', body: [device, lang, pageType, event].join('.'), keepalive: true,
+      credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error' }).catch(function () {});
+  }
+  if (allowed && live && script && script.dataset.cfToken) {
+    var beacon = document.createElement('script');
+    beacon.type = 'module';
+    beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+    beacon.setAttribute('data-cf-beacon', JSON.stringify({token:script.dataset.cfToken}));
+    document.head.appendChild(beacon);
+  }
+  if (counter) {
+    var ref = new URLSearchParams(location.search).get('ref');
+    var source = 'unknown';
+    try {
+      if (document.referrer) {
+        var from = new URL(document.referrer);
+        if (from.origin === location.origin) source = 'internal';
+        else if (/(^|\.)(google\.com|bing\.com|duckduckgo\.com|search\.yahoo\.com|baidu\.com)$/.test(from.hostname)) source = 'search';
+        else source = 'external';
+      }
+    } catch (_) {}
+    if (source !== 'internal' && (ref === 'friend' || ref === 'businesscard')) source = ref;
+    count('view');
+    if (source !== 'internal') count(source);
+    var readTimer;
+    function watchReading() {
+      clearTimeout(readTimer);
+      if (!document.hidden) readTimer = setTimeout(function () {
+        count('read30');
+        document.removeEventListener('visibilitychange', watchReading);
+      }, 30000);
+    }
+    watchReading();
+    document.addEventListener('visibilitychange', watchReading);
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href]');
+      if (!a) return;
+      if (a.protocol === 'mailto:') return count('email');
+      if (a.origin !== location.origin) return;
+      if (a.pathname.includes('/journal/')) count('journal');
+      if (a.pathname.endsWith('/contact/')) count('contact');
+    });
+  }
+
   /* ------------------------------------------------ old addresses */
 
   // The previous site was one page with sections. Send old links to the new pages.
@@ -84,13 +139,69 @@
     var toggle = $('[data-hero-toggle]', hero);
     if (!video) return;
     var heroVisible = true;
-    // The MP4 handles the fades. Change only the shade behind the headline.
-    function shadeSteps() {
-      var t = video.currentTime;
-      video.classList.toggle('hero__video--steps', t >= 8.8 && t < 12.8);
+    var lines = $$('[data-story-at]', hero);
+    var currentLine = 0;
+    var visitLink = $('[data-closing-link]', hero);
+    var defaultLabel = visitLink && visitLink.textContent;
+    var cues = Array.from(lines, function (line) { return Number(line.dataset.storyAt); });
+    var loopDissolve = Number(hero.dataset.loopDissolve || 0);
+    var halfFade = Number(hero.dataset.dissolve || 1.4) / 2;
+    function paintStory(t) {
+      if (!lines.length) return;
+      // The renderer finishes the last-to-first dissolve at EOF.
+      var wrap = video.duration - halfFade;
+      var index = 0;
+      while (index + 1 < cues.length && t >= cues[index + 1]) index++;
+      // Leave the closing dissolve free of captions before the title returns.
+      var lastEnd = loopDissolve ? video.duration - loopDissolve : wrap;
+      var start = cues[index], end = cues[index + 1] || lastEnd;
+      if (t >= wrap) {
+        index = 0;
+        start = wrap;
+        end = Infinity;
+      } else if (index === 0) {
+        start = -halfFade;
+      }
+      if (index !== currentLine) {
+        lines[currentLine].classList.remove('is-current');
+        lines[currentLine].style.removeProperty('opacity');
+        lines[index].classList.add('is-current');
+        currentLine = index;
+        if (visitLink) {
+          visitLink.textContent = index === lines.length - 1 ? visitLink.dataset.closingLink : defaultLabel;
+        }
+      }
+      // Fade out and in on opposite halves, never superimpose two sentences.
+      var x = Math.min(1, Math.max(0, Math.min(t - start, end - t) / halfFade));
+      var opacity = (reduceMotion && t < lastEnd) || !isFinite(x) ? '1' : (x * x * (3 - 2 * x)).toFixed(3);
+      // The caption and its consultation link share one frame-by-frame fade.
+      var alpha = String(Number(opacity));
+      if (lines[index].style.opacity !== alpha) lines[index].style.opacity = alpha;
+      if (visitLink && visitLink.style.opacity !== alpha) {
+        visitLink.style.opacity = alpha;
+        visitLink.style.visibility = alpha === '0' ? 'hidden' : '';
+      }
     }
-    video.addEventListener('timeupdate', shadeSteps);
-    video.addEventListener('seeked', shadeSteps);
+    function shadeSteps() { paintStory(video.currentTime); }
+    ['seeked', 'loadedmetadata', 'pause', 'playing'].forEach(function (event) {
+      video.addEventListener(event, shadeSteps);
+    });
+    if (video.requestVideoFrameCallback) {
+      function onFrame(now, frame) {
+        paintStory(frame.mediaTime);
+        video.requestVideoFrameCallback(onFrame);
+      }
+      video.requestVideoFrameCallback(onFrame);
+    } else {
+      var pendingFrame;
+      function tick() {
+        shadeSteps();
+        pendingFrame = video.paused ? null : requestAnimationFrame(tick);
+      }
+      video.addEventListener('playing', function () { if (!pendingFrame) tick(); });
+      if (!video.paused) tick();
+    }
+    shadeSteps();
     var heldByVisitor = reduceMotion;
     var sync = function () {
       if (!toggle) return;
@@ -241,7 +352,6 @@
     var track = $('[data-pano-track]', pano);
     var frame = $('[data-pano-frame]', pano);
     var scroller = $('[data-pano-scroll]', pano);
-    var label = $('[data-pano-label]', pano);
     var status = $('[data-pano-status]', pano);
     var controls = $('[data-pano-controls]', pano);
     var future = $('.pano__img--future', pano);
@@ -266,9 +376,8 @@
     };
     var show = function (isFuture) {
       pano.classList.toggle('is-future', isFuture);
-      label.hidden = !isFuture;
       if (isFuture) future.removeAttribute('aria-hidden'); else future.setAttribute('aria-hidden', 'true');
-      status.textContent = isFuture ? label.textContent : todayText;
+      status.textContent = isFuture ? status.dataset.futureLabel : todayText;
       showButtons.forEach(function (b) { b.setAttribute('aria-pressed', String((b.dataset.panoShow === 'future') === isFuture)); });
     };
     // 1 begin at the left staircase, 2 reveal left to right with a slow start,
@@ -362,14 +471,20 @@
     var photosField = $('[data-photos]', form);
     var photosInput = $('#f-photos', form);
     var maxFiles = 5;
-    var maxBytes = 10 * 1024 * 1024;
+    var maxBytes = 10000000;
     var allowed = /\.(jpe?g|png|heic|heif|webp)$/i;
 
-    // Without a form service the message goes through the visitor's email app,
-    // where photos are attached; the upload field is not shown.
+    var local = endpoint === '/api/inquiry' && location.hostname === '127.0.0.1';
+    submit.disabled = false;
+    photosField.hidden = !endpoint;
+    photosInput.disabled = !endpoint;
+    if (local) {
+      var note = $('[data-local-note]', form);
+      note.textContent = d.msgPreview;
+      note.hidden = false;
+    }
     if (!endpoint) {
-      photosField.hidden = true;
-      photosInput.disabled = true;
+      submit.textContent = d.msgMailButton;
       $('[data-photos-mail]', form).hidden = false;
     }
 
@@ -420,7 +535,8 @@
         var photoProblem = '';
         if (files.length > maxFiles) photoProblem = d.msgFilesCount;
         else if (files.some(function (f) { return !allowed.test(f.name); })) photoProblem = d.msgFilesType;
-        else if (files.some(function (f) { return f.size > maxBytes; })) photoProblem = d.msgFilesSize;
+        else if (files.some(function (f) { return !f.size || f.size >= maxBytes; })) photoProblem = d.msgFilesSize;
+        else if (files.reduce(function (sum, f) { return sum + f.size; }, 0) >= 15000000) photoProblem = d.msgTotal;
         check('f-photos', !photoProblem, photoProblem);
       }
       if (firstBad) {
@@ -434,7 +550,7 @@
 
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!validate()) return;
+      if (submit.disabled || !validate()) return;
       if (value('website')) return;   // filled in by spam robots only
 
       var chosen = $('input[name="service"]:checked', form);
@@ -456,14 +572,25 @@
 
       setStatus(d.msgSending, false);
       submit.disabled = true;
-      fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      var request = new AbortController();
+      var timeout = setTimeout(function () { request.abort(); }, 45000);
+      var data = new FormData(form);
+      data.set('language', document.documentElement.lang);
+      fetch(endpoint, { method: 'POST', body: data, headers: { Accept: 'application/json' },
+        signal: request.signal, redirect: 'error', credentials: 'omit' })
         .then(function (response) {
           if (!response.ok) throw new Error('HTTP ' + response.status);
-          form.reset();
-          setStatus(d.msgSuccess, false);
+          return response.json();
         })
-        .catch(function () { setStatus(d.msgFailure, true); })
-        .then(function () { submit.disabled = false; statusBox.focus(); });
+        .then(function (result) {
+          if (result.ok !== true || !!result.preview !== local) throw new Error('No receipt');
+          count('receipt');
+          form.reset();
+          if (wanted && radio) radio.checked = true;
+          setStatus(local ? d.msgPreviewOk : d.msgSuccess, false);
+        })
+        .catch(function () { setStatus(local ? d.msgPreviewError : d.msgFailure, true); })
+        .finally(function () { clearTimeout(timeout); submit.disabled = false; statusBox.focus(); });
     });
   }
 })();

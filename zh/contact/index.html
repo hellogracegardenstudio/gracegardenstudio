@@ -52,15 +52,15 @@
       <div class="wrap">
         <p class="eyebrow">联系我</p>
         <h1 class="display display--l">聊聊你的花园吧。</h1>
-        <p class="page-intro__lede">和我说说你的花园：你喜欢它的哪些地方，又最想改变什么。</p>
+        <p class="page-intro__lede">你希望以后能在花园里多做些什么？先说一两句就好。</p>
       </div>
     </section>
 
     <section class="section section--tight contact">
       <div class="wrap contact__grid">
         <form class="inquiry" id="inquiry" action="mailto:hellogracegardenstudio@gmail.com" method="post" enctype="text/plain" novalidate
-          data-inquiry data-endpoint="" data-email="hellogracegardenstudio@gmail.com" data-msg-required="请填写这一项。" data-msg-email="请填写有效的邮箱地址，例如 name@example.com。" data-msg-service="请选择一项。" data-msg-summary="请检查标出的项目。" data-msg-files-count="最多可以选择 5 张照片。" data-msg-files-size="每张照片需小于 10 MB。" data-msg-files-type="照片需为 JPEG、PNG、HEIC 或 WebP 格式。" data-msg-sending="正在发送……" data-msg-success="谢谢！你的留言已经发送，我会通过邮件回复你。" data-msg-failure="抱歉，留言没有发送成功。请再试一次，或直接发邮件到 hellogracegardenstudio@gmail.com。" data-msg-mail-opened="你的邮件应用应该已经打开，并填好了留言内容。需要在邮件应用里按下“发送”才会寄出。如果没有打开，请直接写信到 hellogracegardenstudio@gmail.com。" data-msg-subject="花园咨询：" data-label-name="姓名" data-label-email="邮箱" data-label-city="所在城市" data-label-service="你希望得到哪方面的帮助？" data-label-message="说说你的花园。" data-label-heard="你是怎么知道我的？">
-          <p class="inquiry__status" role="status" aria-live="polite" tabindex="-1" data-inquiry-status hidden></p>
+          data-inquiry data-endpoint="" data-email="hellogracegardenstudio@gmail.com" data-msg-required="请填写这一项。" data-msg-email="请填写有效的邮箱地址，例如 name@example.com。" data-msg-service="请选择一项。" data-msg-summary="请检查标出的项目。" data-msg-files-count="最多可以选择 5 张照片。" data-msg-files-size="每张照片需小于 10 MB。" data-msg-files-type="照片需为 JPEG、PNG、HEIC 或 WebP 格式。" data-msg-preview="本机预览 · 留言和照片只保存在这台 Mac 上，不会发出邮件。" data-msg-preview-ok="已在这台 Mac 上保存测试邮件，未对外发送。" data-msg-preview-error="本机未能保存测试邮件，填写的内容还在，请重试。" data-msg-mail-button="打开邮件应用继续发送" data-msg-total="照片总大小需小于 15 MB。" data-msg-sending="正在发送……" data-msg-success="谢谢！你的留言已经发送，我会通过邮件回复你。" data-msg-failure="抱歉，留言没有发送成功。请再试一次，或直接发邮件到 hellogracegardenstudio@gmail.com。" data-msg-mail-opened="你的邮件应用应该已经打开，并填好了留言内容。需要在邮件应用里按下“发送”才会寄出。如果没有打开，请直接写信到 hellogracegardenstudio@gmail.com。" data-msg-subject="花园咨询：" data-label-name="姓名" data-label-email="邮箱" data-label-city="所在城市" data-label-service="你希望得到哪方面的帮助？" data-label-message="说说你的花园。" data-label-heard="你是怎么知道我的？">
+          <p class="field__hint" data-local-note hidden></p>
 
           <div class="field">
             <label for="f-name">姓名</label>
@@ -95,14 +95,14 @@
 
           <div class="field">
             <label for="f-message">说说你的花园。</label>
-            <p class="field__hint" id="f-message-hint">你喜欢它的哪些地方？最想改变什么？写一两句话就够了。</p>
-            <textarea id="f-message" name="message" rows="6" required maxlength="4000" aria-describedby="f-message-hint"></textarea>
+            <p class="field__hint" id="f-message-hint">比如，“我们拿到了后院的改造报价，想知道哪些项目值得先做。”</p>
+            <textarea id="f-message" name="message" rows="4" required maxlength="4000" aria-describedby="f-message-hint"></textarea>
             <p class="field__error" id="f-message-error" hidden></p>
           </div>
 
-          <div class="field" data-photos>
+          <div class="field" data-photos hidden>
             <label for="f-photos">上传几张照片 <span class="optional">(选填)</span></label>
-            <p class="field__hint" id="f-photos-hint" data-photos-hint>最多 5 张，JPEG、PNG、HEIC 或 WebP 格式，每张小于 10 MB。照片只有我能看到。</p>
+            <p class="field__hint" id="f-photos-hint" data-photos-hint>最多 5 张，JPEG、PNG、HEIC 或 WebP 格式，每张小于 10 MB。总计小于 15 MB。</p>
             <input id="f-photos" name="photos" type="file" multiple accept="image/jpeg,image/png,image/heic,image/heif,image/webp" aria-describedby="f-photos-hint">
             <p class="field__error" id="f-photos-error" hidden></p>
           </div>
@@ -118,7 +118,9 @@
             <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
           </div>
 
-          <button class="btn btn--primary" type="submit" data-inquiry-submit>开始聊聊</button>
+          <p class="inquiry__status" role="status" aria-live="polite" tabindex="-1" data-inquiry-status hidden></p>
+          <button class="btn btn--primary" type="submit" data-inquiry-submit disabled>提交咨询</button>
+          <noscript><p>请直接发邮件至 <a href="mailto:hellogracegardenstudio@gmail.com">hellogracegardenstudio@gmail.com</a></p></noscript>
         </form>
 
         <aside class="contact__aside">
