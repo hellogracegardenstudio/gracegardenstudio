@@ -83,7 +83,7 @@
     var video = $('[data-hero-video]', hero);
     var toggle = $('[data-hero-toggle]', hero);
     if (!video) return;
-    if (window.innerWidth <= 760 && window.innerHeight > window.innerWidth && video.poster) video.poster = video.poster.replace('-1920.jpg', '-portrait.jpg');
+    var heroVisible = true;
     // The MP4 handles the fades. Change only the shade behind the headline.
     function shadeSteps() {
       var t = video.currentTime;
@@ -106,7 +106,7 @@
     var onGesture = function () {
       gestures.forEach(function (name) { document.removeEventListener(name, onGesture, true); });
       armed = false;
-      if (!heldByVisitor && video.paused) start();
+      if (heroVisible && !heldByVisitor && video.paused) start();
     };
     var armFirstGesture = function () {
       if (armed || reduceMotion || heldByVisitor) return;
@@ -115,6 +115,37 @@
     };
     var start = function () { var p = video.play(); if (p && p.catch) p.catch(function () { sync(); armFirstGesture(); }); };
     if (reduceMotion) { video.autoplay = false; video.pause(); }
+    // The browser can keep the first selected MP4 after a resize. Use the
+    // same media rule as the HTML and switch only when it changes.
+    var portrait = $('source[media]', video);
+    var landscape = $('source:not([media])', video);
+    if (portrait && landscape && window.matchMedia) {
+      var layout = window.matchMedia(portrait.media);
+      var widePoster = video.poster;
+      var resumeTime = null;
+      function updateFilm() {
+        var src = layout.matches ? portrait.src : landscape.src;
+        var poster = layout.matches ? widePoster.replace('-1920.jpg', '-portrait.jpg') : widePoster;
+        if (poster && video.poster !== poster) video.poster = poster;
+        if ((video.src || video.currentSrc || src) === src) return;
+        // Keep the original time through rapid changes before metadata loads.
+        if (resumeTime === null) resumeTime = video.currentTime;
+        var playing = !video.paused && heroVisible && !heldByVisitor;
+        video.autoplay = false;
+        video.src = src;
+        if (playing) start();
+      }
+      video.addEventListener('loadedmetadata', function () {
+        if (resumeTime === null || video.currentSrc !== video.src) return;
+        if (resumeTime > 0 && resumeTime < video.duration) video.currentTime = resumeTime;
+        resumeTime = null;
+        shadeSteps();
+      });
+      if (layout.addEventListener) layout.addEventListener('change', updateFilm);
+      else layout.addListener(updateFilm);
+      window.addEventListener('pageshow', updateFilm);
+      updateFilm();
+    }
     if (toggle) toggle.hidden = false;
     if (toggle) toggle.addEventListener('click', function () {
       if (video.paused) { heldByVisitor = false; start(); } else { heldByVisitor = true; video.pause(); }
@@ -122,7 +153,8 @@
     ['play', 'playing', 'pause'].forEach(function (name) { video.addEventListener(name, sync); });
     if ('IntersectionObserver' in window) {
       var heroWatcher = new IntersectionObserver(function (entries) {
-        if (entries[0].isIntersecting) { if (!heldByVisitor && video.paused) start(); }
+        heroVisible = entries[0].isIntersecting;
+        if (heroVisible) { if (!heldByVisitor && video.paused) start(); }
         else if (!video.paused) video.pause();
       }, { threshold: 0.1 });
       heroWatcher.observe(hero);
