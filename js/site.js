@@ -5,7 +5,7 @@
    - Mobile menu and header line
    - Language links keep the visitor's place (#section and ?service=)
    - Old one-page addresses (/#project, /#services, ...) go to the new pages
-   - The homepage's silent background film and its pause button
+   - The homepage's photo slideshow and its pause button
    - Silent case film and timed captions
    - The Transformation stages (matched photos crossfade in place)
    - The slope over time (today's panorama, then the garden visualization)
@@ -130,15 +130,13 @@
   updateLangLinks();
   window.addEventListener('hashchange', updateLangLinks);
 
-  /* ------------------------------------------------ homepage film (silent loop) */
-
-  // Plays by itself, muted, unless the visitor prefers reduced motion. The button pauses
-  // and restarts it; it also pauses while the hero is off screen, to save battery.
+  /* ------------------------------------------------ homepage slideshow */
   $$('[data-hero]').forEach(function (hero) {
-    var video = $('[data-hero-video]', hero);
+    var slides = $$('.hero-slide', hero);
+    var photos = slides.map(function (slide) { return $('img', slide); });
     var toggle = $('[data-hero-toggle]', hero);
-    if (!video) return;
-    var heroVisible = true;
+    var controls = $('.story-controls', hero);
+    var duration = Number(hero.dataset.duration);
     var lines = $$('[data-story-at]', hero);
     var currentLine = 0;
     var visitLink = $('[data-closing-link]', hero);
@@ -146,14 +144,45 @@
     var cues = Array.from(lines, function (line) { return Number(line.dataset.storyAt); });
     var loopDissolve = Number(hero.dataset.loopDissolve || 0);
     var halfFade = Number(hero.dataset.dissolve || 1.4) / 2;
+    if (!slides.length || slides.length !== lines.length || !duration) return;
+    function smooth(x) {
+      x = Math.min(1, Math.max(0, x));
+      return x*x*(3-2*x);
+    }
+    // Keep the outgoing photograph opaque beneath the incoming one.
+    // The old film started half a dissolve after the loop boundary.
+    function paintPhotos(t) {
+      var base = 0, incoming = -1, alpha = 0;
+      for (var i = 1; i < cues.length; i++) {
+        if (t < cues[i] - halfFade) break;
+        if (t < cues[i] + halfFade) {
+          incoming = i;
+          alpha = smooth((t - cues[i] + halfFade) / (2 * halfFade));
+          break;
+        }
+        base = i;
+      }
+      if (t >= duration - loopDissolve) {
+        incoming = 0;
+        alpha = smooth((t - duration + loopDissolve) / loopDissolve);
+      }
+      if (incoming >= 0 && !photos[incoming].complete) return false;
+      slides.forEach(function (slide, i) {
+        var opacity = i === base ? '1' : i === incoming ? String(alpha) : '0';
+        var layer = i === incoming ? '2' : i === base ? '1' : '0';
+        if (slide.style.zIndex !== layer) slide.style.zIndex = layer;
+        if (slide.style.opacity !== opacity) slide.style.opacity = opacity;
+      });
+      return true;
+    }
     function paintStory(t) {
       if (!lines.length) return;
-      // The renderer finishes the last-to-first dissolve at EOF.
-      var wrap = video.duration - halfFade;
+      // Bring back the opening caption just before the loop restarts.
+      var wrap = duration - halfFade;
       var index = 0;
       while (index + 1 < cues.length && t >= cues[index + 1]) index++;
       // Leave the closing dissolve free of captions before the title returns.
-      var lastEnd = loopDissolve ? video.duration - loopDissolve : wrap;
+      var lastEnd = loopDissolve ? duration - loopDissolve : wrap;
       var start = cues[index], end = cues[index + 1] || lastEnd;
       if (t >= wrap) {
         index = 0;
@@ -182,101 +211,57 @@
         visitLink.style.visibility = alpha === '0' ? 'hidden' : '';
       }
     }
-    var pendingScene = null;
-    function shadeSteps() {
-      if (video.seeking) return;
-      pendingScene = null;
-      paintStory(video.currentTime);
+    var paused = !!reduceMotion, visible = true, time = 0, frame = null, last = null;
+    function paint(t) {
+      if (!paintPhotos(t)) return false;
+      time = t;
+      paintStory(t);
+      return true;
     }
-    ['seeked', 'loadedmetadata', 'pause', 'playing'].forEach(function (event) {
-      video.addEventListener(event, shadeSteps);
+    function tick(now) {
+      var elapsed = last === null ? 0 : (now - last) / 1000;
+      last = now;
+      if (photos[0].complete) paint((time + elapsed) % duration);
+      frame = requestAnimationFrame(tick);
+    }
+    function sync() {
+      if (paused || !visible || document.hidden) {
+        if (frame !== null) cancelAnimationFrame(frame);
+        frame = last = null;
+      } else if (frame === null) frame = requestAnimationFrame(tick);
+      toggle.toggleAttribute('data-paused', paused);
+      toggle.setAttribute('aria-label', paused ? toggle.dataset.labelPlay : toggle.dataset.labelPause);
+      $('.hero__toggle-text', toggle).textContent = paused ? toggle.dataset.textPlay : toggle.dataset.textPause;
+    }
+    toggle.hidden = false;
+    function holdScene(i) {
+      paused = true;
+      sync();
+      paint(i ? cues[i] + halfFade + 0.04 : 0);
+    }
+    toggle.addEventListener('click', function () {
+      // A visitor pausing during a dissolve should get a legible still.
+      if (!paused && (lines[currentLine].style.opacity !== '1' || time >= duration - loopDissolve)) {
+        holdScene(currentLine);
+        return;
+      }
+      paused = !paused;
+      sync();
     });
-    if (video.requestVideoFrameCallback) {
-      function onFrame(now, frame) {
-        if (!video.seeking) paintStory(frame.mediaTime);
-        video.requestVideoFrameCallback(onFrame);
-      }
-      video.requestVideoFrameCallback(onFrame);
-    } else {
-      var pendingFrame;
-      function tick() {
-        shadeSteps();
-        pendingFrame = video.paused ? null : requestAnimationFrame(tick);
-      }
-      video.addEventListener('playing', function () { if (!pendingFrame) tick(); });
-      if (!video.paused) tick();
-    }
-    shadeSteps();
-    var heldByVisitor = reduceMotion;
-    var sync = function () {
-      if (!toggle) return;
-      var paused = video.paused;
-      if (paused) toggle.setAttribute('data-paused', ''); else toggle.removeAttribute('data-paused');
-      toggle.setAttribute('aria-label', paused ? toggle.getAttribute('data-label-play') : toggle.getAttribute('data-label-pause'));
-      $('.hero__toggle-text', toggle).textContent = paused ? toggle.getAttribute('data-text-play') : toggle.getAttribute('data-text-pause');
-    };
-    // If the phone refuses to autoplay (iPhone Low Power Mode, Android Data Saver),
-    // start the film on the visitor's first touch, click or key press anywhere on the page.
-    var gestures = ['touchend', 'pointerup', 'click', 'keydown'];
-    var armed = false;
-    var onGesture = function () {
-      gestures.forEach(function (name) { document.removeEventListener(name, onGesture, true); });
-      armed = false;
-      if (heroVisible && !heldByVisitor && video.paused) start();
-    };
-    var armFirstGesture = function () {
-      if (armed || reduceMotion || heldByVisitor) return;
-      armed = true;
-      gestures.forEach(function (name) { document.addEventListener(name, onGesture, { capture: true, passive: true }); });
-    };
-    var start = function () { var p = video.play(); if (p && p.catch) p.catch(function () { sync(); armFirstGesture(); }); };
-    if (reduceMotion) { video.autoplay = false; video.pause(); }
-    // The browser can keep the first selected MP4 after a resize. Use the
-    // same media rule as the HTML and switch only when it changes.
-    var portrait = $('source[media]', video);
-    var landscape = $('source:not([media])', video);
-    if (portrait && landscape && window.matchMedia) {
-      var layout = window.matchMedia(portrait.media);
-      var widePoster = video.poster;
-      var resumeTime = null;
-      function updateFilm() {
-        var src = layout.matches ? portrait.src : landscape.src;
-        var poster = layout.matches ? widePoster.replace('-1920.jpg', '-portrait.jpg') : widePoster;
-        if (poster && video.poster !== poster) video.poster = poster;
-        if ((video.src || video.currentSrc || src) === src) return;
-        // Keep the original time through rapid changes before metadata loads.
-        if (resumeTime === null) resumeTime = video.currentTime;
-        var playing = !video.paused && heroVisible && !heldByVisitor;
-        video.autoplay = false;
-        video.src = src;
-        if (playing) start();
-      }
-      video.addEventListener('loadedmetadata', function () {
-        if (resumeTime === null || video.currentSrc !== video.src) return;
-        if (resumeTime > 0 && resumeTime < video.duration) video.currentTime = resumeTime;
-        resumeTime = null;
-        shadeSteps();
+    document.addEventListener('visibilitychange', sync);
+    if ('IntersectionObserver' in window) {
+      var watcher = new IntersectionObserver(function (entries) {
+        visible = entries[entries.length-1].isIntersecting;
+        sync();
       });
-      if (layout.addEventListener) layout.addEventListener('change', updateFilm);
-      else layout.addListener(updateFilm);
-      window.addEventListener('pageshow', updateFilm);
-      updateFilm();
+      watcher.observe(hero);
     }
-    if (toggle) toggle.hidden = false;
-    var controls = $('.story-controls', hero);
-    if (controls && cues.length) {
+    if (controls) {
       controls.hidden = false;
       function stepScene(direction) {
-        heldByVisitor = true;
-        video.pause();
-        var i = ((pendingScene === null ? currentLine : pendingScene) + direction + cues.length) % cues.length;
-        // Land on a fully visible caption and hold until the visitor presses play.
-        var target = cues[i] + halfFade + 0.04;
-        pendingScene = i;
-        video.currentTime = target;
-        // Update captions when the requested frame has decoded.
+        var i = (currentLine + direction + cues.length) % cues.length;
+        holdScene(i);
         $('[data-scene-status]', controls).textContent = lines[i].textContent;
-        sync();
       }
       $$('[data-step]', controls).forEach(function (button) {
         button.addEventListener('click', function () { stepScene(Number(button.dataset.step)); });
@@ -301,18 +286,7 @@
         if (Math.abs(dx) >= 45 && Math.abs(dx) > 1.5 * Math.abs(dy)) stepScene(dx < 0 ? 1 : -1);
       }, {passive:true});
     }
-    if (toggle) toggle.addEventListener('click', function () {
-      if (video.paused) { heldByVisitor = false; start(); } else { heldByVisitor = true; video.pause(); }
-    });
-    ['play', 'playing', 'pause'].forEach(function (name) { video.addEventListener(name, sync); });
-    if ('IntersectionObserver' in window) {
-      var heroWatcher = new IntersectionObserver(function (entries) {
-        heroVisible = entries[0].isIntersecting;
-        if (heroVisible) { if (!heldByVisitor && video.paused) start(); }
-        else if (!video.paused) video.pause();
-      }, { threshold: 0.1 });
-      heroWatcher.observe(hero);
-    }
+    paint(0);
     sync();
   });
 
