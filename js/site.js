@@ -512,7 +512,7 @@
     var statusBox = $('[data-inquiry-status]', form);
     var submit = $('[data-inquiry-submit]', form);
     var local = endpoint === '/api/inquiry' && location.hostname === '127.0.0.1';
-    var relay = endpoint === 'https://formsubmit.co/ajax/' + d.email;
+    var relay = endpoint === 'https://submit-form.com/sk9SVMfDw';
     var relayNote = $('[data-relay-note]', form);
     if (relayNote) relayNote.hidden = !relay;
     submit.disabled = !endpoint;
@@ -572,19 +572,58 @@
       return true;
     };
 
+    var slot = $('[data-verification]', form);
+    var widget, waiting, failed = false;
+    function verificationFailed() {
+      failed = true;
+      clearTimeout(waiting);
+      waiting = null;
+      setStatus(d.msgBlocked, true);
+    }
+    if (relay && slot) {
+      var script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.onerror = verificationFailed;
+      script.onload = function () {
+        slot.hidden = false;
+        widget = window.turnstile.render(slot, {
+          sitekey: slot.dataset.sitekey,
+          appearance: 'interaction-only',
+          size: 'flexible',
+          language: document.documentElement.lang === 'en' ? 'en' : 'zh-cn',
+          callback: function () {
+            failed = false;
+            if (waiting) {
+              clearTimeout(waiting);
+              waiting = null;
+              form.requestSubmit();
+            } else if (statusBox.textContent === d.msgBlocked) setStatus('');
+          },
+          'error-callback': verificationFailed,
+          'timeout-callback': verificationFailed
+        });
+      };
+      document.head.appendChild(script);
+    }
     form.addEventListener('submit', async function (e) {
       e.preventDefault();
-      if (submit.disabled || !validate() || value('website')) return;
+      if (submit.disabled || waiting || !validate()) return;
+      if (value('_honeypot')) return setStatus(d.msgBlocked, true);
+      if (relay && (widget == null || !window.turnstile.getResponse(widget))) {
+        if (failed && widget == null) return verificationFailed();
+        setStatus(d.msgVerify, false);
+        waiting = setTimeout(verificationFailed, 30000);
+        if (failed) window.turnstile.reset(widget);
+        return;
+      }
       var data = new FormData(form);
+      if (local) data.delete('_honeypot');
       data.delete('photos'); // Older cached forms may still have a hidden file input.
       data.set('language', document.documentElement.lang);
       var headers = { Accept: 'application/json' };
       if (relay) {
         data.set('service', $('input[name="service"]:checked', form).dataset.label);
-        data.delete('website');
-        data.set('_honey', '');
-        data.set('_subject', 'Grace Garden Studio | Garden inquiry');
-        data.set('_template', 'table');
+        data.set('cf-turnstile-response', window.turnstile.getResponse(widget));
         headers['Content-Type'] = 'application/json';
         data = JSON.stringify(Object.fromEntries(data));
       }
@@ -593,12 +632,16 @@
       try {
         setStatus(d.msgSending, false);
         var request = new AbortController();
-        timeout = setTimeout(function () { request.abort(); }, 150000);
+        timeout = setTimeout(function () { request.abort(); }, 20000);
         var response = await fetch(endpoint, { method: 'POST', body: data, headers: headers,
           signal: request.signal, redirect: 'error', credentials: 'omit' });
+        if (relay && response.status === 403) {
+          setStatus(d.msgBlocked, true);
+          return;
+        }
         if (!response.ok) throw new Error('HTTP ' + response.status);
         var result = await response.json();
-        var accepted = relay ? (result.success === true || result.success === 'true') :
+        var accepted = relay ? (response.status === 200 && !!result.email && !!result.message) :
           result.ok === true && !!result.preview === local;
         if (!accepted) throw new Error('No receipt');
         count('receipt');
@@ -609,6 +652,7 @@
         setStatus(local ? d.msgPreviewError : (d.msgUncertain || d.msgFailure), true);
       } finally {
         clearTimeout(timeout);
+        if (relay && widget != null) window.turnstile.reset(widget);
         submit.disabled = false;
         statusBox.focus();
       }
