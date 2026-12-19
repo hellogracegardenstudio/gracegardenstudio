@@ -514,7 +514,7 @@
     var photosField = $('[data-photos]', form);
     var photosInput = $('#f-photos', form);
     var maxFiles = 5;
-    var maxBytes = 10000000;
+    var maxBytes = 35000000;
     var allowed = /\.(jpe?g|png|heic|heif|webp)$/i;
 
     var local = endpoint === '/api/inquiry' && location.hostname === '127.0.0.1';
@@ -522,7 +522,7 @@
     var relayNote = $('[data-relay-note]', form);
     if (relayNote) relayNote.hidden = !relay;
     submit.disabled = !endpoint;
-    photosField.hidden = photosInput.disabled = !endpoint || relay || local;
+    photosField.hidden = photosInput.disabled = !endpoint;
     if (local) {
       var note = $('[data-local-note]', form);
       note.textContent = d.msgPreview;
@@ -575,8 +575,7 @@
         var photoProblem = '';
         if (files.length > maxFiles) photoProblem = d.msgFilesCount;
         else if (files.some(function (f) { return !allowed.test(f.name); })) photoProblem = d.msgFilesType;
-        else if (files.some(function (f) { return !f.size || f.size >= maxBytes; })) photoProblem = d.msgFilesSize;
-        else if (files.reduce(function (sum, f) { return sum + f.size; }, 0) >= 15000000) photoProblem = d.msgTotal;
+        else if (files.some(function (f) { return !f.size || f.size > maxBytes; })) photoProblem = d.msgFilesSize;
         check('f-photos', !photoProblem, photoProblem);
       }
       if (firstBad) {
@@ -588,45 +587,103 @@
       return true;
     };
 
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (submit.disabled || !validate()) return;
-      if (value('website')) return;   // filled in by spam robots only
+    // Decode one at a time on mobile. Re-encoding also drops camera metadata.
+    async function preparePhoto(file) {
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      var canvas = document.createElement('canvas');
+      try {
+        img.src = url;
+        await img.decode();
+        var scale = Math.min(1, 2048 / Math.max(img.naturalWidth, img.naturalHeight));
+        for (var quality of [0.88, 0.8, 0.74]) {
+          canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+          canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+          var ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#fff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          var jpg = await new Promise(function (resolve) { canvas.toBlob(resolve, 'image/jpeg', quality); });
+          // Five files fit below the relay's combined 10 MB limit.
+          if (jpg && jpg.size && jpg.size <= 1700000) return jpg;
+          scale *= 0.8;
+        }
+        throw new Error('Photo too large');
+      } finally {
+        canvas.width = canvas.height = 0;
+        URL.revokeObjectURL(url);
+      }
+    }
 
-      var chosen = $('input[name="service"]:checked', form);
-      setStatus(d.msgSending, false);
-      submit.disabled = true;
-      var request = new AbortController();
-      var timeout = setTimeout(function () { request.abort(); }, 75000);
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      if (submit.disabled || !validate() || value('website')) return;
+      var photos = Array.from(photosInput.files || []);
       var data = new FormData(form);
+      data.delete('photos');
       data.set('language', document.documentElement.lang);
+      var url = endpoint;
+      var receipt;
       var headers = { Accept: 'application/json' };
       if (relay) {
-        headers['Content-Type'] = 'application/json';
-        data = JSON.stringify({
-          name: value('name'), email: value('email'), city: value('city'),
-          service: chosen.dataset.label, message: value('message'), heard: value('heard'),
-          language: document.documentElement.lang, _honey: value('website'),
-          _subject: 'Grace Garden Studio | Garden inquiry', _template: 'table'
-        });
+        data.set('service', $('input[name="service"]:checked', form).dataset.label);
+        data.delete('website');
+        data.set('_honey', '');
+        data.set('_subject', 'Grace Garden Studio | Garden inquiry');
+        if (photos.length) {
+          // The AJAX endpoint acknowledges files but only delivers text.
+          url = endpoint.replace('/ajax/', '/');
+          receipt = location.origin + location.pathname + '?received=photos';
+          data.set('_next', receipt);
+          data.set('_captcha', 'false');
+          data.set('photo_count', String(photos.length));
+          headers = {};
+        } else {
+          data.set('_template', 'table');
+          headers['Content-Type'] = 'application/json';
+          data = JSON.stringify(Object.fromEntries(data));
+        }
       }
-      fetch(endpoint, { method: 'POST', body: data, headers: headers,
-        signal: request.signal, redirect: 'error', credentials: 'omit' })
-        .then(function (response) {
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-          return response.json();
-        })
-        .then(function (result) {
+      submit.disabled = photosInput.disabled = true;
+      var timeout;
+      try {
+        if (photos.length) setStatus(d.msgPreparing, false);
+        for (var i = 0; i < photos.length; i++) {
+          try {
+            var file = await preparePhoto(photos[i]);
+            data.append(relay ? 'attachment' + (i || '') : 'photos', file, 'garden-' + (i + 1) + '.jpg');
+          } catch (err) {
+            var problem = d.msgUnreadable.replace('#', i + 1);
+            setError('f-photos', problem);
+            setStatus(problem, true);
+            return;
+          }
+        }
+        setStatus(d.msgSending, false);
+        var request = new AbortController();
+        timeout = setTimeout(function () { request.abort(); }, 150000);
+        var response = await fetch(url, { method: 'POST', body: data, headers: headers,
+          signal: request.signal, redirect: receipt ? 'follow' : 'error', credentials: 'omit' });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        if (receipt) {
+          if (!response.redirected || response.url !== receipt) throw new Error('Unconfirmed delivery');
+        } else {
+          var result = await response.json();
           var accepted = relay ? (result.success === true || result.success === 'true') :
             result.ok === true && !!result.preview === local;
           if (!accepted) throw new Error('No receipt');
-          count('receipt');
-          form.reset();
-          if (wanted && radio) radio.checked = true;
-          setStatus(local ? d.msgPreviewOk : d.msgSuccess, false);
-        })
-        .catch(function () { setStatus(local ? d.msgPreviewError : d.msgFailure, true); })
-        .finally(function () { clearTimeout(timeout); submit.disabled = false; statusBox.focus(); });
+        }
+        count('receipt');
+        form.reset();
+        if (wanted && radio) radio.checked = true;
+        setStatus(local ? d.msgPreviewOk : d.msgSuccess, false);
+      } catch (err) {
+        setStatus(local ? d.msgPreviewError : (d.msgUncertain || d.msgFailure), true);
+      } finally {
+        clearTimeout(timeout);
+        submit.disabled = photosInput.disabled = false;
+        statusBox.focus();
+      }
     });
   }
 })();

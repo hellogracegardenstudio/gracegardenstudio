@@ -59,7 +59,7 @@
     <section class="section section--tight contact">
       <div class="wrap contact__grid">
         <form class="inquiry" id="inquiry" method="post" enctype="multipart/form-data" novalidate
-          data-inquiry data-endpoint="https://formsubmit.co/ajax/hellogracegardenstudio@gmail.com" data-email="hellogracegardenstudio@gmail.com" data-msg-required="Please fill in this field." data-msg-email="Please enter an email address like name@example.com." data-msg-service="Please choose one option." data-msg-summary="Please check the highlighted fields." data-msg-files-count="Please choose up to 5 photos." data-msg-files-size="Each photo must be smaller than 10 MB." data-msg-files-type="Photos must be JPEG, PNG, HEIC or WebP files." data-msg-preview="Local preview · Messages and photos stay on this Mac. No email will be sent." data-msg-preview-ok="Saved on this Mac for review. No email was sent." data-msg-preview-error="Couldn’t save this test. Your entries are still here. Please try again." data-msg-total="Please keep all photos together under 15 MB." data-msg-sending="Sending…" data-msg-success="Thank you. Your message has been sent, and I’ll reply by email." data-msg-failure="Sorry, your message could not be sent. Please try again, or write to hellogracegardenstudio@gmail.com." data-label-name="Name" data-label-email="Email" data-label-city="City" data-label-service="What would you like help with?" data-label-message="Tell me about your garden." data-label-heard="How did you hear about me?">
+          data-inquiry data-endpoint="https://formsubmit.co/ajax/hellogracegardenstudio@gmail.com" data-email="hellogracegardenstudio@gmail.com" data-msg-required="Please fill in this field." data-msg-email="Please enter an email address like name@example.com." data-msg-service="Please choose one option." data-msg-summary="Please check the highlighted fields." data-msg-files-count="Please choose up to 5 photos." data-msg-files-size="Each photo must be at most 35 MB." data-msg-files-type="Photos must be JPEG, PNG, HEIC or WebP files." data-msg-preview="Local preview · Messages and photos stay on this Mac. No email will be sent." data-msg-preview-ok="Saved on this Mac for review. No email was sent." data-msg-preview-error="Couldn’t save this test. Your entries are still here. Please try again." data-msg-preparing="Preparing photos…" data-msg-unreadable="Could not prepare photo #. Please choose a JPEG or PNG instead." data-msg-uncertain="We could not confirm delivery. Your entries are still here. Please check before resending." data-msg-sending="Sending…" data-msg-success="Thank you. Your message has been sent, and I’ll reply by email." data-msg-failure="Sorry, your message could not be sent. Please try again, or write to hellogracegardenstudio@gmail.com." data-label-name="Name" data-label-email="Email" data-label-city="City" data-label-service="What would you like help with?" data-label-message="Tell me about your garden." data-label-heard="How did you hear about me?">
           <p class="field__hint" data-local-note hidden></p>
 
           <div class="field">
@@ -102,8 +102,8 @@
 
           <div class="field" data-photos hidden>
             <label for="f-photos">Upload a few photos <span class="optional">(optional)</span></label>
-            <p class="field__hint" id="f-photos-hint" data-photos-hint>Up to 5 photos, JPEG, PNG, HEIC or WebP, each under 10 MB. Under 15 MB in total.</p>
-            <input id="f-photos" name="photos" type="file" multiple accept="image/jpeg,image/png,image/heic,image/heif,image/webp" aria-describedby="f-photos-hint">
+            <p class="field__hint" id="f-photos-hint" data-photos-hint>Choose up to 5 photos (35 MB each). Large photos are resized on your device. Your originals stay unchanged.</p>
+            <input id="f-photos" name="photos" type="file" style="max-width:100%" multiple accept="image/jpeg,image/png,image/heic,image/heif,image/webp" aria-describedby="f-photos-hint">
             <p class="field__error" id="f-photos-error" hidden></p>
           </div>
 
@@ -118,7 +118,7 @@
           </div>
 
           <p class="inquiry__status" role="status" aria-live="polite" tabindex="-1" data-inquiry-status hidden></p>
-          <p class="field__hint" data-relay-note hidden>FormSubmit forwards your details to Grace Garden Studio and stores submissions for 30 days. You can share photos later by email.</p>
+          <p class="field__hint" data-relay-note hidden>FormSubmit forwards your message and any photos to Grace Garden Studio. It keeps the form text for 30 days.</p>
           <button class="btn btn--primary" type="submit" data-inquiry-submit disabled>Submit inquiry</button>
           <noscript><p>Please email me directly at <a href="mailto:hellogracegardenstudio@gmail.com">hellogracegardenstudio@gmail.com</a></p></noscript>
         </form>
