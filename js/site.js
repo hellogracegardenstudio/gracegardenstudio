@@ -20,6 +20,44 @@
   function $(selector, root) { return (root || document).querySelector(selector); }
   function $$(selector, root) { return Array.prototype.slice.call((root || document).querySelectorAll(selector)); }
 
+  // Manual three-photo comparisons, independent of the opening slideshow.
+  $$('[data-angles]').forEach(function (root) {
+    var groups = $$('[data-angle]', root);
+    var strip = $('.angle-photos', root);
+    var current = 0, requested = 0, startTouch;
+    function move(step) {
+      requested = (requested + step + groups.length) % groups.length;
+      var target = requested;
+      var images = $$('img', groups[target]);
+      Promise.all(images.map(function (image) {
+        image.loading = 'eager';
+        return image.decode ? image.decode().catch(function () {}) : null;
+      })).then(function () {
+        if (target !== requested || current === target) return;
+        groups[current].hidden = true;
+        groups[target].hidden = false;
+        current = target;
+        $$('[data-angle-note]', root).forEach(function (note) {
+          note.hidden = Number(note.dataset.angleNote) !== current;
+        });
+        $('[data-current]', root).textContent = current + 1;
+      });
+    }
+    $('[data-prev]', root).addEventListener('click', function () { move(-1); });
+    $('[data-next]', root).addEventListener('click', function () { move(1); });
+    strip.addEventListener('touchstart', function (e) {
+      startTouch = e.touches.length === 1 ? e.touches[0] : null;
+    }, {passive:true});
+    strip.addEventListener('touchend', function (e) {
+      if (!startTouch) return;
+      var dx = e.changedTouches[0].clientX - startTouch.clientX;
+      var dy = e.changedTouches[0].clientY - startTouch.clientY;
+      startTouch = null;
+      if (Math.abs(dx) > Math.max(40, Math.abs(dy) * 1.5)) move(dx < 0 ? 1 : -1);
+    }, {passive:true});
+    $('.angle-controls', root).hidden = false;
+  });
+
   // Only fixed categories leave the browser. Never send full URLs or form values.
   var preview = location.origin === 'http://127.0.0.1:4281';
   var live = /^https:\/\/(www\.)?gracegardenstudio\.com$/.test(location.origin);
@@ -439,6 +477,19 @@
     zoomButton.addEventListener('click', function () { takeControl(); enlarge(!pano.classList.contains('is-enlarged')); });
 
     // The whole of today's garden is shown, still; the visitor switches views with the buttons.
+  });
+
+  // Plan markers select one matching triptych without moving the page.
+  $$('.garden-plan').forEach(function (plan) {
+    var pins = $$('.plan-pin', plan);
+    pins.forEach(function (pin) {
+      pin.addEventListener('click', function () {
+        pins.forEach(function (item) {
+          item.setAttribute('aria-pressed', String(item === pin));
+          document.getElementById(item.getAttribute('aria-controls')).hidden = item !== pin;
+        });
+      });
+    });
   });
 
   /* ------------------------------------------------ photo viewer */
