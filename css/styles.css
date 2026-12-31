@@ -491,10 +491,23 @@ html:not(.js) .stage__controls, html:not(.js) .stage__step { display: none; }
 .angle-next [aria-hidden] { font-size: 1.3rem; }
 .angle-controls button:hover { background: var(--forest-deep); color: var(--ivory); }
 .more-views { margin-top: clamp(48px, 6vw, 80px); border-top: 1px solid var(--line); padding-top: 28px; }
-.more-views__head { margin-bottom: 20px; text-align: center; }
-.more-views__head .note { margin-top: 8px; }
-.more-views__layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(18px, 2vw, 28px); align-items: start; }
-.garden-plan { position: relative; width: 100%; max-width: clamp(560px, 76vh, 760px); margin-inline: auto; aspect-ratio: 580 / 319; overflow: hidden; }
+.more-views__head { margin-bottom: 12px; text-align: center; }
+.more-views__head .note { margin-top: 3px; }
+.more-views__layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; align-items: start; margin-inline: auto; }
+/* Crop the outer paper only. Pins and image share the same coordinate system. */
+.garden-plan { position: relative; width: 100%; margin-inline: auto; aspect-ratio: 1 / .55; overflow: hidden; }
+.garden-plan__art { position: absolute; width: 106%; left: -3%; top: -3%; aspect-ratio: 580 / 319; }
+@media (min-width: 740px) {
+  .more-views { scroll-margin-top: calc(var(--header-h) - 18px); }
+  .more-views__layout { max-width: max(510px, calc((100svh - 231px) / .65)); }
+  .garden-plan { width: 84%; aspect-ratio: 1 / .514; }
+  .garden-plan__art { top: -7%; }
+  .more-views .viewpoint__name { margin-bottom: 7px; }
+  .more-views .thumb img { aspect-ratio: 3 / 2; }
+  .more-views .thumb__label { margin-top: 4px; line-height: 1.3; }
+  .more-views .viewpoint__name { line-height: 1.35; }
+  .more-views__head .note { line-height: 1.35; }
+}
 .garden-plan img { position: absolute; width: 100%; top: -32%; height: auto; }
 .plan-pin { position: absolute; transform: translate(-50%, -50%); width: 44px; height: 44px; padding: 0; background: none; border: 0; display: grid; place-items: center; cursor: pointer; isolation: isolate; font: 600 15px/1 var(--sans); color: var(--forest); }
 .plan-pin::before { content: ""; position: absolute; inset: 6px; border-radius: 50%; background: var(--ivory); border: 1px solid var(--forest); box-shadow: 0 1px 5px #17251840; z-index: -1; }
