@@ -85,6 +85,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/contact/"/>
   </url>
   <url>
+    <loc>https://gracegardenstudio.com/journal/waiting-for-the-wind/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/journal/waiting-for-the-wind/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/journal/waiting-for-the-wind/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/journal/waiting-for-the-wind/"/>
+  </url>
+  <url>
+    <loc>https://gracegardenstudio.com/zh/journal/waiting-for-the-wind/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/journal/waiting-for-the-wind/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/journal/waiting-for-the-wind/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/journal/waiting-for-the-wind/"/>
+  </url>
+  <url>
     <loc>https://gracegardenstudio.com/journal/through-the-window/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/journal/through-the-window/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/journal/through-the-window/"/>
@@ -95,18 +107,6 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/journal/through-the-window/"/>
     <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/journal/through-the-window/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/journal/through-the-window/"/>
-  </url>
-  <url>
-    <loc>https://gracegardenstudio.com/journal/why-i-planted-200-lomandras/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/journal/why-i-planted-200-lomandras/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/journal/why-i-planted-200-lomandras/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/journal/why-i-planted-200-lomandras/"/>
-  </url>
-  <url>
-    <loc>https://gracegardenstudio.com/zh/journal/why-i-planted-200-lomandras/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://gracegardenstudio.com/journal/why-i-planted-200-lomandras/"/>
-    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://gracegardenstudio.com/zh/journal/why-i-planted-200-lomandras/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://gracegardenstudio.com/journal/why-i-planted-200-lomandras/"/>
   </url>
   <url>
     <loc>https://gracegardenstudio.com/journal/a-reason-to-walk-down-the-hill/</loc>
